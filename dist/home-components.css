@@ -1,0 +1,86 @@
+/* Homepage frame 39954:97444. Phone layouts have their own component sizes. */
+@media (width >= 744px) {
+  body.creator-home {
+    --home-card-radius:20px;
+    --home-inset-radius:12px;
+    --home-action:#ff4d00;
+    --text-primary:#212121;
+    --text-secondary:#757575;
+    --separator:#eee;
+    --separator-strong:#e0e0e0;
+  }
+
+  .creator-home .site-header :is(.user-entry,.header-downloads button,.landing-create,.search-box),
+  .creator-home .landing :is(.landing-create,.search-box),
+  .creator-home .leyuan-search-panel.is-centered .search-box,
+  .creator-home .landing-category-directory :is(.category-entry,.landing-category-step,.landing-category-more),
+  .creator-home .daily-dates, .creator-home .daily-dates :is(button,a),
+  .creator-home .rank-tabs > *, .creator-home .hn-more,
+  .creator-home .c-workshop-heading .l-creator-leaderboard-rank,
+  .creator-home .c-resource-create,.creator-home .c-footer-template a { border-radius:999px; }
+  .creator-home .landing .landing-search-actions {
+    gap:16px;
+    width:calc(min(348px, var(--dock-search)) + 16px + var(--intro-action));
+  }
+  .creator-home .landing .search-box,.creator-home .leyuan-search-panel.is-centered .search-box {
+    padding-inline:18px 10px;
+    --search-stroke:conic-gradient(from 90deg,#ffc05b,#ff4d00 14% 58%,#ffc05b 72%,#ff918e 86%,#ff9968 94%,#ffc05b);
+  }
+  .creator-home .landing .search-box input::placeholder { color:var(--text-secondary); }
+
+  .creator-home .landing-directory .u-popular-card,
+  .creator-home .l-creators-leaderboard .l-leaderboard-card,
+  .creator-home .c-workshop .c-resource-card,
+  .creator-home .recommendation :is(.u-hero-main,.u-hero-small),
+  .creator-home .home-daily :is(.daily-item,.daily-empty-card),
+  .creator-home .home-shelf :is(.l-game-picture,.u-discovery-cover),
+  .creator-home .post-track > a,.creator-home .rank-desktop .rank-board,
+  .creator-home .home-news :is(.hn-card,.hn-feed),
+  .creator-home .c-footer-template { border-radius:var(--home-card-radius); }
+  .creator-home .landing-directory .u-popular-card .u-popular-cover,
+  .creator-home .daily-item[data-offset="0"] .daily-media,
+  .creator-home .post-track a > img,.creator-home .rank-row .rank-picture,
+  .creator-home .hn-card img,.creator-home .l-leaderboard-works img,
+  .creator-home .l-leaderboard-works::after { border-radius:var(--home-inset-radius); }
+  .creator-home :is(.l-game-picture,.u-discovery-cover,.u-popular-cover,.u-hero-main,.u-hero-small) > :is(.i-preview-video,video) { border-radius:inherit; }
+  .creator-home .landing-directory .u-popular-card {
+    padding-right:calc(9px + 6 * var(--growth) / 109);
+    border-color:white;
+    background:linear-gradient(90deg,rgba(var(--u-popular-tint),.5),rgba(var(--u-popular-tint),.18)),#fffc;
+  }
+  .creator-home .l-creators-leaderboard .l-leaderboard-card {
+    border:1px solid transparent;
+    background:linear-gradient(160deg,#edf2f5,#fff) padding-box,linear-gradient(#fff,#d5dfe7) border-box;
+  }
+  .creator-home .c-workshop-heading .l-creator-leaderboard-rank { background:var(--home-action); }
+  .creator-home .c-workshop .c-resource-card { background-color:#f5f5f5; }
+  .creator-home .c-resource-create { background:#ffffff4d;color:#090909;font-size:14px; }
+  .creator-home .daily-dates,.creator-home .hn-more { background:#ffffff4d;backdrop-filter:blur(16px); }
+  .creator-home .daily-dates button[aria-current="date"] { background:var(--home-action); }
+  .creator-home .daily-item { border:1px solid #eee; }
+  .creator-home .daily-info b { color:#212121; }
+  .creator-home .rank-desktop .rank-board {
+    border:1px solid transparent;
+    background:linear-gradient(#fff,#fff) padding-box,linear-gradient(#f5f5f5,#eee) border-box;
+  }
+  .creator-home .rank-desktop .rank-board.rank-selected {
+    background:linear-gradient(#fff0,#ffede6) padding-box,linear-gradient(white,white) padding-box,linear-gradient(#f5f5f5,#eee) border-box;
+  }
+  .creator-home .rank-row-copy h4:not(:hover) { color:#111; }
+  .creator-home .rank-row:is(:hover,:focus-visible) h4 { color:var(--home-action); }
+  .creator-home .rank-popularity { color:#fa0; }
+  .creator-home .home-news .hn-more { font-size:14px;font-weight:500; }
+  .creator-home .c-footer-actions a:first-child { background-color:#090909; }
+  .creator-home .c-footer-template strong { color:#25212e; }
+  .creator-home .c-footer-template span { color:#666173; }
+  .creator-home .c-footer-template a { background:var(--home-action); }
+}
+@media (width >= 1440px) {
+  .creator-home .l-leaderboard-works img,.creator-home .l-leaderboard-works::after { width:48px;height:48px; }
+  .creator-home .l-leaderboard-works img:not(:only-child) { width:38px;height:38px; }
+  .creator-home .l-themed-section .l-game-category-label { font-size:13px; }
+  .creator-home .home-news .hn-grid { grid-template-columns:446fr 446fr 613fr; }
+  .creator-home .post-track > a { padding:20px 24px;gap:16px; }
+  .creator-home .daily-dates { padding:12px;gap:4px; }
+  .creator-home .daily-dates :is(button,a) { font-size:15px; }
+}

@@ -1,0 +1,130 @@
+.home-news h2{font-size:18px;line-height:28px;margin-bottom:24px}
+.home-news h2 a::after{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 0 1px 12px}
+.home-news a:not(.hn-card),.home-footer a{transition:color .16s ease}
+.home-news a:not(.hn-card):hover,.home-footer a:hover{color:var(--brand-primary)}
+.hn-grid{display:grid;grid-template-columns:1fr 1fr 1.34fr;gap:12px}
+.hn-card,.hn-feed{display:flex;flex-direction:column;min-width:0;border:1px solid var(--separator-strong);border-radius:12px;padding:24px}
+.hn-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:24px}
+.hn-card h3,.hn-feed h3{font-size:18px;line-height:24px;font-weight:600}
+.hn-card{padding:12px}
+.hn-card h3{font-size:var(--home-card-title);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hn-card:focus-visible h3{color:var(--brand-primary)}
+@media(any-hover:hover) and (any-pointer:fine){
+  .hn-card:hover h3{color:var(--brand-primary)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hn-card h3{transition:color .16s ease}
+}
+.hn-card p{font-size:var(--home-meta);line-height:20px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:8px 0;color:var(--text-secondary)}
+.home-news time{display:block;color:var(--text-secondary);font-size:var(--home-meta);line-height:18px}
+.hn-card time{margin-top:auto}
+.hn-feed ul{list-style:none;margin:24px 0;padding:0;line-height:20px}
+.hn-feed li{padding-left:22px;position:relative}
+.hn-feed li:not(:last-child){padding-bottom:14px}
+.hn-feed li:not(:last-child)::before{content:"";position:absolute;top:10px;left:4px;height:100%;width:1px;background:var(--separator-strong)}
+.hn-feed li::after{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;background:white;border:2px solid var(--brand-primary);border-radius:50%}
+.hn-feed li{font-size:var(--home-card-title);line-height:22px}
+.hn-feed time{margin-top:2px}
+.hn-more{font-size:var(--home-card-title);display:grid;place-items:center;margin-top:auto;min-height:48px;background:white;font-weight:600;border-radius:10px;box-shadow:0 5px 20px #00000010}
+@media(max-width:1350px){
+  .hn-feed{padding:16px}.hn-feed ul{margin:12px 0}.hn-feed li:not(:last-child){padding-bottom:8px}
+}
+@media(max-width:1100px){
+  .hn-grid{grid-template-columns:1fr 1fr}.hn-feed{grid-column:1/-1}
+}
+@media(max-width:700px){.hn-grid{grid-template-columns:1fr}}
+
+.home-footer {
+  position:relative;
+  isolation:isolate;
+  padding:36px 0;
+  background:var(--surface);
+  color:var(--text-secondary);
+  font-size:var(--home-caption);
+  line-height:16px;
+  font-variant-ligatures:none;
+}
+.home-footer::before,
+.home-footer::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.home-footer::before {
+  transform-origin:center bottom;
+  background:
+    radial-gradient(ellipse 22% 86% at -4% 100%,#ff8b16 0%,#ffb44699 39%,transparent 80%),
+    radial-gradient(ellipse 31% 15% at 82% 105%,#ffae3d,transparent 90%);
+}
+/* Figma 42559:359 — keep the dots round as the glow grows beneath them. */
+.home-footer::after {
+  background:url('./assets/workshop-20261202/hub-dot.svg') 0 0 / 16px 16px repeat;
+  opacity:.95;
+}
+@media(prefers-reduced-motion:no-preference){
+  .home-footer::before{transition:transform 1.15s cubic-bezier(.22,.7,.25,1),opacity .9s ease-out}
+  .home-footer.glow-pending::before{transform:scaleY(.24);opacity:.18;transition:none}
+}
+.home-footer .home-section{display:grid;gap:20px;padding-top:48px}
+.hf-brand{justify-self:start}
+.hf-main {
+  display:grid;
+  grid-template-columns:minmax(0,540px) minmax(260px,1fr);
+  grid-template-areas:"details official";
+  column-gap:clamp(48px,20vw - 224px,160px);
+  align-items:start;
+}
+.hf-official {
+  grid-area:official;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  font-size:var(--home-meta);
+  font-weight:600;
+  color:var(--text-primary);
+}
+.hf-official>div{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.hf-official>div:nth-child(2){align-items:center}
+.hf-official>div:last-child{align-items:flex-end}
+.hf-details{grid-area:details;display:grid;gap:12px;min-width:0}
+.hf-path,.hf-links>span{font-weight:600}
+.hf-records{display:grid;gap:8px}
+.hf-records p{display:flex;flex-wrap:wrap;gap:4px 14px}
+.hf-contact{display:grid;gap:4px}
+.hf-contact span span,.hf-advice span{white-space:nowrap}
+.hf-legal {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:12px 20px;
+  padding-top:8px;
+  border-top:1px solid rgb(0 0 0 / 8%);
+}
+.hf-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:4px}
+.hf-links a{padding-block:4px;white-space:nowrap}
+.hf-advice {
+  display:grid;
+  grid-template-columns:repeat(2,max-content);
+  column-gap:16px;
+  line-height:18px;
+  letter-spacing:.05em;
+}
+@media(max-width:1000px){
+  .hf-main{grid-template-columns:100%;grid-template-areas:"official" "details";row-gap:24px}
+  .hf-official>div{gap:16px}
+  .hf-legal{grid-template-columns:100%}
+}
+@media(max-width:700px){
+  .home-footer{padding:24px 0}
+  .home-footer .home-section{padding-top:12px}
+  .hf-links{column-gap:8px}
+  .hf-records p{column-gap:10px}
+  .hf-advice{display:flex;flex-wrap:wrap;max-width:328px;column-gap:12px;letter-spacing:normal}
+}
+@media(max-width:359px){
+  .hf-official{gap:6px}
+  .hf-contact span span{white-space:normal}
+}

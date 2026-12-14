@@ -1,0 +1,33 @@
+/* Independent motion properties preserve the existing image-only hover transform. */
+.gm-card>.gm-picture{translate:var(--gm-x,0px) 0;rotate:var(--gm-turn,0deg);transform-origin:center}
+.gm-card.gm-revealing>.gm-picture{clip-path:inset(var(--gm-inset,0%) round 12px)}
+.gm-picture>.u-discovery-poster,.gm-picture>.l-game-cover,.gm-picture>.i-preview-video{scale:var(--gm-zoom,1);transform-origin:center}
+.gm-hero-card>.u-hero-cover.gm-picture,.gm-hero-card>.i-preview-video.gm-picture{scale:var(--gm-zoom,1)}
+.gm-hero-card.gm-revealing>.gm-picture{clip-path:inset(var(--gm-inset,0%) round calc(16px * var(--hero-scale)))}
+.gm-card>.gm-copy{opacity:var(--gm-copy-opacity,1);translate:0 var(--gm-copy-y,0px)}
+.gm-card.gm-active>.gm-picture{will-change:clip-path,translate,rotate}
+.gm-card.gm-active>.gm-copy{will-change:opacity,translate}
+.gm-card:focus-within>.gm-picture{clip-path:none;translate:0 0;rotate:0deg;filter:none}
+.gm-card:focus-within>.gm-picture>.u-discovery-poster,.gm-card:focus-within>.gm-picture>.l-game-cover,.gm-card:focus-within>.gm-picture>.i-preview-video{scale:1}
+.gm-hero-card:focus-within>.u-hero-cover.gm-picture,.gm-hero-card:focus-within>.i-preview-video.gm-picture{scale:1}
+.gm-card:focus-within>.gm-copy{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){
+  .gm-card>.gm-picture{clip-path:none!important;translate:0 0!important;rotate:0deg!important;filter:none!important}
+  .gm-picture>.u-discovery-poster,.gm-picture>.l-game-cover,.gm-picture>.i-preview-video{scale:1!important}
+  .gm-hero-card>.u-hero-cover.gm-picture,.gm-hero-card>.i-preview-video.gm-picture{scale:1!important}
+  .gm-card>.gm-copy{opacity:1!important;translate:0 0!important}
+}
+
+/* Reuse list entrance timing on the additional homepage card structures. */
+.gm-adapted .gm-picture,.gm-surface{translate:var(--gm-x,0px) 0;rotate:var(--gm-turn,0deg);transform-origin:center}
+.gm-adapted.gm-revealing .gm-picture,.gm-surface.gm-revealing{clip-path:inset(var(--gm-inset,0%) round 12px)}
+.gm-adapted .gm-copy{opacity:var(--gm-copy-opacity,1);translate:0 var(--gm-copy-y,0px)}
+.gm-adapted .gm-picture>img,.gm-adapted .gm-picture>video{scale:var(--gm-zoom,1)}
+.gm-adapted:focus-within .gm-picture,.gm-surface:focus-within{clip-path:none;translate:0 0;rotate:0deg}
+.gm-adapted:focus-within .gm-copy{opacity:1;translate:0 0}
+.gm-adapted:focus-within .gm-picture>img,.gm-adapted:focus-within .gm-picture>video{scale:1}
+@media(prefers-reduced-motion:reduce){
+.gm-adapted .gm-picture,.gm-surface{clip-path:none!important;translate:0 0!important;rotate:0deg!important}
+.gm-adapted .gm-copy{opacity:1!important;translate:0 0!important}
+.gm-adapted .gm-picture>img,.gm-adapted .gm-picture>video{scale:1!important}
+}

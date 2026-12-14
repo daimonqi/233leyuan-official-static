@@ -1,0 +1,52 @@
+/* 42105:5719 — game preview with the requested white, lightly blurred backdrop. */
+.workshop-game-dialog{position:fixed;inset:auto;margin:0;padding:0;border:0;max-width:none;max-height:none;border-radius:18px;background:transparent;color:#fff;box-shadow:0 2px 4px #0000000f,0 30px 30px #0000001f;overflow:hidden;z-index:1000}
+.workshop-game-dialog::backdrop{background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:workshop-game-backdrop-in .24s ease both}
+@keyframes workshop-game-backdrop-in{from{opacity:0}to{opacity:1}}
+.workshop-game-dialog.is-closing::backdrop{animation:workshop-game-backdrop-out .3s ease both}
+.workshop-game-dialog.is-closing .workshop-game-stage{pointer-events:none}
+@keyframes workshop-game-backdrop-out{from{opacity:1}to{opacity:0}}
+.workshop-game-stage{position:relative;width:100%;height:100%;overflow:hidden;background:#14171a;isolation:isolate}
+.workshop-game-image{display:block;width:100%;height:100%;object-fit:cover}
+.workshop-game-top{position:absolute;inset:0 0 auto;display:flex;justify-content:flex-end;padding:12px;pointer-events:none}
+.workshop-game-close,.workshop-game-fullscreen{display:grid;place-items:center;flex:none;padding:0;border:0;border-radius:12px;color:#fff;cursor:pointer;pointer-events:auto;transition:background-color .15s ease,transform .2s ease}
+.workshop-game-close{
+  width:40px;height:40px;background:rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(50px);backdrop-filter:blur(50px);
+  box-shadow:inset 0 40px 10px -40px #ffffff28,inset 0 -40px 10px -40px #ffffff28,
+    0 4px 32px #0000000d,0 8px 15px #00000005,0 0 0 .5px #00000017;
+}
+.workshop-game-close img,.workshop-game-fullscreen img{width:24px;height:24px}
+.workshop-game-footer{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:24px;padding:40px 24px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
+.workshop-game-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.workshop-game-copy h2{margin:0;color:#fff;font-size:24px;font-weight:600;line-height:32px}
+.workshop-game-tags{margin:0;color:#ffffffd9;font-size:13px;font-weight:400;line-height:16px}
+.workshop-game-fullscreen{width:48px;height:48px;background:transparent}
+.workshop-game-close:hover{background:rgba(255,255,255,.5)}
+.workshop-game-fullscreen:hover{background:#ffffff26}
+.workshop-game-close:active,.workshop-game-fullscreen:active{transform:scale(.95)}
+.workshop-game-stage button:focus-visible{outline:2px solid white;outline-offset:3px}
+.workshop-game-stage:fullscreen{width:100vw;height:100dvh;border-radius:0}
+.workshop-game-stage:fullscreen .workshop-game-image{object-fit:contain}
+@media(max-width:700px){.workshop-game-footer{padding:32px 16px 12px;gap:12px}.workshop-game-copy{gap:4px}.workshop-game-copy h2{font-size:18px;line-height:24px}.workshop-game-tags{font-size:12px}.workshop-game-top{padding:8px}.workshop-game-close{width:32px;height:32px}.workshop-game-fullscreen{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.workshop-game-stage button{transition:none}.workshop-game-dialog::backdrop{animation:none}}
+.workshop-game-player{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.workshop-game-status{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:12px;background:#0009;color:#fff;font-size:14px;white-space:nowrap}
+.workshop-game-status a{color:inherit;text-decoration:underline}
+.workshop-game-stage.is-playing>.workshop-game-player{opacity:1;pointer-events:auto;border-radius:inherit}
+.workshop-game-stage.is-playing>.workshop-game-image{visibility:hidden}
+.workshop-game-dialog.has-player,.workshop-game-stage.is-playing{overflow:visible}
+.workshop-game-stage.is-playing{border-radius:inherit}
+.workshop-game-stage.is-playing:fullscreen{border-radius:0;overflow:hidden}
+.workshop-game-stage.is-playing :is(.workshop-game-status,.workshop-game-copy){display:none}
+.workshop-game-stage.is-playing .workshop-game-footer{background:none;padding:0;inset:64px 12px auto auto}
+.workshop-game-stage.is-playing .workshop-game-fullscreen{width:40px;height:40px;background:#0005}
+@media(max-width:700px){.workshop-game-stage.is-playing .workshop-game-footer{inset:48px 8px auto auto}.workshop-game-stage.is-playing .workshop-game-fullscreen{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.workshop-game-player{transition:none}}
+@media(min-width:701px){
+  .workshop-game-stage.is-playing:not(:fullscreen) .workshop-game-top{inset:0 -52px auto auto;padding:0}
+  .workshop-game-stage.is-playing:not(:fullscreen) .workshop-game-footer{inset:52px -52px auto auto}
+}
+@media(max-width:700px) and (min-height:480px){
+  .workshop-game-stage.is-playing:not(:fullscreen) .workshop-game-top{inset:-40px 0 auto auto;padding:0}
+  .workshop-game-stage.is-playing:not(:fullscreen) .workshop-game-footer{inset:-40px 40px auto auto}
+}

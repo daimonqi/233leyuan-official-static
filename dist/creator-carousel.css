@@ -1,0 +1,7 @@
+.l-creator-follow-viewport.creator-carousel{width:100vw;max-width:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-behavior:auto;overflow-anchor:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.creator-carousel::-webkit-scrollbar{display:none}
+.creator-carousel .l-creator-follow-grid{left:0;justify-content:flex-start;user-select:none}
+.creator-carousel .creator-carousel-copy{pointer-events:none;user-select:none}
+.creator-carousel-copy-action{cursor:pointer}
+.creator-carousel.creator-carousel-dragging,.creator-carousel.creator-carousel-dragging *{cursor:grabbing!important}
+.creator-carousel .l-creator-follow:focus-visible{outline:2px solid #ff6700;outline-offset:3px}

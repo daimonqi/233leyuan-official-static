@@ -1,0 +1,139 @@
+/* Body geometry shared by desktop and tablet. Full-bleed bands reference
+   this same width even when nested inside a differently sized section. */
+@media (width >= 744px) {
+  body.creator-home {
+    --home-inset:clamp(24px, 25vw - 168px, 88px);
+    --home-content-width:min(1552px, 100vw - 2 * var(--home-inset));
+    --home-col-gap:clamp(16px, 2.5vw - 12px, 24px);
+    --home-section-gap:40px;
+    --home-title-gap:16px;
+    --home-peek:min(44px, (100vw - var(--home-content-width)) / 2);
+    --post-cols:2;
+    --feature-columns:2;
+    --list-columns:3;
+    min-width:0;
+    overflow-x:clip;
+  }
+  @media (width >= 1024px) {
+    body.creator-home {
+      --home-section-gap:48px;
+      --home-title-gap:20px;
+      --post-cols:3;
+      --feature-columns:3;
+      --list-columns:4;
+    }
+  }
+  @media (width >= 1280px) {
+    body.creator-home { --feature-columns:4; --home-section-gap:56px; }
+  }
+  @media (width >= 1440px) {
+    /* PC 1920: AI workshop ends at 9447, footer starts at 9519. */
+    .creator-home .home-footer { margin-block-start:72px; }
+    body.creator-home {
+      --post-cols:4;
+      --list-columns:5;
+      --home-section-gap:64px;
+      --home-title-gap:24px;
+    }
+  }
+  .creator-home .page-content .home-section,
+  .creator-home .home-footer .home-section { width:var(--home-content-width); margin-inline:auto; }
+  .creator-home .page-content > :is(.home-section,.home-posts,.home-daily,.c-creation-footer),
+  .creator-home .page-content > .home-section + .c-creation-hub,
+  .creator-home .page-content > .home-section:has(.home-ranks) {
+    margin-block:var(--home-section-gap) 0;
+  }
+  .creator-home .page-content > .landing + .home-section { margin-top:20px; }
+  .creator-home :is(.l-themed-section,.u-discovery) { gap:var(--home-title-gap); }
+  .creator-home .home-news h2 { margin-bottom:var(--home-title-gap); }
+  .creator-home .hn-grid {
+    grid-template-columns:1fr 1fr 1.375fr;
+    gap:var(--home-col-gap);
+  }
+  .creator-home .hn-card { padding:12px; }
+  @media (width < 1280px) {
+    .creator-home .hn-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .creator-home .hn-feed { grid-column:1/-1; }
+    .home-footer .hf-main { grid-template-columns:100%;grid-template-areas:"official" "details";row-gap:24px; }
+    .home-footer .hf-legal { grid-template-columns:100%; }
+  }
+  @media (width < 1024px) {
+    .home-daily .daily-date-window { width:270px; }
+    .home-daily .daily-date-track button { flex-basis:calc(100% / 3); }
+  }
+  .creator-home .home-daily { --unit:clamp(.72px, calc((100vw - 176px) / 1480), 1px); }
+  .home-daily .daily-stage { max-width:1552px; }
+
+  /* Horizontal overflow belongs to the two-row list, never the page.
+     Extra paint space at the right doesn't change the width of full cards. */
+  .home-shelf {
+    position:relative;
+    width:100%;
+    min-width:0;
+    --shelf-cols:var(--list-columns);
+    --shelf-total:5;
+    --shelf-tile:calc((var(--home-content-width) + var(--home-col-gap)) / var(--shelf-cols) - var(--home-col-gap));
+  }
+  .u-discovery-viewport.home-shelf {
+    --shelf-cols:var(--feature-columns);
+    --shelf-total:4;
+  }
+  .home-shelf > :is(.l-game-grid,.u-discovery-grid) {
+    grid-template-columns:repeat(var(--shelf-total), var(--shelf-tile));
+    gap:32px var(--home-col-gap);
+    width:calc(100% + var(--home-peek) + 8px);
+    margin:-12px calc(-1 * var(--home-peek)) -16px -8px;
+    padding:12px var(--home-peek) 16px 8px;
+    overflow:auto hidden;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:8px var(--home-peek);
+  }
+  .home-shelf > .u-discovery-grid { row-gap:24px; }
+  .home-shelf :is(.l-game-card,.u-discovery-card) { scroll-snap-align:start; }
+  .home-shelf > .is-panning { scroll-snap-type:none; cursor:grabbing; user-select:none; }
+  .home-shelf :focus-visible { outline-offset:-2px; }
+  .home-shelf .daily-edge {
+    width:48px;
+    height:48px;
+    inset-block:0;
+    margin-block:auto;
+  }
+  .home-shelf .daily-edge[data-step="-1"] { left:8px; }
+  .home-shelf .daily-edge[data-step="1"] { right:8px; }
+  :is(.home-shelf,.post-shell) .daily-edge { pointer-events:none; }
+  :is(.home-shelf,.post-shell):has(:focus-visible) .daily-edge { pointer-events:auto; }
+  :is(.home-shelf,.post-shell):has(:focus-visible) .daily-edge::before { opacity:1; }
+  @media (any-hover:hover) {
+    :is(.home-shelf,.post-shell):hover .daily-edge { pointer-events:auto; }
+    :is(.home-shelf,.post-shell):hover .daily-edge::before { opacity:1; }
+  }
+
+  .creator-home .home-posts { padding-block:24px; }
+  .home-posts .post-shell {
+    width:100%;
+    --shadow-right:var(--home-peek);
+    --shadow-left:12px;
+    margin-top:var(--home-title-gap);
+    display:flow-root;
+  }
+  .home-posts .post-viewport {
+    scroll-padding-inline:var(--shadow-left) var(--shadow-right);
+    mask-image:none;
+  }
+  .home-posts .post-track { gap:var(--home-col-gap); padding-block:24px; }
+  .home-posts .post-track > a {
+    width:calc((var(--home-content-width) + var(--home-col-gap)) / var(--post-cols) - var(--home-col-gap));
+    flex-basis:auto;
+    gap:12px;
+    padding:16px clamp(14px, 1.25vw, 24px);
+  }
+  .home-posts .post-track > a > div { min-width:0; }
+  .home-posts .post-track a > img { width:min(38%,112px); height:auto; aspect-ratio:16/9; flex:none; }
+  .home-posts .post-track a span { white-space:nowrap; overflow:hidden; }
+}
+@media (width < 744px) {
+  .home-shelf { width:100%; }
+  .home-shelf .daily-edge,.u-discovery > .u-heading { display:none; }
+}

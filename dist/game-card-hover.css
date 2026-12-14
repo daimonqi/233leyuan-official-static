@@ -1,0 +1,20 @@
+/* Same lift, shadow and title response as the reference game lists. */
+:is(.u-popular-cover,.c-resource-art,.l-leaderboard-works>img,.rank-picture,.post-track>a){transition:transform .22s ease,box-shadow .22s ease}
+.c-resource-game:hover .c-resource-cover{transform:none}
+@media(hover:hover) and (pointer:fine){
+:is(.u-popular-card:hover>.u-popular-cover,.c-resource-card:hover .c-resource-art,.l-leaderboard-works>img:hover,.rank-feature:hover>.rank-picture,.rank-scroll>a:hover>.rank-picture),
+.post-viewport:not(.creator-carousel-dragging) .post-track>a:hover{transform:translateY(-3px);box-shadow:0 10px 26px #21212116}
+:is(.u-popular-card,.c-resource-card,.rank-feature,.rank-scroll>a):hover h3{color:#ff7210}
+/* Keep the card's carousel transform separate from the recommendation lift. */
+.daily-viewport:not(.is-dragging):not(:has(.daily-deck[inert])) .daily-deck:not([inert]) > .daily-item:hover {
+  & .daily-info b { color:#ff7210; }
+  & .daily-media {
+    transform:translate(-50%,calc(-50% - 3px));
+    box-shadow:0 10px 28px #21212126;
+  }
+}
+}
+@media(prefers-reduced-motion:reduce){
+:is(.u-popular-cover,.c-resource-art,.l-leaderboard-works>img,.rank-picture,.post-track>a){transition:none!important;transform:none!important}
+.daily-media{transform:translate(-50%,-50%)!important;transition:none!important}
+}

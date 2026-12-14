@@ -1,0 +1,129 @@
+{
+  "sourceFile": "Cke9AqVFn6cx0k00XaWiZg",
+  "defaultGames": [
+    {
+      "id": 2715371,
+      "title": "拔草模拟器",
+      "description": "拔草收集，升级清理工具",
+      "cover": "home-current/632e1b033800b283a054cd12f9b046d46094904c.png"
+    },
+    {
+      "id": 2716546,
+      "title": "CRAX此刻脆:解压捏捏直播",
+      "description": "塑形裹蜡，体验脆皮捏捏乐",
+      "cover": "home-current/6e6b1b62cb20485e0bad0ea0f9111e7e386fe6e6.png"
+    },
+    {
+      "id": 2713366,
+      "title": "包鱼塘抓鱼模拟器",
+      "description": "承包鱼塘，体验抓鱼乐趣",
+      "cover": "home-current/26b6bafe24f52808209b152e47e4f0708ca2e339.png"
+    },
+    {
+      "id": 2717642,
+      "title": "+1力量投掷：喂养做宠物",
+      "description": "投掷食物，收集动物伙伴",
+      "cover": "home-current/5d59328f46f03b94f6fe5b2323ce76bbae3e470c.png"
+    },
+    {
+      "id": 2710918,
+      "title": "把100万枚金币存入银行",
+      "description": "收集金币，扩充装备",
+      "cover": "home-current/183a82864f6f04d0905e383a7cf514dfadf1e5cd.png"
+    },
+    {
+      "id": 2690110,
+      "title": "三角洲开箱模拟器(玩家自制）",
+      "description": "开箱鉴宝，竞拍收集珍藏",
+      "cover": "home-current/432ed43a7caa75a2a987934b238904037ac7b6e7.png"
+    },
+    {
+      "id": 2701583,
+      "title": "公路之王养家版",
+      "description": "接单赚钱，升级座驾养家",
+      "cover": "home-current/6dc6d9e7efd528534483876be0618c563f4b565c.png"
+    },
+    {
+      "id": 2716168,
+      "title": "外卖众包模拟器：真实",
+      "description": "接单配送，体验外卖日常",
+      "cover": "home-current/719fa9c07703dc5c979a7ba2c7fa946ea48ada05.png"
+    }
+  ],
+  "workshop": [
+    {
+      "name": "grass",
+      "node": "41884:5272",
+      "id": 2715371,
+      "title": "拔草模拟器",
+      "tags": "模拟 · 卡通 · 休闲益智",
+      "byline": "冠希 · 关注 4.1万 · 热度 13.6万",
+      "cover": "workshop-20261202/grass.png",
+      "avatar": "workshop-20261202/grass-avatar.jpeg",
+      "coverImageHash": "0617f9cdc2dd84d1b64e7438a5ab4f15cc8dfbec",
+      "avatarImageHash": "5821c29e70a4e07747e20aebb81ffa67386ae2e6"
+    },
+    {
+      "name": "crax",
+      "node": "41884:5277",
+      "id": 2716546,
+      "title": "CRAX此刻脆:解压捏捏直播",
+      "tags": "卡通 · 休闲益智 · 解压",
+      "byline": "疯狂水灵大西瓜 · 关注 5.8万 · 热度 43.5万",
+      "cover": "workshop-20261202/crax.png",
+      "avatar": "workshop-20261202/crax-avatar.jpeg",
+      "coverImageHash": "489f04a58d369c811e79e192209cd1fa1a420cc4",
+      "avatarImageHash": "6bea7d5031de10d44c55652a0d2490dbb5aaa082"
+    },
+    {
+      "name": "ai",
+      "node": "42034:6531",
+      "title": "让你的创意动起来",
+      "description": "描述你的想法，AI 帮你生成场景、角色与玩法。",
+      "cover": "workshop-20261202/ai.png",
+      "fullCardExport": true,
+      "sourceCardSize": [
+        437,
+        378
+      ],
+      "coverSlotHeight": 246,
+      "videoHash": "103dd66c83037f16a8b4b4f73574c881516e34f2"
+    },
+    {
+      "name": "pond",
+      "node": "41884:5282",
+      "id": 2713366,
+      "title": "包鱼塘抓鱼模拟器",
+      "tags": "模拟 · 写实 · 模拟经营",
+      "byline": "奥利奥麦旋风 · 关注 9367 · 热度 19.2万",
+      "cover": "workshop-20261202/pond.png",
+      "avatar": "workshop-20261202/pond-avatar.jpeg",
+      "coverImageHash": "5d792d0a5de7f9775c034e3e9f265ce15aed82d5",
+      "avatarImageHash": "fe5b734b19f5378da8c0331c5e17017844b69c73"
+    },
+    {
+      "name": "pets",
+      "node": "41884:5287",
+      "id": 2717642,
+      "title": "+1力量投掷：喂养做宠物",
+      "tags": "卡通 · 休闲益智 · 田园家园",
+      "byline": "顾兰丶 · 关注 12.2万 · 热度 56.3万",
+      "cover": "workshop-20261202/pets.png",
+      "avatar": "workshop-20261202/pets-avatar.jpeg",
+      "coverImageHash": "03fceb5a41d201e7380125df7f342bbee8a28293",
+      "avatarImageHash": "aabc9efd3b09e6140f8f8eee6fe7e46f27213cb0"
+    },
+    {
+      "name": "coins",
+      "node": "41884:5292",
+      "id": 2710918,
+      "title": "把100万枚金币存入银行",
+      "tags": "写实 · 休闲益智 · 点击",
+      "byline": "奥利奥麦旋风 · 关注 3.9万 · 热度 21.5万",
+      "cover": "workshop-20261202/coins.png",
+      "avatar": "workshop-20261202/coins-avatar.jpeg",
+      "coverImageHash": "d1ca60d3254cccc7f8e4d5a0df56700eaf57e46d",
+      "avatarImageHash": "fe5b734b19f5378da8c0331c5e17017844b69c73"
+    }
+  ]
+}
