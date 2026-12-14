@@ -1,0 +1,28 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_41778_9649)">
+<path d="M13.5231 6C10.4282 6 7.91301 8.55128 7.91301 11.6906V14.4315C7.91301 15.0101 7.66991 15.8921 7.38005 16.3853L6.30478 18.1968C5.64092 19.3159 6.09908 20.5584 7.3146 20.9757C11.3445 22.3414 15.6924 22.3414 19.7223 20.9757C20.8537 20.5963 21.3492 19.2401 20.7321 18.1968L19.6568 16.3853C19.3763 15.8921 19.1332 15.0101 19.1332 14.4315V11.6906C19.1332 8.56076 16.6087 6 13.5231 6Z" fill="url(#paint0_linear_41778_9649)" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_41778_9649)"/>
+<path d="M15.2 6.26C14.91 5.52 14.19 5 13.35 5C12.51 5 11.79 5.52 11.5 6.26" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint2_linear_41778_9649)"/>
+<path d="M15.5 22C15.5 23.1 14.6 24 13.5 24C12.9533 24 12.4467 23.7733 12.0867 23.4133C11.7267 23.0533 11.5 22.5467 11.5 22" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint3_linear_41778_9649)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_41778_9649" x1="15.9324" y1="14.1667" x2="22.0375" y2="15.0577" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF4D00"/>
+<stop offset="1" stop-color="#FFAA00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_41778_9649" x1="15.9324" y1="14.1667" x2="22.0375" y2="15.0577" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF4D00"/>
+<stop offset="1" stop-color="#FFAA00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_41778_9649" x1="13.95" y1="5.64312" x2="15.2221" y2="6.22468" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF4D00"/>
+<stop offset="1" stop-color="#FFAA00"/>
+</linearGradient>
+<linearGradient id="paint3_linear_41778_9649" x1="14.1486" y1="23.0208" x2="15.6644" y2="23.4928" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF4D00"/>
+<stop offset="1" stop-color="#FFAA00"/>
+</linearGradient>
+<clipPath id="clip0_41778_9649">
+<rect width="28" height="28" fill="white"/>
+</clipPath>
+</defs>
+</svg>

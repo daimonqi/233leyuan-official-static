@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="750" viewBox="0 0 1920 750" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6050" stop-opacity=".15"/><stop offset=".19" stop-color="#ff6050" stop-opacity=".06"/><stop offset=".4" stop-color="#ff6050" stop-opacity="0"/></linearGradient>
+ <radialGradient id="e" cx="0" cy="0" r="10" gradientUnits="userSpaceOnUse" gradientTransform="matrix(144 0 0 57 960 -240)"><stop stop-color="#ffac83" stop-opacity=".16"/><stop offset=".36" stop-color="#ffac83" stop-opacity=".104"/><stop offset=".72" stop-color="#ffac83" stop-opacity=".0256"/><stop offset="1" stop-color="#ffac83" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#base)" d="M0 0h1920v750H0z"/><path fill="url(#e)" d="M0 0h1920v750H0z"/>
+</svg>
