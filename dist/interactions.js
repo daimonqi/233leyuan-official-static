@@ -21,7 +21,7 @@ const CATEGORY_TARGETS = {
   '脑洞解压':'relax', '休闲益智':'brain', '模拟':'life', '冒险':'hero', '沙盒':'create', '策略':'brain',
   '模拟经营':'life', '自由创造':'create', '双人派对':'friends', '悬疑解谜':'brain', '人生选择':'life'
 };
-const CARD_SELECTOR = '.u-hero-main,.u-hero-small,.u-trending-card,.u-discovery-card,.u-shelf-game,.s-shelf-game,.l-game-card,.l-creator-work,.l-mosaic-card,.l-overseas-card,.l-life-recommendation,.u-popular-card,.c-resource-game';
+const CARD_SELECTOR = '.u-hero-main,.u-hero-small,.u-trending-card,.u-discovery-card,.u-shelf-game,.s-shelf-game,.l-game-card,.l-creator-work,.l-mosaic-card,.l-overseas-card,.l-life-recommendation,.u-popular-card';
 const normalize = value => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·:：()（）《》！!，,。-]/g, '');
 let previousCleanup;
 
@@ -66,7 +66,7 @@ export function setupInteractions() {
   } });
   on(document, 'workshop-game-open', event => {
     const { card, source } = event.detail;
-    workshopUI.open(card.dataset.gameId, card, source);
+    workshopUI.open(card.dataset.gameId, source.querySelector('.workshop-expand'));
   });
 
   function showDialog(html, opener) {

@@ -2,7 +2,7 @@
 import { setupAICreationMotion } from './ai-creation-motion.js';
 import { renderWorkshopBadge } from './game-card-ui.js';
 import { workshopCards } from './workshop-data.js';
-import { setupWorkshopMedia } from './workshop-media.js';
+import { setupWorkshopMedia } from './workshop-media.js?v=phone5';
 const asset = file => `./assets/${file}`;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const picture = (file, className = '', alt = '') => `<img class="${className}" src="${asset(file)}" alt="${esc(alt)}" loading="lazy" decoding="async" draggable="false">`;
@@ -23,7 +23,11 @@ function workshopCard(card) {
   const details = creation
     ? `<p class="c-resource-description">${esc(card.description)}</p><span class="c-resource-create">立即创作</span>`
     : `<p class="c-resource-tags">${esc(card.tags)}</p><div class="c-resource-byline">${picture(card.creator.avatar, 'c-resource-avatar')}<span>${esc(card.creator.name)} · ${esc(card.meta)}</span></div>`;
-  return `<a class="c-resource-card c-resource-${creation ? 'creation' : 'game'}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-source-node="${esc(card.node)}"${identity} style="--resource-width:437px;--resource-height:378px"><div class="c-resource-inner"><div class="c-resource-art">${picture(card.cover, 'c-resource-cover', card.title)}${creation ? '' : renderWorkshopBadge(card)}</div><div class="c-resource-caption"><h3 title="${esc(card.title)}">${esc(card.title)}</h3>${details}</div></div></a>`;
+  const expand = `<button class="workshop-expand" type="button" aria-label="全屏查看${esc(card.title)}" aria-haspopup="dialog"><img src="./assets/workshop-dialog/expand.svg" alt=""></button>`;
+  const inner = `<div class="c-resource-inner"><div class="c-resource-art">${picture(card.cover, 'c-resource-cover', card.title)}${creation ? '' : renderWorkshopBadge(card)+expand}</div><div class="c-resource-caption"><h3 title="${esc(card.title)}">${esc(card.title)}</h3>${details}</div></div>`;
+  const attrs = `data-source-node="${esc(card.node)}" style="--resource-width:437px;--resource-height:378px"`;
+  if(creation) return `<a class="c-resource-card c-resource-creation" href="${esc(href)}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`;
+  return `<article class="c-resource-card c-resource-game" ${attrs}${identity}>${inner}<button class="workshop-select" type="button" aria-pressed="false" aria-label="选中${esc(card.title)}"></button></article>`;
 }
 export function renderWorkshop() {
   return `<section class="c-workshop" id="workshop" aria-labelledby="c-workshop-title"><header class="c-workshop-heading"><h2 id="c-workshop-title">你的创意，值得一个完整世界</h2><p>从热门模板到内容资源，把角色、场景与声音，变成可玩的作品。</p></header><div class="c-workshop-carousel"><div class="c-workshop-viewport" tabindex="0" role="region" aria-label="创作游戏与资源，左右方向键浏览"><div class="c-workshop-track">${workshopCards.map(workshopCard).join('')}</div></div></div></section>`;
@@ -56,7 +60,7 @@ export function setupCreationSections() {
   const controller = new AbortController();
   const {signal} = controller;
   const on = (element,event,handler,options={}) => element?.addEventListener(event,handler,{...options,signal});
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
   const viewport = document.querySelector('.c-workshop-viewport');
   const templateStrip = document.querySelector('.c-footer-strip');
   if (templateStrip) {
@@ -81,6 +85,7 @@ export function setupCreationSections() {
   if (viewport) {
     const carousel = viewport.closest('.c-workshop-carousel');
     const track = viewport.querySelector('.c-workshop-track');
+    const phoneLayout = matchMedia('(width < 744px)');
     const cards = [...track.querySelectorAll('.c-resource-card')];
     let copies = [];
     const autoSpeed = 36, inertiaDecay = 4.5, maxThrowSpeed = 2200;
@@ -101,7 +106,7 @@ export function setupCreationSections() {
       if (!cycle) return;
       // Keep the browser's focus-reveal position, including the first card's leading padding.
       // The next automatic frame can return to an equivalent loop position after focus leaves.
-      const nextPosition = keyboardFocused() ? value : wrap(value);
+      const nextPosition = phoneLayout.matches ? Math.max(0,Math.min(value,viewport.scrollWidth-viewport.clientWidth)) : keyboardFocused() ? value : wrap(value);
       viewport.scrollLeft = nextPosition;
       expectedScroll = viewport.scrollLeft;
       // Native scrolling rounds to device pixels. Retain the fractional part
@@ -151,14 +156,15 @@ export function setupCreationSections() {
       const phase=initialized && oldCycle ? (readPosition()-origin)/oldCycle : null;
       cycle=rects.at(-1).right-rects[0].left+gap;
       if (!cycle) return;
-      const needed=Math.max(1,Math.ceil(viewport.clientWidth/cycle));
+      const needed=phoneLayout.matches ? 0 : Math.max(1,Math.ceil(viewport.clientWidth/cycle));
       if (needed!==copySets) {
         copies.forEach(copy=>copy.remove());copies=[];copySets=needed;
         const makeCopy=(card,index)=>{
           const copy=document.createElement('div');
           copy.className=card.className+' c-resource-copy';copy.style.cssText=card.style.cssText;
-          copy.dataset.resourceCopy=String(index);copy.inert=true;copy.setAttribute('aria-hidden','true');
+          copy.dataset.resourceCopy=String(index);copy.inert=!card.matches('.c-resource-game');copy.setAttribute('aria-hidden','true');
           copy.innerHTML=card.innerHTML;
+          copy.querySelectorAll('button').forEach(button=>button.tabIndex=-1);
           copy.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
           copy.querySelectorAll('img').forEach(img=>{img.loading='eager';});
           copies.push(copy);return copy;
@@ -170,7 +176,7 @@ export function setupCreationSections() {
       }
       origin=copySets*cycle;
       const padding=parseFloat(getComputedStyle(viewport).paddingLeft)||0;
-      writePosition(origin+(phase===null ? (cycle-gap+padding*2-viewport.clientWidth)/2 : phase*cycle));
+      writePosition(phoneLayout.matches ? 0 : origin+(phase===null ? (cycle-gap+padding*2-viewport.clientWidth)/2 : phase*cycle));
       initialized=true;autoPosition=undefined;autoVelocity=autoSpeed;navigation=null;
 
       refresh();
@@ -271,6 +277,21 @@ export function setupCreationSections() {
     on(document,'visibilitychange',()=>{if(document.hidden)cancelDrag();});
     on(viewport,'click',event=>{
       if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false;return;}
+      const game=event.target.closest('.c-resource-game');
+      if(game){
+        event.preventDefault();
+        event.stopPropagation();
+        const card=game.dataset.resourceCopy===undefined?game:cards[Number(game.dataset.resourceCopy)];
+        for(const item of [...cards,...copies]){
+          const active=item===card || cards[Number(item.dataset.resourceCopy)]===card;
+          item.classList.toggle('is-selected',active);
+          item.querySelector('.workshop-select')?.setAttribute('aria-pressed',String(active));
+        }
+        if(event.target.closest('.workshop-expand')){
+          document.dispatchEvent(new CustomEvent('workshop-game-open',{detail:{card,source:game}}));
+        }
+        return;
+      }
       // Inert copies expose no duplicate links to assistive technology. A pointer click keeps the original link action.
       if(!event.isTrusted)return;
       const copy=copies.find(node=>{const box=node.getBoundingClientRect();return event.clientX>=box.left && event.clientX<=box.right && event.clientY>=box.top && event.clientY<=box.bottom;});
@@ -278,7 +299,7 @@ export function setupCreationSections() {
         event.preventDefault();
         const card=cards[Number(copy.dataset.resourceCopy)];
         if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) window.open(card.href,'_blank','noopener,noreferrer');
-        else if(card.matches('.c-resource-game')) document.dispatchEvent(new CustomEvent('workshop-game-open',{detail:{card,source:copy}}));
+
         else card.click();
       }
     },{capture:true});
@@ -349,3 +370,6 @@ export function setupCreationSections() {
   previousCleanup=()=>{controller.abort();cleanupMedia();cleanupWorkshop();aiMotion.cleanup();if(previewUrl)URL.revokeObjectURL(previewUrl);};
   return previousCleanup;
 }
+
+
+

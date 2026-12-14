@@ -76,16 +76,17 @@ export function renderCreators() {
   const work = id => `creator-leaderboard/work-${id}.jpg`;
   const [cat, radish, rice, wind] = ['白猫', '萝卜', '哈基米', '像风一样'].map(byName);
   const authors = [
-    { ...cat, node:'42822:116990', likes:606, fans:2503, works:7, images:[defaultGames.find(game => game.id === 2715371).cover] },
+    { ...cat, node:'42822:116990', likes:606, fans:4332, works:66660000, images:[defaultGames.find(game => game.id === 2715371).cover] },
     { ...radish, node:'42898:124615', likes:47, fans:624, works:9, images:[work(417), work(419)] },
     { ...rice, node:'42926:139078', likes:187, fans:1350, works:8, images:['580743b1-d68c-425c-86da-c7f04524e55a.png', work(421), work(422)] },
-    { ...wind, node:'42903:14488', likes:96, fans:328, works:6, images:[work(423), work(424), work(425), work(426)] }
+    { ...wind, node:'42903:14488', likes:96, fans:328, works:6, images:[work(423), work(424), work(425), work(426)] },
+    ...section.authors.filter(author => ![cat,radish,rice,wind].includes(author))
   ];
   return `<section class="l-section l-creators-leaderboard" id="creators" aria-labelledby="creators-title" data-node-id="${section.node}">
-    <header class="l-creator-leaderboard-heading" data-node-id="41914:27622"><h2 id="creators-title">${esc(section.title)}</h2><div class="l-creator-rank-entry"><button class="l-creator-leaderboard-rank" type="button" aria-expanded="false" aria-controls="creator-income-notice">${image(section.crown, 'l-creator-rank-crown')}<span>${esc(section.rankLabel)}</span>${image(section.arrow, 'l-creator-rank-arrow')}</button><p class="l-creator-rank-notice" id="creator-income-notice" role="status" hidden>当前预览暂未接入收益榜。</p></div></header>
+    <header class="l-creator-leaderboard-heading" data-node-id="41914:27622"><h2 id="creators-title">${esc(section.title)}</h2><div class="l-creator-rank-entry"><button class="l-creator-leaderboard-rank" type="button" aria-expanded="false" aria-controls="creator-income-notice">${image('workshop-dialog/income.svg', 'l-creator-rank-crown')}<span>${esc(section.rankLabel)}</span>${image('workshop-dialog/chevron.svg', 'l-creator-rank-arrow')}</button><p class="l-creator-rank-notice" id="creator-income-notice" role="status" hidden>当前预览暂未接入收益榜。</p></div></header>
     <div class="l-creator-follow-viewport" data-carousel-align="start" data-node-id="41914:27629"><div class="l-creator-follow-grid">${authors.map(author => `<article class="l-leaderboard-card" data-node-id="${author.node}">
       <div class="l-leaderboard-identity">${image(author.avatar, 'l-leaderboard-avatar', author.name)}<div><h3>${esc(author.name)}</h3><p>${esc(author.account)}</p></div></div>
-      <dl class="l-leaderboard-statistics"><div><dt>获赞</dt><dd>${author.likes}</dd></div><div><dt>粉丝</dt><dd>${author.fans}</dd></div><div><dt>作品</dt><dd>${author.works}</dd></div></dl>
+      <dl class="l-leaderboard-statistics"><div><dt>获赞</dt><dd>${formatCreatorCount(author.likes)}</dd></div><div><dt>粉丝</dt><dd>${formatCreatorCount(author.fans)}</dd></div><div><dt>作品</dt><dd>${formatCreatorCount(author.works)}</dd></div></dl>
       ${renderCreatorWorks(author)}
     </article>`).join('')}</div></div>
   </section>`;
@@ -107,4 +108,9 @@ export function renderCategories() {
 
 export function renderLowerSections() {
   return `<div class="l-lower-sections">${overseasSection()}${renderTheme('story')}${renderCreators()}${renderTheme('brain')}${renderTheme('friends')}${renderCategories()}${renderTheme('create')}${renderTheme('relax')}</div>`;
+}
+
+function formatCreatorCount(value) {
+  if (value >= 1e8) return Math.floor(value / 1e8) + ' 亿';
+  return value >= 1e4 ? Math.floor(value / 1e4) + ' 万' : value;
 }

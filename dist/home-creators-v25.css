@@ -80,7 +80,7 @@
     font-size:12px;
     font-weight:600;
   }
-  .creator-group-shell:is(:hover,:has(:focus-visible)) .creator-group-edge > span { opacity:1; }
+  .creator-group-edge:is(:hover,:focus-visible):enabled > span { opacity:1; }
   .creator-home .creator-group-edge > span {
     width:40px;
     height:40px;
@@ -204,8 +204,8 @@
   .c-footer-back-left { left:10.31%; }
   .c-footer-back-right { left:auto;right:10.31%; }
   .c-footer-side-left,.c-footer-side-right { width:26.89%;height:auto;top:-4.77%; }
-  .c-footer-side-left { left:-3.18%; }
-  .c-footer-side-right { left:auto;right:-3.18%; }
+  .c-footer-side-left { left:calc(-1.3925% - 12px); }
+  .c-footer-side-right { left:auto;right:calc(-1.3925% - 12px); }
   .c-footer-template {
     left:50%;
     top:calc(100% + 18px);

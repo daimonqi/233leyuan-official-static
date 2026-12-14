@@ -1,6 +1,6 @@
 // Reuse the original cards and their bound actions across desktop/mobile layouts.
 const mobile = matchMedia('(width < 744px)');
-const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
 function initialize(hero) {
   const main = hero.querySelector('.u-hero-main');
   const grid = hero.querySelector('.u-hero-small-grid');
@@ -21,7 +21,7 @@ function initialize(hero) {
     return cta;
   });
   function mark() {
-    active = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / (track.clientWidth + 12))));
+    active = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / (cards[0].offsetWidth + 8))));
     [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === active)));
     cards.forEach((card, i) => {card.inert = mobile.matches && i !== active;});
   }
@@ -31,7 +31,7 @@ function initialize(hero) {
     timer = setTimeout(() => go((active + 1) % cards.length), 5000);
   }
   function go(index) {
-    track.scrollTo({left:index * (track.clientWidth + 12),behavior:reduced.matches ? 'instant' : 'smooth'});
+    track.scrollTo({left:index * (cards[0].offsetWidth + 8),behavior:reduced.matches ? 'instant' : 'smooth'});
     schedule();
   }
   cards.forEach((card, i) => {
@@ -49,7 +49,7 @@ function initialize(hero) {
       track.append(...cards);
       grid.hidden = true;
       small.forEach((card,i) => card.querySelector('.u-hero-small-content').append(ctas[i]));
-      track.scrollLeft = active * (track.clientWidth + 12);
+      track.scrollLeft = active * (cards[0].offsetWidth + 8);
       mark();
     } else if (track.isConnected) {
       hero.classList.remove('mobile-hero-carousel');
@@ -71,7 +71,7 @@ function initialize(hero) {
   hero.addEventListener('focusout', () => setTimeout(schedule));
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(entries => {visible = entries[0].intersectionRatio >= .5;schedule();}, {threshold:.5}).observe(hero);
-  new ResizeObserver(() => {if(mobile.matches){track.scrollLeft = active * (track.clientWidth + 12);mark();}}).observe(hero);
+  new ResizeObserver(() => {if(mobile.matches){track.scrollLeft = active * (cards[0].offsetWidth + 8);mark();}}).observe(hero);
   mobile.addEventListener('change', layout);
   reduced.addEventListener('change', schedule);
   layout();
@@ -87,3 +87,4 @@ function mount() {
 const observer = new MutationObserver(mount);
 observer.observe(root, {childList:true});
 mount();
+

@@ -4,7 +4,7 @@
   body.creator-home {
     --home-inset:clamp(24px, 25vw - 168px, 88px);
     --home-content-width:min(1552px, 100vw - 2 * var(--home-inset));
-    --home-col-gap:clamp(16px, 2.5vw - 12px, 24px);
+    --home-col-gap:12px;
     --home-section-gap:40px;
     --home-title-gap:16px;
     --home-peek:min(44px, (100vw - var(--home-content-width)) / 2);
@@ -80,7 +80,7 @@
   }
   .home-shelf > :is(.l-game-grid,.u-discovery-grid) {
     grid-template-columns:repeat(var(--shelf-total), var(--shelf-tile));
-    gap:32px var(--home-col-gap);
+    gap:24px var(--home-col-gap);
     width:calc(100% + var(--home-peek) + 8px);
     margin:-12px calc(-1 * var(--home-peek)) -16px -8px;
     padding:12px var(--home-peek) 16px 8px;

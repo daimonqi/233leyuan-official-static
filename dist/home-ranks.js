@@ -66,12 +66,12 @@ const boards = [
   }
 ];
 
-import { rankBadge } from './rank-badges.js?v=1208-native-badges';
+
 import { renderWorkshopBadge } from './game-card-ui.js';
 
-const cover = game => `./assets/home-ranks/${game.id}.webp`;
-const detail = game => `https://www.233leyuan.com/game-detail/${game.id}`;
-const fullBoard = board => `https://www.233leyuan.com/top/${board.slug}`;
+import { genreGames } from './rank-genres.js';
+const cover = game => game.cover || game.icon || `./assets/home-ranks/${game.id}.webp`;
+const fullBoard = board => board.url || `https://www.233leyuan.com/top/${board.slug}`;
 
 // 42039:74360, rating / heat in 万. Key by game so the same game on two
 // boards keeps its own data. MOBA uses the local 12-02 homepage snapshot.
@@ -94,41 +94,40 @@ const gameFacts = {
   5161: ['7.4', null, '和好友组队，在王者峡谷体验 5V5 竞技'],
   1011954: ['8.2'], 2682282: ['4.7'], 16754: ['8.4']
 };
-// The local catalog contains genre links, not TOP100 snapshots, for these
-// entries. Keep the actual destinations instead of inventing rankings.
 const genreLinks = [
   ['沙盒', 6854], ['二次元', 6805], ['模拟经营', 6858],
-  ['角色扮演', 6862], ['ARPG', 6864], ['冒险游戏', 6814]
+  ['角色扮演', 6862], ['ARPG', 6864]
 ];
+genreLinks.forEach(([title,id],i) => boards.push({
+  title, slug:'genre-'+id, games:genreGames[i], url:'https://www.233leyuan.com/game-genres/'+id
+}));
 const chevron = '<img src="./assets/category-tabs/more-chevron-right.svg" width="16" height="16" alt="">';
 
 function renderRankRow(game, index, board) {
-  const [rating, heat, summary] = gameFacts[game.id] || [];
-  // Each inline badge has its own gradients and clipping path.
-  const badge = rankBadge(index + 1).replace(/rank-(\d+)-/g, `rank-${board.slug}-$1-`);
+  const [rating, heat, summary] = game.icon ? [game.rating, game.heat, game.summary] : gameFacts[game.id] || [];
   const corner = renderWorkshopBadge(game);
-  return `<a class="rank-row" href="${detail(game)}" target="_blank" rel="noopener" aria-label="第${index + 1}名 ${game.title}">
-    <span class="rank-picture"><img src="${cover(game)}" loading="lazy" decoding="async" alt="">${badge}${corner}</span>
+  return `<div class="rank-row">
+    <span class="rank-picture"><img src="${cover(game)}" loading="lazy" decoding="async" alt=""><span class="rank-number" aria-hidden="true">0${index + 1}</span>${corner}${game.id === '77793' ? '<span class="rank-recommended">推荐</span>' : ''}</span>
     <div class="rank-row-copy">
       <h4 title="${game.title}">${game.title}</h4>
       <span>${game.tags}</span>
       ${summary ? `<span title="${summary}">${summary}</span>` : ''}
       ${rating ? `<div class="rank-metrics">
         <span class="game-card-rating" aria-label="评分 ${rating} 分"><span class="game-card-star" aria-hidden="true"></span>${rating}</span>
-        ${heat ? `<span class="rank-popularity">${heat}万热度</span>` : ''}
+        ${heat ? `<span class="rank-popularity">${game.icon ? heat : heat+'万热度'}</span>` : ''}
       </div>` : ''}
     </div>
-  </a>`;
+  </div>`;
 }
 
 function renderRankCard(board) {
   return `<article class="rank-board" id="rank-${board.slug}" aria-label="${board.title}榜">
-    <a class="rank-board-head" href="${fullBoard(board)}" target="_blank" rel="noopener">
-      <h3 class="rank-choice-copy"><span class="rank-choice-title">${board.title}</span><span class="rank-choice-top">TOP100</span></h3>
+    <button type="button" class="rank-board-head" aria-label="选中${board.title}榜">
+      <span class="rank-choice-copy"><span class="rank-choice-title">${board.title}</span><span class="rank-choice-top">TOP100</span></span>
       <span class="rank-stack" aria-hidden="true">
-        ${board.games.slice(0, 3).map(game => `<img src="./assets/home-ranks/${game.id}-icon.webp" loading="lazy" alt="">`).join('')}
+        ${board.games.slice(0, 3).map(game => `<img src="${game.icon || './assets/home-ranks/'+game.id+'-icon.webp'}" loading="lazy" alt="">`).join('')}
       </span>
-    </a>
+    </button>
     ${board.games.slice(0, 5).map((game, index) => renderRankRow(game, index, board)).join('')}
     <a class="rank-all" href="${fullBoard(board)}" target="_blank" rel="noopener" aria-label="查看全部${board.title}榜">查看全部
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -141,8 +140,8 @@ function renderRankLine() {
     <h2><a href="${fullBoard(boards[0])}" target="_blank" rel="noopener" class="u-heading">排行榜${chevron}</a></h2>
     <nav class="rank-tab-bar" aria-label="排行榜分类">
       <div class="rank-tabs">
-        ${boards.map((board, index) => `<button type="button" data-rank-index="${index}" aria-controls="rank-${board.slug}" aria-pressed="${index === 0}">${index === 0 ? '<span class="rank-flame" aria-hidden="true"></span>' : ''}${board.title}</button>`).join('')}
-        ${genreLinks.map(([name, id]) => `<a href="https://www.233leyuan.com/game-genres/${id}" target="_blank" rel="noopener">${name}</a>`).join('')}
+        ${boards.map((board, index) => `<button type="button" data-rank-index="${index}" aria-controls="rank-${board.slug}" aria-pressed="${index === 0}">${board.title}</button>`).join('')}
+        <a href="${fullBoard(boards[0])}" target="_blank" rel="noopener">查看全部</a>
       </div>
       <button type="button" class="rank-edge rank-tabs-prev" aria-label="向左浏览排行榜分类" disabled>${chevron}</button>
       <button type="button" class="rank-edge rank-tabs-next" aria-label="向右浏览排行榜分类" disabled>${chevron}</button>
@@ -155,49 +154,9 @@ function renderRankLine() {
   </div>`;
 }
 
-function renderBoard(board) {
-  const [winner, ...others] = board.games;
-  return `
-    <div class="rank-viewport" aria-label="${board.title}榜，通过两侧按钮查看前 ${board.games.length} 名">
-    <div class="rank-track">
-    <a class="rank-feature" href="${detail(winner)}" target="_blank" rel="noopener" style="--rank-art:url('${cover(winner)}')">
-      <div class="rank-picture"><img src="${cover(winner)}" loading="lazy" alt="">${rankBadge(1)}</div>
-      <div class="rank-score"><span class="rank-stars" aria-hidden="true">${'<img src="./assets/home-ranks/score-star.svg" alt="">'.repeat(5)}</span><span class="rank-score-value">${board.score}</span><small>${winner.tags}</small></div>
-      <h3>${winner.title}</h3>
-      <p>${board.description}</p>
-    </a>
-    <div class="rank-scroll">
-      ${others.map((game, index) => `
-        <a href="${detail(game)}" target="_blank" rel="noopener">
-          <div class="rank-picture"><img src="${cover(game)}" loading="lazy" alt="">${rankBadge(index + 2)}</div>
-          <div class="rank-info"><h3>${game.title}</h3><p>${game.tags.split(' · ').map(tag => `<span>${tag}</span>`).join('')}</p></div>
-        </a>`).join('')}
-    </div></div></div>
-    <button class="rank-nav rank-prev" type="button" aria-label="向前查看排行榜" disabled><img src="./assets/category-tabs/more-chevron-right.svg" alt=""></button>
-    <button class="rank-nav rank-next" type="button" aria-label="向后查看排行榜"><img src="./assets/category-tabs/more-chevron-right.svg" alt=""></button>
-    <a class="rank-view-all" href="https://www.233leyuan.com/top/${board.slug}" target="_blank" rel="noopener">查看全部 <img src="./assets/category-tabs/more-chevron-right.svg" alt=""></a>`;
-}
-
 export function renderRanks() {
   return `<section id="rankings" data-node-id="42039:74360" class="home-ranks" aria-label="游戏排行榜">
     ${renderRankLine()}
-    <div class="rank-mobile" data-node-id="42868:119159">
-    <div class="rank-choices">
-      ${boards.map((board, index) => `
-        <div class="rank-choice">
-          <button type="button" data-board="${index}" aria-pressed="${index === 0}" aria-controls="rank-panel">
-            <span class="rank-choice-copy"><span class="rank-choice-title">${board.title}</span><span class="rank-choice-top">TOP100</span></span>
-            <span class="rank-stack" aria-hidden="true">
-              ${board.games.slice(0, 3).map(game => `<img src="./assets/home-ranks/${game.id}-icon.webp" loading="lazy" alt="">`).join('')}
-            </span>
-          </button>
-          <a href="https://www.233leyuan.com/top/${board.slug}" target="_blank" rel="noopener" aria-label="查看全部${board.title}榜"><span>查看全部</span>
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>`).join('')}
-    </div>
-    <div id="rank-panel">${renderBoard(boards[0])}</div>
-    </div>
   </section>`;
 }
 
@@ -248,7 +207,8 @@ function setupRankLine(root) {
     if (focused === prev && prev.disabled && !next.disabled) next.focus({ preventScroll:true });
     cards.forEach((card, index) => {
       card.inert = index < start || index > last;
-      card.classList.toggle('rank-selected', index === selected && selected !== first);
+      card.classList.toggle('rank-selected', index === selected);
+      card.querySelector('.rank-board-head').setAttribute('aria-pressed', String(index === selected));
     });
     tabs.forEach((btn, index) => btn.setAttribute('aria-pressed', String(index === selected)));
   }
@@ -269,6 +229,46 @@ function setupRankLine(root) {
   }
 
   tabs.forEach((btn, index) => btn.addEventListener('click', () => goTo(index)));
+  let drag;
+  track.addEventListener('dragstart', event => event.preventDefault());
+  track.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === 'touch') return;
+    drag = {id:event.pointerId, x:event.clientX, left:track.scrollLeft, moved:false};
+  });
+  track.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId || !(event.buttons & 1)) return;
+    const dx = drag.x - event.clientX;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true;
+      track.setPointerCapture(event.pointerId);
+      track.classList.add('rank-dragging');
+    }
+    track.scrollLeft = drag.left + dx;
+  });
+  function endDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    const {moved,left} = drag;
+    drag = null;
+    if (!moved) return;
+    const delta = track.scrollLeft - left;
+    const shift = Math.abs(delta) > Math.min(80,step*.2) ? Math.sign(delta)*Math.max(1,Math.round(Math.abs(delta)/step)) : 0;
+    track.classList.remove('rank-dragging');
+    goTo(Math.max(0,Math.min(cards.length-visible,Math.round(left/step)+shift)));
+  }
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) track.addEventListener(name,endDrag);
+  cards.forEach((card, index) => card.addEventListener('click', event => {
+    if (event.target.closest('.rank-all')) return;
+    selected = index;
+    target = null;
+    sync();
+    const tab = tabs[index];
+    const strip = tab.parentElement;
+    const delta = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    if (delta < 0 || delta + tab.offsetWidth > strip.clientWidth) {
+      strip.scrollBy({left:delta - (strip.clientWidth - tab.offsetWidth) / 2, behavior:reduced.matches ? 'instant' : 'smooth'});
+    }
+  }));
   prev.addEventListener('click', () => goTo(first - 1));
   next.addEventListener('click', () => goTo(first + 1));
   track.addEventListener('scroll', () => {
@@ -285,62 +285,4 @@ export function setupRanks() {
   const root = document.querySelector('.home-ranks');
   setupRankCategories(root);
   setupRankLine(root);
-  const panel = root.querySelector('#rank-panel');
-  const choices = root.querySelectorAll('[data-board]');
-  const clearEdgeHover = () => panel.classList.remove('rank-hover-prev', 'rank-hover-next');
-  panel.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch') return;
-    const bounds = panel.querySelector('.rank-viewport').getBoundingClientRect();
-    const edge = Math.min(183, Math.max(64, root.clientWidth * .12));
-    const prevRight = panel.querySelector('.rank-prev')?.getBoundingClientRect().right ?? bounds.left;
-    const leftHotEnd = Math.max(bounds.left + edge, prevRight);
-    const withinRows = event.clientY >= bounds.top && event.clientY < bounds.bottom;
-    panel.classList.toggle('rank-hover-prev', withinRows && event.clientX <= leftHotEnd);
-    panel.classList.toggle('rank-hover-next', withinRows && event.clientX > bounds.right - edge);
-  });
-  panel.addEventListener('pointerleave', clearEdgeHover);
-  function watchScroll() {
-    const list = panel.querySelector('.rank-viewport');
-    const prev = panel.querySelector('.rank-prev');
-    const next = panel.querySelector('.rank-next');
-    const gameLinks = list.querySelectorAll('a');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      const end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
-      panel.classList.toggle('rank-first', list.scrollLeft < 2);
-      panel.classList.toggle('rank-last', end);
-      prev.disabled = list.scrollLeft < 2;
-      next.disabled = end;
-      const viewport = list.getBoundingClientRect();
-      gameLinks.forEach(link => {
-        const card = link.getBoundingClientRect();
-        link.tabIndex = card.left >= viewport.left - 1 && card.right <= viewport.right + 1 ? 0 : -1;
-      });
-    };
-    const move = direction => {
-      const end = list.scrollWidth - list.clientWidth;
-      const step = list.clientWidth * .6;
-      const remaining = direction > 0 ? end - list.scrollLeft : list.scrollLeft;
-      const distance = remaining <= step * 1.1 ? remaining : step;
-      list.scrollBy({ left: direction * distance, behavior: reduced.matches ? 'instant' : 'smooth' });
-    };
-    prev.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    list.addEventListener('scroll', update, { passive: true });
-    list.addEventListener('dragstart', event => event.preventDefault());
-    const resize = new ResizeObserver(update);
-    resize.observe(list);
-    list.cleanup = () => resize.disconnect();
-    update();
-  }
-  watchScroll();
-  choices.forEach(button => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    choices.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    panel.querySelector('.rank-viewport')?.cleanup?.();
-    clearEdgeHover();
-    panel.innerHTML = renderBoard(boards[button.dataset.board]);
-    watchScroll();
-  }));
 }
-

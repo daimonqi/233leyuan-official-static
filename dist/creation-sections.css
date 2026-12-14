@@ -112,3 +112,31 @@
   .c-footer-template{top:300px;left:50%;transform:translateX(-50%) scale(2.3);transform-origin:top center}
   .c-footer-template a{padding:8px 12px}
 }
+
+@media(min-width:744px){
+  #workshop .c-workshop-heading{flex-flow:row wrap;justify-content:center;align-items:center;gap:4px;margin-bottom:40px}
+  #workshop .c-workshop-heading h2{font-size:28px;line-height:36px}
+  #workshop .c-workshop-heading p{order:2;flex:0 0 100%;font-size:18px;line-height:24px}
+  #workshop .c-workshop-heading .l-creator-leaderboard-rank{width:108px;height:32px}
+}
+#workshop .c-resource-game{cursor:pointer;border-radius:20px;transition:background .2s,box-shadow .2s}
+@media (width >= 744px) {
+#workshop .c-resource-game.is-selected{background:white;box-shadow:0 8px 24px rgba(20,26,41,.16)}
+#workshop .c-resource-game.is-selected h3{color:#212121}
+#workshop .c-resource-game.is-selected::after{content:"";position:absolute;inset:0;z-index:6;border:2px solid #ff4d00;border-radius:inherit;pointer-events:none}
+}
+#workshop .c-resource-game.c-resource-copy{pointer-events:auto}
+.workshop-select,.workshop-expand{position:absolute;inset:0;z-index:3;background:transparent;border:0;padding:0;cursor:pointer;width:100%;height:100%}
+.workshop-select:focus-visible{outline:2px solid #ff5800;outline-offset:-3px;border-radius:inherit}
+.workshop-expand{inset:auto 16px 12px auto;width:32px;height:32px;background:#f5f5f5;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 8px #0002}
+.workshop-expand img{width:32px;height:32px;pointer-events:none}
+.workshop-expand:hover{background:white;transform:scale(1.06)}
+.c-resource-game .workshop-select{pointer-events:none}.c-resource-game .workshop-expand{z-index:5}
+
+#workshop .c-resource-game .c-resource-art{transform:none;box-shadow:none}
+#workshop .c-workshop-heading .l-creator-rank-arrow{display:block;width:16px;height:16px;filter:none}
+@media(min-width:744px){
+ #workshop .c-workshop-viewport{padding-block:40px;margin-block:-40px}
+ .creator-home #main .c-creation-hub{overflow-x:clip;overflow-y:visible}
+ #workshop .c-workshop-carousel{display:flow-root;overflow:visible}
+}

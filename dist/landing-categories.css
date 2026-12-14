@@ -45,6 +45,7 @@
   border:1px solid #e0e0e0;border-radius:12px;background:#fff;color:#212121;cursor:pointer;
 }
 .landing-category-directory .landing-category-more {text-decoration:none;width:92px;font-family:inherit;font-size:15px;line-height:18px;font-weight:600;white-space:nowrap}
+.landing-category-directory .landing-category-step {border-radius:50%}
 .landing-category-step img {width:16px;height:16px;transition:transform .16s ease}
 .landing-category-directory .category-prev img {transform:rotate(180deg)}
 .landing-category-directory .category-prev {position:absolute;left:0;z-index:3;box-shadow:-18px 0 0 6px white}

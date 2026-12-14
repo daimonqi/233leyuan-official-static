@@ -1,0 +1,7 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#F5F5F5"/>
+<path d="M10 15V12C10 10.8954 10.8954 10 12 10H15" stroke-width="2" stroke="#212121"/>
+<path d="M22 17V20C22 21.1046 21.1046 22 20 22H17" stroke-width="2" stroke="#212121"/>
+<path d="M22 15V12C22 10.8954 21.1046 10 20 10H17" stroke-width="2" stroke="#212121"/>
+<path d="M10 17V20C10 21.1046 10.8954 22 12 22H15" stroke-width="2" stroke="#212121"/>
+</svg>

@@ -4,7 +4,7 @@ import { defaultGames } from './home-featured-data.js';
 import { categoryGames } from './category-games-data.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tints = ['223,238,227','234,224,247','223,233,244','244,226,224','226,231,247','223,238,227','223,233,244','244,226,224'];
+const tints = ['223,238,227','234,224,247','226,231,247','244,226,224','226,231,247','223,238,227','226,231,247','244,226,224'];
 const defaultGroup = { games: defaultGames, moreUrl: 'https://www.233leyuan.com/mini-game' };
 const groupFor = category => category === '233创作' ? defaultGroup : categoryGames[category];
 

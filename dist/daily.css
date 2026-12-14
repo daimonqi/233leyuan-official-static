@@ -87,7 +87,7 @@
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 50%;
   background: rgba(255,255,255,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M12.5 4 6.5 10l6 6' fill='none' stroke='%23212121' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center no-repeat;
   background-size: 16px;
   background-color: #ffffff4d;
@@ -120,7 +120,7 @@
 .daily-stage .daily-item.is-leaving {
   pointer-events: none;
 }
-.daily-item, .daily-empty-card {
+.daily-item {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -145,7 +145,7 @@
   filter: blur(40px);
   opacity: .15;
 }
-.daily-item[data-offset="0"], .daily-empty-card {
+.daily-item[data-offset="0"] {
   width: calc(420 * var(--unit));
   height: calc(480 * var(--unit));
   z-index: 2;
@@ -159,7 +159,7 @@
   width: calc(270 * var(--unit));
   height: calc(360 * var(--unit));
 }
-:is(.daily-item, .daily-empty-card) time {
+.daily-item time {
   display: grid;
   position: absolute;
   left: var(--pad);
@@ -174,7 +174,7 @@
   box-shadow: 0 6px 18px #21212110;
   overflow: hidden;
 }
-:is(.daily-item, .daily-empty-card) time span {
+.daily-item time span {
   font-size: calc(14 * var(--unit));
   line-height: calc(21 * var(--unit));
   background: var(--text-primary);
@@ -229,7 +229,7 @@
   opacity: clamp(0, (var(--daily-reveal) - .36) * 10000, 1);
 }
 .daily-item { --pad: calc(23 * var(--unit)); }
-.daily-item[data-offset="0"], .daily-empty-card { --pad: calc(25 * var(--unit)); }
+.daily-item[data-offset="0"] { --pad: calc(25 * var(--unit)); }
 .daily-info {
   position: absolute;
   inset: auto var(--pad) var(--pad);
@@ -298,7 +298,7 @@
   white-space: nowrap;
 }
 @media (min-width: 1101px) {
-  .daily-dates { width:761px; justify-content:space-between; }
+  .daily-dates { width:825px; justify-content:space-between; }
   .daily-dates button, .daily-dates a { padding-inline:12px; }
 }
 .daily-dates a.daily-trailer {
@@ -311,10 +311,20 @@
   border-radius: 999px;
   transition: background-color .24s cubic-bezier(.22,1,.36,1);
 }
+.daily-trailer span { display:none; }
+@media (width >= 744px) {
+  .daily-dates a.daily-trailer { display:flex;align-items:center;justify-content:center;gap:4px;flex-basis:116px; }
+  .daily-trailer span { display:inline; }
+}
+@media (744px <= width < 825px) {
+  .daily-dates .daily-date-track button { flex-basis:33.333333%; }
+  .daily-dates .daily-date-window { width:288px; }
+}
 .daily-date-window { overflow: clip; width: 447px; min-width: 0; }
 .daily-date-track { display: flex; justify-content: center; }
 .daily-dates .daily-date-track button { flex: 0 0 20%; min-width: 0; padding-inline: 0; }
 .daily-dates button[data-shift] {
+  border-radius: 50%;
   display: grid;
   place-items: center;
   flex: 0 0 36px;
@@ -329,36 +339,20 @@
 .daily-dates button[aria-current="date"] { background: linear-gradient(115deg,#ff4d00 55%,#ff9500); color: white; font-weight:600; }
 .daily-dates [data-shift] svg { transform: translateX(-1px); }
 .daily-dates [data-shift="-1"] { transform: rotate(180deg); }
-.daily-empty-card {
-  background: linear-gradient(160deg, #fff 40%, #fcfbfa);
-}
-.daily-empty-tile {
+.daily-toast {
   position: absolute;
+  z-index: 5;
+  top: 50%;
   left: 50%;
-  top: 43.125%;
-  width: calc(112 * var(--unit));
-  aspect-ratio: 1;
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  border: calc(5 * var(--unit)) solid #fff;
-  border-radius: calc(19 * var(--unit));
-  box-shadow: 0 calc(5 * var(--unit)) calc(12 * var(--unit)) #362f291a;
-  background: #e5f2e9;
-  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
-}
-.daily-empty-tile:first-child { left: 34.762%; top: 45.833%; --tilt: -14deg; background: #f6ebdc; }
-.daily-empty-tile:last-child { left: 65.238%; top: 45.833%; --tilt: 13deg; background: #e9eff8; }
-.daily-empty-tile img { width: 100%; height: 100%; object-fit: contain; }
-.daily-empty-card p {
-  position: absolute;
-  inset: 64.6% 0 auto;
-  margin: 0;
-  color: var(--text-primary);
-  text-align: center;
-  font-weight: 600;
-  font-size: calc(20 * var(--unit));
-  line-height: 1.4;
+  transform: translate(-50%, -50%);
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: rgb(26 26 28 / 90%);
+  color: white;
+  font-size: 15px;
+  line-height: 22px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 @media (max-width: 1100px) {
   .home-daily { padding-top: 80px; margin-top: 48px; }

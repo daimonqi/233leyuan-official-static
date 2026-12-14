@@ -16,7 +16,7 @@ function setup(viewport) {
   const initialPhase = isPosts || viewport.dataset.carouselAlign === 'start' ? 0 : -parseFloat(getComputedStyle(track).left || 0) - viewport.getBoundingClientRect().left;
   const controller = new AbortController();
   const { signal } = controller;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
   const copies = [];
   const paged = !!viewport.closest('.l-creators-leaderboard');
   const narrow = matchMedia('(width < 744px)');
@@ -84,7 +84,9 @@ function setup(viewport) {
         if (!cycle || pageFrame) return;
         if (compact) {
           const left = viewport.scrollLeft;
-          const next = direction > 0 ? stops.find(x => x > left + 1) : stops.findLast(x => x < left - 1);
+          const stride = stops[1] || viewport.clientWidth;
+          const count = narrow.matches ? 1 : Math.max(1, Math.round(viewport.clientWidth / stride));
+          const next = stops[Math.min(stops.length - 1, Math.max(0, stops.indexOf(nearestStop(left)) + direction * count))];
           if (next !== undefined) settle(next);
           return;
         }
@@ -131,23 +133,23 @@ function setup(viewport) {
     if (destroyed) return;
     if (isPosts) { updatePostEdges(); return; }
     let phase = initialized && cycle ? modulo(viewport.scrollLeft - origin, cycle) / cycle : null;
-    if (paged && (compact || narrow.matches)) {
+    if (paged) {
       cancelAnimationFrame(pageFrame);
       pageFrame = 0;
       const index = compact ? stops.indexOf(nearestStop(viewport.scrollLeft))
         : cycle ? Math.round(modulo(position - origin, cycle) / cycle * originals.length) % originals.length : 0;
-      compact = narrow.matches;
+      compact = true;
       endPointer(null);
       copies.splice(0).forEach(({ copy }) => copy.remove());
       origin = position = 0;
       expectedScroll = null;
       initialized = false;
       if (compact) {
-        // On phones the real cards form a finite row. Include the last partial stride.
+        // Creator cards form a finite row at every width. Include the last partial stride.
         cycle = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
         stops = [...new Set(originals.map(card => Math.min(cycle, card.offsetLeft - originals[0].offsetLeft)))];
         viewport.classList.toggle('creator-carousel', cycle > 0);
-        viewport.scrollLeft = stops[index] ?? 0;
+        viewport.scrollLeft = stops[Math.min(index, stops.length - 1)] ?? 0;
         updateCreatorEdges();
         return;
       }
@@ -394,3 +396,4 @@ function setup(viewport) {
   viewport._creatorCarouselCleanup = cleanup;
   return cleanup;
 }
+

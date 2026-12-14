@@ -16,7 +16,7 @@ function renderCalendar(key) {
   const arrow = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.2222 3.0556 14.1667 10 7.2222 16.9444" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const dates = Array.from({ length: 17 }, (_, i) => {
     const value = shift(key, i - 8);
-    return `<button data-date="${value}" ${i === 8 ? 'aria-current="date"' : 'tabindex="-1"'}>${dateLabel(value)}</button>`;
+    return `<button data-full-date="${dateLabel(value)}" data-date="${value}" ${i === 8 ? 'aria-current="date"' : 'tabindex="-1"'}>${dateLabel(value)}</button>`;
   });
   return `<button data-date="${TODAY}">今天</button>
     <button data-shift="-1" aria-label="前一天">${arrow}</button>
@@ -27,7 +27,7 @@ function renderCalendar(key) {
       <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="13" cy="13" r="9.5"/>
         <path d="M13 7.8V13L16.6 15.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      </svg><span>游戏预告</span>
     </a>`;
 }
 
@@ -40,11 +40,10 @@ function renderDateBadge(key) {
   return `<time datetime="${key}"><span>${Number(key.slice(5, 7))}月</span>${Number(key.slice(8))}</time>`;
 }
 
-function renderGame(key, index, offset, neighbor = false) {
+function renderGame(key, index, offset) {
   const game = dailyData[key].games[index];
-  const action = neighbor ? `data-neighbor="${key}" data-game-index="${index}" tabindex="-1" aria-label="切换到${game.title}"` : `data-index="${index}"`;
   return `
-    <a class="daily-item" href="${game.href}" ${action} data-offset="${offset}" target="_blank" rel="noopener"
+    <a class="daily-item" href="${game.href}" data-index="${index}" data-offset="${offset}" target="_blank" rel="noopener"
       style="--art:url('${asset(game.cover)}')">
       ${renderDateBadge(key)}
       <div class="daily-media">
@@ -58,30 +57,9 @@ function renderGame(key, index, offset, neighbor = false) {
     </a>`;
 }
 
-function nearbyGames(key, direction) {
-  const dates = Object.keys(dailyData).filter(date => direction < 0 ? date < key : date > key).sort();
-  if (direction < 0) dates.reverse();
-  const result = [];
-  for (const date of dates) {
-    const count = dailyData[date].games.length;
-    for (let i = 0; i < count && result.length < 2; i++) {
-      const index = direction < 0 ? count - 1 - i : i;
-      result.push(renderGame(date, index, direction * (result.length + 1), true));
-    }
-    if (result.length === 2) break;
-  }
-  return result.join('');
-}
-
 function renderCards(key) {
-  const games = dailyData[key]?.games;
-  if (games?.length) return games.map((_, i) => renderGame(key, i, relativeSlot(i, games.length))).join('');
-  const art = ['adventure', 'sandbox', 'casual'].map(name =>
-    `<span class="daily-empty-tile"><img src="./assets/discovery-current/${name}.png" alt="" draggable="false"></span>`
-  ).join('');
-  return nearbyGames(key, -1) + `<div class="daily-empty-card" data-offset="0" tabindex="0" role="group" aria-label="${key}，该日期暂无游戏">
-    ${renderDateBadge(key)}<div aria-hidden="true">${art}</div><p>该日期暂无游戏</p>
-  </div>` + nearbyGames(key, 1);
+  const games = dailyData[key].games;
+  return games.map((_, i) => renderGame(key, i, relativeSlot(i, games.length))).join('');
 }
 
 export function renderDaily() {
@@ -89,6 +67,7 @@ export function renderDaily() {
     <canvas class="daily-grid" aria-hidden="true"></canvas>
     <div class="home-section"><h2>每日游戏<span lang="en">Daily</span></h2></div>
     <div class="daily-stage home-section">
+      <div class="daily-toast" role="status" hidden>当前日期暂无游戏。</div>
       <div class="daily-viewport">
         <div class="daily-strip">
           <div class="daily-deck" data-day="${TODAY}" data-intro>${renderCards(TODAY)}</div>
@@ -172,7 +151,7 @@ export function setupDaily() {
   let deck = root.querySelector('.daily-deck');
   const dots = root.querySelector('.daily-dots');
   const dock = root.querySelector('.daily-dates');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
   setupGrid(root, reduced);
   let active = 0;
   let playback;
@@ -281,14 +260,6 @@ export function setupDaily() {
   function refresh(index = 0) {
     playback?.cancel();
     playback = null;
-    if (deck.querySelector('.daily-empty-card')) {
-      active = 0;
-      dots.replaceChildren();
-      edges.forEach(button => {
-        button.hidden = !deck.querySelector(`[data-neighbor][data-offset="${button.dataset.step}"]`);
-      });
-      return;
-    }
     edges.forEach(button => { button.hidden = deck.children.length < 2; });
     dots.innerHTML = [...deck.querySelectorAll('.daily-item')].map((card, index) =>
       `<button data-index="${index}" aria-label="切换到${card.querySelector('b').textContent}"><span></span></button>`
@@ -321,7 +292,8 @@ export function setupDaily() {
     for (const [i, button] of [...track.children].entries()) {
       const value = shift(key, i - 8);
       button.dataset.date = value;
-      button.textContent = dateLabel(value);
+      button.dataset.fullDate = dateLabel(value);
+      button.textContent = matchMedia("(width < 744px)").matches ? button.dataset.fullDate.split(" ")[0] : button.dataset.fullDate;
       button.tabIndex = i === 8 ? 0 : -1;
       if (i === 8) button.setAttribute('aria-current', 'date');
       else button.removeAttribute('aria-current');
@@ -331,57 +303,23 @@ export function setupDaily() {
     slide(track, distance, duration);
   }
 
-  function openNeighbor(card) {
-    if (!card || rolling) return;
-    const key = card.dataset.neighbor;
-    const gameIndex = Number(card.dataset.gameIndex);
-    const offset = Number(card.dataset.offset);
-    scrollCalendar(key, daysBetween(selected, key), motion.duration, false);
-    clearTransientCards();
-    const current = [...deck.children];
-    const available = new Map(current.filter(el => el.dataset.neighbor === key)
-      .map(el => [Number(el.dataset.gameIndex), el]));
-    const fragment = document.createElement('template');
-    fragment.innerHTML = renderCards(key);
-    const incoming = [...fragment.content.children];
-    for (const [i, item] of incoming.entries()) {
-      const existing = available.get(i);
-      if (existing) {
-        // Keep the actual side card mounted as its icon expands to the cover.
-        delete existing.dataset.neighbor;
-        delete existing.dataset.gameIndex;
-        existing.dataset.index = i;
-        deck.append(existing);
-      } else {
-        item.dataset.offset = relativeSlot(i - gameIndex, incoming.length);
-        deck.append(item);
-        if (!reduced.matches) item.animate([{opacity:0}, {opacity:1}], {...motion, id:'daily-entry'});
-      }
-    }
-    for (const old of current) {
-      if (old.hasAttribute('data-index')) continue;
-      if (reduced.matches) { old.remove(); continue; }
-      old.inert = true;
-      old.classList.add('is-leaving');
-      old.style.zIndex = '0';
-      stage.prepend(old);
-      const exit = old.animate([{translate:'0px', opacity:1},
-        {translate:-offset * stride() + 'px', opacity:0}], {...motion, fill:'forwards'});
-      exit.onfinish = () => old.remove();
-    }
-    deck.dataset.day = selected = key;
-    refresh(gameIndex);
-  }
-
   function stepGame(step) {
-    if (deck.querySelector('.daily-empty-card')) {
-      openNeighbor(deck.querySelector(`[data-neighbor][data-offset="${step}"]`));
-    } else select(active + step);
+    select(active + step);
   }
 
+  const toast = root.querySelector('.daily-toast');
+  let toastTimer;
   function goToDate(key, keyboard = false) {
     const delta = daysBetween(selected, key);
     if (!delta) return slide(track, position(track), 240);
+    clearTimeout(toastTimer);
+    if (!dailyData[key]?.games?.length) {
+      toast.hidden = false;
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2000);
+      if (track.style.translate) slide(track, position(track), 240);
+      return;
+    }
+    toast.hidden = true;
     const steps = Math.min(6, Math.abs(delta));
     const direction = Math.sign(delta);
     const duration = 430 + 135 * steps;
@@ -514,12 +452,6 @@ export function setupDaily() {
     slide(stage, dx, change ? motion.duration : 240);
   });
   root.addEventListener('click', event => {
-    const neighbor = event.target.closest('[data-neighbor]');
-    if (neighbor) {
-      event.preventDefault();
-      openNeighbor(neighbor);
-      return;
-    }
     const card = event.target.closest('[data-index]');
     if (!card) return;
     if (Number(card.dataset.index) !== active) {
@@ -544,3 +476,5 @@ export function setupDaily() {
   reduced.addEventListener('change', play);
   document.addEventListener('visibilitychange', play);
 }
+
+

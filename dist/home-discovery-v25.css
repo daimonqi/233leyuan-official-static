@@ -106,14 +106,13 @@
 
   .recommendation { container:recommended / inline-size; }
   .recommendation > .u-heading { margin-bottom:var(--home-title-gap); }
-  /* Master width 1552 = 764 + 24 + 764. Two 372px pictures leave a 20px
-     inner gutter. The row gutter scales to 20 × 9/16 so both sides align. */
+  /* Shared gutters for both halves and the 2x2 grid. */
   .recommendation > .u-hero {
     grid-template-columns:repeat(2, minmax(0,1fr));
-    column-gap:calc(100% * 24 / 1552);
+    column-gap:var(--home-col-gap);
     aspect-ratio:1552/429.75;
   }
-  .recommendation .u-hero-small-grid { gap:calc(100% * 20 / 764); }
+  .recommendation .u-hero-small-grid { gap:var(--home-col-gap); }
   .recommendation .u-hero :is(.u-hero-main,.u-hero-small) {
     width:100%;
     height:auto;

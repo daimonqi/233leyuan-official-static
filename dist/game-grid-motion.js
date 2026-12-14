@@ -2,6 +2,7 @@ import { waitForMotionReady } from './motion-ready.js';
 
 let previousCleanup;
 const EXTRA_GROUPS = [
+ ['.rank-line','.rank-row','.rank-picture','.rank-row-copy'],
  ['.u-popular-grid','.u-popular-card','.u-popular-cover','.u-popular-copy'],
  ['.l-creator-follow-grid','.l-leaderboard-card','.l-leaderboard-works','.l-leaderboard-identity,.l-leaderboard-statistics'],
  ['.c-workshop-track','.c-resource-card','.c-resource-art','.c-resource-caption'],
@@ -19,7 +20,7 @@ const expoOut = value => value >= 1 ? 1 : value <= 0 ? 0 : 1 - 2 ** (-10 * value
 // clock; returning while it is still visible never reverses the entrance.
 export function setupGameGridMotion(root = document.querySelector('#main')) {
   previousCleanup?.();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
   if (!root || reduced.matches || !window.IntersectionObserver ||
       !CSS.supports('translate', '1px 0') || !CSS.supports('clip-path', 'inset(15%)')) return () => {};
 
@@ -252,3 +253,4 @@ export function setupGameGridMotion(root = document.querySelector('#main')) {
   });
   return cleanup;
 }
+

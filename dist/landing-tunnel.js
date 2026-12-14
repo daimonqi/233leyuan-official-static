@@ -1,35 +1,14 @@
-import { landingGames, landingGalleryGeometry } from './landing-gallery.js';
+import { landingGames, galleryCard, landingGalleryGeometry } from './landing-gallery.js?v=1214-arc5';
 import { galleryEntrance, GALLERY_ENTRANCE_DURATION } from './landing-gallery-entrance.js';
 
-// A continuous curved ribbon, rendered independently of the rest of the page.
 // The seven original game covers remain in their Figma order.
 const CARD_WIDTH = landingGalleryGeometry.width / 100;
-const CARD_HEIGHT = landingGalleryGeometry.height / 100;
 const CARD_RADIUS = landingGalleryGeometry.radius / 100;
 const PITCH = landingGalleryGeometry.pitch / 100;
 const SPEED = .42 * 3.4 / 1.8;
-const SEGMENTS = 72;
+const SEGMENTS = 1;
 const mod = (n, d) => ((n % d) + d) % d;
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-
-// Sample an ellipse by distance, so images travel at a constant surface speed.
-const arc = [{ s: 0, x: 0, z: -15.4, angle: 0 }];
-for (let i = 1; i <= 4096; i++) {
-  const angle = i / 4096 * 2.25;
-  const x = 5.25 * Math.sin(angle), z = -7.4 - 8 * Math.cos(angle);
-  const previous = arc[i - 1];
-  arc.push({ s: previous.s + Math.hypot(x - previous.x, z - previous.z), x, z, angle });
-}
-function surface(distance) {
-  const direction = Math.sign(distance) || 1;
-  let s = Math.abs(distance);
-  // The source ellipse supplies the curvature, including at both exits.
-  s = Math.min(arc.at(-1).s, s);
-  let low = 0, high = arc.length - 1;
-  while (high - low > 1) { const mid = (low + high) >> 1; if (arc[mid].s < s) low = mid; else high = mid; }
-  const a = arc[low], b = arc[high], mix = (s - a.s) / (b.s - a.s);
-  return { x: direction * (a.x + (b.x - a.x) * mix), z: a.z + (b.z - a.z) * mix };
-}
 
 const vertexShader = `
 attribute vec3 aPosition;
@@ -58,32 +37,16 @@ uniform float uRadius;
 uniform float uEdgeAA;
 uniform float uPresence;
 uniform float uReveal;
-uniform vec2 uIntroView;
-uniform vec2 uRenderSize;
 uniform float uIntroTime;
 varying vec2 vUV;
 vec3 introCardColor() {
-  // Keep the placeholder light and neutral, with only a soft screen-space tint.
-  // The tint fades with the whole cover and never changes its final colours.
-  vec2 pixel = (gl_FragCoord.xy/uRenderSize-.5)*uIntroView;
-  float radius = min(220.,min(uIntroView.x,uIntroView.y)*.5);
-  vec2 q = abs(pixel)-uIntroView*.5+radius;
-  float distance = max(-(length(max(q,0.))+min(max(q.x,q.y),0.)-radius),0.);
-  float spread = uIntroView.x <= 1024. ? 31. : 62.;
-  float near = distance/spread, far = distance/(spread*1.9);
-  float profile = .72*exp(-.5*near*near)+.28*exp(-.5*far*far);
-  float phase = fract(atan(pixel.y,pixel.x)/6.2831853+.5+uIntroTime*.09)*4.;
-  float blend = smoothstep(0.,1.,fract(phase));
-  // Covers and this understated pastel are both sampled in sRGB space.
-  vec3 a=vec3(.882,.267,.333), b=vec3(0.,.878,.565);
-  vec3 c=vec3(0.,.349,.878), d=vec3(.271,.149,1.);
-  vec3 tint = phase<1. ? mix(a,b,blend) : phase<2. ? mix(b,c,blend)
-    : phase<3. ? mix(c,d,blend) : mix(d,a,blend);
-  vec3 pastel = mix(vec3(.96),tint,.16);
-  return mix(vec3(.91,.92,.93),pastel,profile*.18);
+  // Match the loading.css skeleton gradient.
+  float t = .5 - .5*cos(6.2831853*fract(uIntroTime/1.8)*.5);
+  float sweep = (vUV.x+1.2-2.64*t)/2.2 + (.5-vUV.y)*.07;
+  float glow = max(0.,1.-abs(sweep-.44)/.19);
+  return mix(vec3(240.,242.,244.),vec3(248.,249.,250.),glow)/255.;
 }
 void main() {
-  // Measure in the card's surface units, so a circular corner follows the curved mesh and perspective.
   vec2 p = abs((vUV-.5)*uCardSize) - (uCardSize*.5-vec2(uRadius));
   float edge = length(max(p,0.)) + min(max(p.x,p.y),0.) - uRadius;
   float aa = max(${derivatives ? 'fwidth(edge)' : 'uEdgeAA'}, .00001);
@@ -153,14 +116,14 @@ function createRenderer(canvas, images) {
   });
   const attrib = (p, name) => gl.getAttribLocation(p, name);
   const uniform = (p, name) => gl.getUniformLocation(p, name);
-  const locations = { position: attrib(cards,'aPosition'), uv: attrib(cards,'aUV'), view: uniform(cards,'uView'), focal: uniform(cards,'uFocal'), image: uniform(cards,'uImage'), crop: uniform(cards,'uCrop'), cardSize: uniform(cards,'uCardSize'), radius: uniform(cards,'uRadius'), edgeAA: uniform(cards,'uEdgeAA'), presence: uniform(cards,'uPresence'), reveal: uniform(cards,'uReveal'), renderSize: uniform(cards,'uRenderSize'), introView: uniform(cards,'uIntroView'), introTime: uniform(cards,'uIntroTime'), screen: attrib(composite,'aPosition'), scene: uniform(composite,'uScene') };
+  const locations = { position: attrib(cards,'aPosition'), uv: attrib(cards,'aUV'), view: uniform(cards,'uView'), focal: uniform(cards,'uFocal'), image: uniform(cards,'uImage'), crop: uniform(cards,'uCrop'), cardSize: uniform(cards,'uCardSize'), radius: uniform(cards,'uRadius'), edgeAA: uniform(cards,'uEdgeAA'), presence: uniform(cards,'uPresence'), reveal: uniform(cards,'uReveal'), introTime: uniform(cards,'uIntroTime'), screen: attrib(composite,'aPosition'), scene: uniform(composite,'uScene') };
   const vertices = new Float32Array(SEGMENTS * 6 * 5);
   let width = 0, height = 0, cardZoom = 1;
   function resize() {
     cardZoom = parseFloat(getComputedStyle(canvas).getPropertyValue('--landing-card-zoom')) || 1;
     const rect = canvas.getBoundingClientRect();
     const ratio = Math.min(devicePixelRatio || 1, 1.75);
-    width = rect.width; height = rect.height;
+    width = Math.max(1,rect.width); height = Math.max(1,rect.height);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     gl.bindTexture(gl.TEXTURE_2D, scene);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -185,12 +148,9 @@ function createRenderer(canvas, images) {
     gl.vertexAttribPointer(locations.position,3,gl.FLOAT,false,20,0);
     gl.vertexAttribPointer(locations.uv,2,gl.FLOAT,false,20,12);
     gl.uniform2f(locations.view,width,height);
-    gl.uniform2f(locations.renderSize,canvas.width,canvas.height);
-    gl.uniform2f(locations.introView,width,height);
     gl.uniform1f(locations.introTime,elapsed);
-    const focal = Math.max(width / 1920, .43) * landingGalleryGeometry.perspective * cardZoom;
+    const focal = Math.max(width / 1920, .43) * 1000 * cardZoom;
     gl.uniform1f(locations.focal,focal);
-    gl.uniform2f(locations.cardSize,CARD_WIDTH,CARD_HEIGHT);
     gl.uniform1f(locations.radius,CARD_RADIUS);
     gl.uniform1i(locations.image,0); gl.activeTexture(gl.TEXTURE0);
     const entrance = galleryEntrance(elapsed);
@@ -206,19 +166,20 @@ function createRenderer(canvas, images) {
       if (appearance.presence === 0) continue;
       gl.uniform1f(locations.presence,appearance.presence);
       gl.uniform1f(locations.reveal,appearance.reveal);
-      const origin = surface(center);
+      const layout = galleryCard(center/PITCH);
+      const origin = {x:layout.x/100,z:-10};
+      const w=layout.width/100, h=layout.height/100;
+      gl.uniform2f(locations.cardSize,w,h);
       gl.uniform1f(locations.edgeAA,Math.max(.00001,-origin.z/(focal*canvas.height/height)));
       const angle = fold * (1 - clamp((Math.abs(center)-8)/5,0,1));
       const cosine = Math.cos(angle), sine = Math.sin(angle);
       let cursor = 0;
       function point(u, v) {
-        const p = surface(center + (u-.5)*CARD_WIDTH*entrance.scale);
-        const x = p.x-origin.x, z = p.z-origin.z;
-        vertices[cursor++]=origin.x+x*cosine+z*sine;
-        // Growth is anchored at the top edge, as in the reference. At scale 1
-        // this is exactly the original centred card geometry.
-        vertices[cursor++]=CARD_HEIGHT*.5+(v-1)*CARD_HEIGHT*entrance.scale;
-        vertices[cursor++]=origin.z-x*sine+z*cosine;
+        const x=(u-.5)*w*entrance.scale;
+        const depthRatio=layout.height/(u===0?layout.left:layout.right);
+        vertices[cursor++]=(origin.x+x*cosine)*depthRatio;
+        vertices[cursor++]=h*.5+(v-1)*h*entrance.scale;
+        vertices[cursor++]=origin.z*depthRatio-x*sine;
         vertices[cursor++]=u; vertices[cursor++]=v;
       }
       for(let segment=0;segment<SEGMENTS;segment++){
@@ -226,7 +187,7 @@ function createRenderer(canvas, images) {
         point(a,0);point(b,0);point(a,1);point(a,1);point(b,0);point(b,1);
       }
       const imageAspect=images[game].naturalWidth/images[game].naturalHeight;
-      const targetAspect=CARD_WIDTH/CARD_HEIGHT;
+      const targetAspect=w/h;
       gl.uniform2f(locations.crop,Math.min(1,targetAspect/imageAspect),Math.min(1,imageAspect/targetAspect));
       gl.bindTexture(gl.TEXTURE_2D,textures[game]);
       gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);

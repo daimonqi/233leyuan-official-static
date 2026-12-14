@@ -25,7 +25,7 @@ function setupFooterGlow(root, signal) {
 
 export function setupSectionMotion(root = document.querySelector('#main')) {
   previousCleanup?.();
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
   if (!root || reducedMotion.matches || !window.IntersectionObserver ||
       !Element.prototype.animate || !CSS.supports('translate', '0 1px')) return () => {};
   const controller = new AbortController();
@@ -227,6 +227,8 @@ export function setupSectionMotion(root = document.querySelector('#main')) {
 
   try {
     setupFooterGlow(root, signal);
+    add('.rank-desktop > h2,.rank-board-head');
+    add('.rank-tab-bar,.rank-board > .rank-all', 'content');
     add('.landing-copy h1,.c-workshop-heading h2,.c-ai-heading h2,.l-creators-title h2,.c-footer-copy h2', 'characters');
     add('.landing-copy>p,.landing-community,.c-workshop-heading>p,.c-ai-heading>p,.l-creators-header>p,.c-footer-copy>div>p', 'body');
     add('.c-ai-create,.c-footer-actions', 'cta');
@@ -264,3 +266,4 @@ export function setupSectionMotion(root = document.querySelector('#main')) {
   previousCleanup = cleanup;
   return cleanup;
 }
+

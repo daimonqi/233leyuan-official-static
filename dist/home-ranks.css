@@ -5,7 +5,7 @@
   .rank-desktop {
     --rank-cols: 1;
     --rank-gap: var(--home-col-gap, 16px);
-    --rank-peek: min(48px, calc((100vw - 100cqw) / 2));
+    --rank-peek: 0px;
     display: flex;
     min-width: 0;
     flex-direction: column;
@@ -82,7 +82,7 @@
   padding: 12px var(--rank-peek) 24px 12px;
   margin: -12px calc(-1 * var(--rank-peek)) -24px -12px;
   scroll-padding-inline: 12px var(--rank-peek);
-  mask-image: linear-gradient(90deg, #000 calc(100% - var(--rank-peek) + 6px), transparent);
+  mask-image: none;
 }
 .rank-tabs::-webkit-scrollbar, .rank-line::-webkit-scrollbar { display: none; }
 .rank-board {
@@ -293,7 +293,7 @@
 .rank-track { display: flex; align-items: stretch; gap: 24px; width: max-content; }
 .rank-viewport:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 4px; border-radius: 16px; }
 .rank-nav, .rank-view-all { position: absolute; z-index: 2; top: calc(var(--rank-height) / 2); transform: translateY(-50%); display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border: 1px solid var(--separator); border-radius: 12px; background: var(--surface); box-shadow: 0 4px 16px #2121210c; }
-.rank-nav { width: 40px; }
+.rank-nav { width: 40px; border-radius: 50%; }
 .rank-nav, .rank-view-all { z-index: 16; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
 .rank-hover-prev .rank-prev:not(:disabled), .rank-hover-next .rank-next:not(:disabled), .rank-last.rank-hover-next .rank-view-all,
 .rank-nav:focus-visible, .rank-last .rank-view-all:focus-visible { opacity: 1; pointer-events: auto; }
