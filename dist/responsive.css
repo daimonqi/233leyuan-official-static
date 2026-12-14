@@ -1,0 +1,490 @@
+/* Responsive layout from preview v24. Local components own desktop visuals. */
+@media (width < 1440px) {
+html:has(body.creator-home) { overflow-x:clip;scrollbar-gutter:auto; }
+body.creator-home { width:100%;min-width:0;margin:0; }
+.creator-home .landing { width:100vw;max-width:none;margin-inline:0; }
+.creator-home .landing-light-field,
+.creator-home .landing::before,
+.creator-home .landing::after { inset:0;width:100%;max-width:none;height:100%; }
+.creator-home .landing-light-svg { width:100%;height:100%;max-width:none; }
+/* The original 48% maximum width must shrink both dimensions together. */
+.landing-directory .u-popular-cover { width:168px;max-width:48%;height:auto;aspect-ratio:168/96; }
+/* Category descriptions stay on one line at every width. */
+.landing-directory .u-popular-copy p {
+  display:block;-webkit-line-clamp:unset;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+/* Post thumbnails retain their original 112 × 80 frame at smaller widths. */
+.post-track a>img { height:auto;aspect-ratio:112/80;flex-shrink:0; }
+/* Scale mosaic gutters with the 355 × 154 artwork, preserving each tile ratio. */
+.l-leaderboard-card { container-type:inline-size; }
+.l-leaderboard-works { gap:calc(100cqw * 4 / 355); }
+}
+/* Give creator identity its own row on narrow desktop/tablet and mobile cards.
+   Preserve the existing avatar and typography; let content determine height. */
+@media (width <= 1280px) {
+  .creator-home .l-game-has-creator .l-game-meta {
+    display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+    height:auto;overflow:visible;
+  }
+  .creator-home .l-game-has-creator .l-game-creator { width:100%;min-width:0;flex:none; }
+  .creator-home .l-game-has-creator .l-game-creator > span { display:block;min-width:0; }
+  .creator-home .l-game-has-creator .l-meta-separator { display:none; }
+  .creator-home .l-game-has-creator .l-game-meta > p { width:100%;min-width:0; }
+}
+@media (width < 1920px) {
+  body.creator-home { --list-columns:2;--feature-columns:2; }
+  .l-game-grid { grid-template-columns:repeat(var(--list-columns),minmax(0,1fr)); }
+  .u-popular-grid,.u-discovery-grid { grid-template-columns:repeat(var(--feature-columns),minmax(0,1fr)); }
+}
+@media (width < 744px) {
+  .creator-home .page-content > .home-section { width:calc(100% - 24px); }
+  .l-game-grid { column-gap:8px; }
+  .u-popular-grid,.u-discovery-grid { column-gap:8px; }
+}
+@media (744px <= width < 1024px) {
+  body.creator-home { --list-columns:3; }
+}
+@media (834px <= width < 1280px) {
+  body.creator-home { --feature-columns:3; }
+}
+@media (1024px <= width < 1440px) {
+  body.creator-home { --list-columns:4; }
+}
+@media (1280px <= width < 1920px) {
+  body.creator-home { --feature-columns:4; }
+}
+@media (1440px <= width < 1920px) {
+  body.creator-home { --list-columns:5; }
+}
+/* Preserve horizontal artwork/copy; wrap whole cards into usable columns.
+   Below the two-column minimum, use the two-row swipe layout defined below. */
+@media (width < 1440px) {
+  .landing-directory .u-popular-grid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+    grid-auto-flow:row;gap:12px;overflow:visible;
+  }
+  .u-popular-copy h3 {
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  }
+}
+@media (width < 834px) {
+  .landing-directory .u-popular-grid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));
+  }
+}
+/* Retain downloads in the first row; the existing runtime moves the same search
+   and create controls into a second row. Its ResizeObserver tracks this height. */
+@media (width <= 900px) {
+  .creator-home.header-search-docked .site-header {
+    grid-template-columns:minmax(0,1fr) max-content;
+    grid-template-rows:72px 36px;height:120px;
+    padding:0 16px 12px;gap:0 12px;
+  }
+  .creator-home.header-search-docked .brand-area { grid-column:1;grid-row:1; }
+  .creator-home.header-search-docked .header-actions { grid-column:2;grid-row:1; }
+  .creator-home.header-search-docked .header-downloads { display:flex; }
+  .creator-home .header-tools { grid-column:1 / -1;grid-row:2;max-width:none;gap:8px; }
+  .creator-home .header-create-dock .landing-create {
+    width:100px;min-width:100px;gap:4px;padding:0 8px 0 12px;
+  }
+  .creator-home .header-create-dock .landing-create-label { display:inline; }
+  html:has(.creator-home.header-search-docked) { scroll-padding-top:132px; }
+}
+@media (width < 744px) {
+  .creator-home .site-header,.creator-home.header-search-docked .site-header { padding-inline:12px; }
+  .leyuan-search-panel.is-docked { left:12px;width:calc(100% - 24px); }
+}
+/* In narrow desktop/tablet headers, center the search field itself, allowing
+   the 44px create action and its 8px gap on its right. */
+@media (744px <= width <= 1400px) {
+  .creator-home.header-search-docked .site-header {
+    grid-template-columns:228px minmax(0,1fr) 176px;grid-template-rows:72px;
+    height:72px;padding:0 16px;gap:0 12px;
+  }
+  .creator-home.header-search-docked .brand-area { grid-column:1;grid-row:1; }
+  .creator-home.header-search-docked .header-tools {
+    grid-column:2;grid-row:1;justify-self:center;width:100%;max-width:640px;gap:8px;
+  }
+  .creator-home.header-search-docked .header-search-dock { flex:1;min-width:0; }
+  .creator-home.header-search-docked .header-search-dock .search-box { width:100%;min-width:0; }
+  .creator-home.header-search-docked .header-actions { grid-column:3;grid-row:1;justify-self:end;gap:12px; }
+  .creator-home.header-search-docked .header-downloads { display:flex;gap:8px; }
+  .creator-home.header-search-docked .header-download-label,
+  .creator-home.header-search-docked .header-create-dock .landing-create-label { display:none; }
+  .creator-home.header-search-docked .header-downloads.download-actions button { width:44px;height:44px;padding:0;gap:0; }
+  .creator-home.header-search-docked .header-create-dock .landing-create {
+    justify-content:center;width:44px;min-width:44px;padding:0;gap:0;
+  }
+  html:has(.creator-home.header-search-docked) { scroll-padding-top:84px; }
+}
+/* Standalone narrow-phone carousel. */
+@media (width < 744px) {
+  .u-hero { --hero-scale:1!important;aspect-ratio:auto;grid-template-columns:minmax(0,1fr);gap:12px; }
+  .u-hero-main { width:100%;height:auto;aspect-ratio:770/448;min-height:0; }
+  .u-hero-main-content { flex-wrap:wrap; }
+  .u-hero-copy { flex:1 1 180px; }
+  .u-hero-copy h1 { white-space:normal; }
+  .u-hero .u-play-main { margin-left:0; }
+  .u-hero-small-grid { grid-template-rows:auto;align-items:start; }
+  .u-hero .u-hero-small { height:auto;min-height:0;aspect-ratio:379/218; }
+  .u-hero-small-title { white-space:normal; }
+}
+@media (width < 744px) {
+  /* Keep the primary card's image frame proportional; fit the overlay separately. */
+  .u-hero-main { --hero-scale:.8; }
+  .u-hero-main-content { flex-wrap:nowrap;padding:12px;gap:8px; }
+  .u-hero-main .u-main-game-icon { width:40px;height:40px; }
+  .u-hero-main .u-play-main { width:88px;height:36px;font-size:14px;line-height:20px; }
+  .u-hero .u-hero-main .u-hero-copy h1 { font-size:18px;line-height:24px; }
+  .creator-home .u-hero-main .u-hero-copy p { font-size:12px;line-height:16px; }
+  .u-hero-copy { flex:1; }
+  .u-hero-copy h1 { display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden; }
+  /* Four original cards remain accessible without squeezing the image or text. */
+  .u-hero-small-grid {
+    grid-template-columns:none;grid-template-rows:auto;grid-auto-flow:column;
+    grid-auto-columns:min(84%,320px);overflow-x:auto;overflow-y:hidden;
+    padding-bottom:6px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+    touch-action:pan-x pan-y;
+  }
+  .u-hero .u-hero-small { scroll-snap-align:start; }
+}
+
+/* Compact phone typography: roles, not a global page scale. Keep image frames
+   and native search/date interactions intact. The 360 and 375 layouts share tokens. */
+@media (width < 744px) {
+  body.creator-home {
+    --home-card-title:14px;--home-meta:12px;--home-caption:12px;
+    --home-feature-title:16px;--section-gap:32px;
+    --mobile-body-line:20px;--mobile-meta-line:18px;
+  }
+  .creator-home .landing { height:auto;min-height:0; }
+  /* Fill the complete landing area again, matching the original light treatment. */
+  .creator-home .landing-light-field,
+  .creator-home .landing::before,
+  .creator-home .landing::after { inset:0;width:100%;height:100%;aspect-ratio:auto; }
+  .creator-home .landing .landing-search-actions { min-height:48px; }
+  /* Scale the existing Daily deck together, revealing more of both neighbours.
+     At 375px the active card becomes about 247 × 283px (420:480). */
+  .creator-home .home-daily { --unit:min(.81px,.157vw); }
+  .creator-home .landing-copy h1 { font-size:26px;line-height:34px; }
+  .creator-home .landing-copy p { font-size:14px;line-height:20px;margin-top:12px; }
+  .creator-home :is(.l-heading h2,.u-heading,.u-popular>h2,
+    .l-creator-leaderboard-heading h2,.home-posts h2,.home-news h2,.home-daily h2) {
+    font-size:16px;line-height:22px;
+  }
+  .creator-home :is(.l-heading,.l-creator-leaderboard-heading,.home-posts h2) { height:28px; }
+  .creator-home .l-creator-leaderboard-heading h2 { height:28px; }
+  .creator-home .l-creator-leaderboard-rank { font-size:14px;line-height:20px; }
+  .creator-home .home-daily h2 span { font-size:20px;line-height:26px; }
+  .creator-home .l-section { gap:12px; }
+  .creator-home .u-heading { margin-bottom:12px; }
+  .creator-home .home-news h2 { margin-bottom:12px; }
+  .creator-home :is(.l-game-copy h3,.u-popular-copy h3,.u-discovery-card h3,
+    .rank-info h3,.hn-card h3,.post-track h3,.hn-feed li) {
+    font-size:14px;line-height:var(--mobile-body-line);
+  }
+  .creator-home :is(.l-game-copy p,.l-game-meta,.u-popular-copy p,
+    .rank-info p,.hn-card p,.post-track span,.post-track time) {
+    font-size:12px;line-height:var(--mobile-meta-line);
+  }
+  .creator-home .l-game-copy h3 {
+    display:block;-webkit-line-clamp:unset;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .creator-home .u-discovery-card h3 {
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    white-space:normal;overflow:hidden;
+  }
+  .creator-home .l-game-card { gap:8px;padding-bottom:0; }
+  .creator-home .l-game-copy { gap:4px; }
+  .creator-home :is(.l-game-grid,.u-discovery-grid) { row-gap:16px; }
+  .creator-home .u-discovery { gap:12px; }
+  .creator-home .u-discovery-card { gap:6px; }
+  .creator-home .u-discovery-card h3 { margin-top:0; }
+  .creator-home .landing-directory { gap:16px; }
+  .creator-home .landing-directory .u-popular-card { gap:12px; }
+  .creator-home .landing-category-track .category-entry { font-size:14px;line-height:20px;padding-inline:12px; }
+  .creator-home .page-content > :is(.home-section,.c-creation-hub,.c-workshop,.c-ai,.l-creators-banner,.c-creation-footer) { margin-top:32px; }
+  .creator-home .page-content > .landing + .home-section { margin-top:24px; }
+  .creator-home .page-content > .home-section + .c-creation-hub { margin-top:32px; }
+  .creator-home .page-content > .home-posts { margin-top:32px;padding-top:16px; }
+  .creator-home .page-content > .home-section:has(.home-ranks) { margin-block:32px; }
+  .creator-home .post-track { padding-block:12px; }
+  .creator-home .post-track > a { min-height:120px;padding:16px;gap:12px; }
+  .creator-home .post-track h3 { min-height:40px; }
+  .creator-home .c-workshop-heading { padding-inline:12px;margin-bottom:16px; }
+  .creator-home .c-workshop-heading h2 { font-size:20px;line-height:26px; }
+  .creator-home .c-workshop-heading p { font-size:14px;line-height:20px; }
+  /* Workshop interiors are already scaled by .78: compensate text only to keep
+     its rendered sizes at 14 / 12 instead of shrinking the letters twice. */
+  .creator-home .c-resource-caption { padding:20px;gap:6px; }
+  .creator-home .c-resource-caption h3 { font-size:calc(14px / var(--workshop-scale));line-height:calc(20px / var(--workshop-scale)); }
+  .creator-home :is(.c-resource-tags,.c-resource-description,.c-resource-byline) {
+    font-size:calc(12px / var(--workshop-scale));line-height:calc(18px / var(--workshop-scale));
+  }
+  .creator-home .u-hero-main .u-hero-copy h1 { font-size:16px;line-height:22px; }
+  .creator-home .u-hero-main .u-hero-copy p { font-size:12px;line-height:18px;margin-top:4px; }
+  .creator-home .u-hero-small-title { font-size:14px;line-height:20px; }
+  .creator-home .rank-feature h3 { font-size:20px;line-height:26px; }
+  .creator-home .rank-feature > p { font-size:12px;line-height:18px;margin-top:8px; }
+  .creator-home .rank-info p { margin-top:4px;gap:4px; }
+  .creator-home .rank-choice button { font-size:14px;line-height:20px; }
+  .creator-home .rank-choice-top { font-size:18px;line-height:24px; }
+  .creator-home .hn-feed h3 { font-size:16px;line-height:22px; }
+  .creator-home .c-footer-copy h2 { font-size:26px;line-height:34px; }
+  .creator-home .c-footer-copy p { font-size:14px;line-height:20px;margin-top:12px; }
+  .creator-home .c-footer-copy { gap:16px; }
+}
+
+/* Desktop navigation uses the free height between the header and bottom toggle. */
+/* The 88px content gutter can accommodate only the existing 60px icon rail. */
+@media (744px <= width <= 1400px) {
+  .creator-home .navigation-rail,.creator-home .sidebar,
+  .creator-home.sidebar-collapsed .navigation-rail,.creator-home.sidebar-collapsed .sidebar { width:88px; }
+  .creator-home .sidebar nav { transition:none; }
+  .creator-home .sidebar-toggle { display:none; }
+}
+
+@media (744px <= width <= 1400px), (width > 1400px) and (height < 720px) {
+  .creator-home .sidebar #main-nav { top:var(--nav-fit-top,84px);transform:none;max-height:var(--nav-fit-height,calc(100dvh - 180px));overflow:auto;overscroll-behavior:contain; }
+  .creator-home.nav-short-viewport .sidebar-toggle {display:none}
+}
+@media (744px <= width <= 1400px) {
+  .creator-home .sidebar #main-nav {width:60px;left:14px;padding-inline:12px}
+  .creator-home .sidebar #main-nav :is(.nav-item,.nav-pager) {width:36px;padding:0 4px}
+  .creator-home .sidebar #main-nav .nav-label {display:none}
+}
+/* Reuse the nine existing navigation controls as a floating mobile dock.
+   CSS alone changes their placement, preserving selection and desktop state. */
+@media (width < 744px) {
+  /* Image badges/categories/statistics use 11px on phones, independent of
+     the 14px game names and author text outside the image. */
+  .creator-home .u-discovery-badge,.creator-home .u-hero-tag {
+    font-size:11px;line-height:14px;height:20px;padding-inline:6px;
+  }
+  .creator-home .u-discovery-stats { left:8px;right:8px;bottom:8px; }
+  .creator-home .u-discovery-stats .u-stat-group { gap:6px; }
+  .creator-home .u-discovery-stats .u-stat-group > span {
+    font-size:11px;line-height:14px;height:18px;padding:2px 6px;gap:3px;
+  }
+  .creator-home .u-discovery-stats .u-stat-group > span > img { width:12px;height:12px; }
+  /* Denser Daily texture; narrow the edge fade so adjacent cards stay legible. */
+  .creator-home .home-daily { --daily-grid-min-spacing:56; }
+  .creator-home .daily-viewport { --fade-width:4px; }
+  .creator-home .home-daily .daily-stage.home-section { width:100%;max-width:none;margin-inline:0; }
+  /* Swipe replaces paging controls; destination links remain visible. */
+  .creator-home :is(.landing-category-step,.creator-group-edge,.daily-edge,.rank-nav),
+  .creator-home .daily-dates button[data-shift] { display:none!important; }
+  .creator-home .rank-viewport { overflow-x:auto;touch-action:pan-x pan-y;overscroll-behavior-x:contain; }
+  .creator-home .l-creators-leaderboard .l-leaderboard-card { width:min(82cqw,300px); }
+  .creator-home .l-creators-leaderboard .l-creator-follow-grid { flex-wrap:nowrap;justify-content:flex-start; }
+  .creator-home .l-creators-leaderboard .creator-group-shell {
+    width:calc(100% + (100vw - 100%) / 2);align-self:flex-start;
+  }
+  .creator-home .l-creators-leaderboard .l-creator-follow-viewport {
+    border-radius:0;scroll-snap-type:x proximity;
+    mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent);
+  }
+  .creator-home .l-creators-leaderboard .l-leaderboard-card { scroll-snap-align:start; }
+  .creator-home .header-downloads .header-download-label { display:none; }
+  .creator-home .header-downloads [data-download-platform="app"] .header-download-label { display:inline;white-space:nowrap; }
+  .creator-home .header-downloads.download-actions button[data-download-platform="app"] {
+    width:auto;height:44px;padding:0 6px;gap:4px;flex:none;
+  }
+  /* Keep the compact pill and 8px edge clearance for image categories. */
+  .creator-home .l-game-category {
+    padding:0 8px 8px;font-size:11px;line-height:16px;font-weight:400;
+  }
+  .creator-home .l-game-category-label {
+    padding:2px 6px;font-size:11px;line-height:16px;font-weight:400;
+  }
+  /* Category controls: smaller artwork/type without shrinking the hit area. */
+  .creator-home .landing-category-directory .category-entry {
+    width:auto;min-width:0;padding-inline:12px;gap:6px;
+    font-size:14px;line-height:20px;
+  }
+  .creator-home .landing-category-directory .landing-category-create { gap:2px; }
+  .creator-home .landing-category-directory .landing-category-icon,
+  .creator-home .landing-category-directory .l-category img { width:16px;height:16px; }
+  .creator-home .landing-category-directory .landing-category-icon-brand { width:21.468px; }
+  .creator-home .landing-category-directory .landing-category-more { font-size:13px;line-height:18px; }
+  .creator-home .navigation-rail,
+  .creator-home.sidebar-collapsed .navigation-rail {
+    display:block;position:fixed;inset:auto auto calc(12px + env(safe-area-inset-bottom,0px)) 50%;
+    width:calc(100% - 24px);max-width:520px;height:60px;
+    transform:translateX(-50%);z-index:30;pointer-events:none;
+  }
+  .creator-home .sidebar,.creator-home.sidebar-collapsed .sidebar {
+    position:relative;inset:auto;display:block;width:100%;height:100%;
+    max-height:none;padding:0;overflow:visible;background:transparent;
+  }
+  .creator-home .sidebar nav,.creator-home.sidebar-collapsed .sidebar nav {
+    position:static;inset:auto;transform:none;display:grid;
+    grid-template-columns:repeat(9,minmax(0,1fr));gap:0;
+    width:100%;height:100%;margin:0;padding:8px;border-radius:30px;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
+    pointer-events:auto;
+  }
+  .creator-home .sidebar .nav-group { display:contents; }
+  .creator-home .sidebar .nav-item,.creator-home.sidebar-collapsed .sidebar .nav-item {
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-width:0;height:44px;padding:0;gap:0;border-radius:22px;
+  }
+  .creator-home .sidebar .nav-item .icon-slot { width:24px;height:24px;flex:none; }
+  .creator-home .sidebar .icon-slot img { width:24px;height:24px; }
+  .creator-home .sidebar .nav-item .nav-hover-motion {
+    top:-5.143px;left:-5.143px;width:34.286px;height:34.286px;
+  }
+  .creator-home .sidebar .nav-label,
+  .creator-home .sidebar .sidebar-toggle,
+  .creator-home .sidebar-name-tooltip { display:none!important; }
+  .creator-home .page-content { padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)); }
+  html:has(.creator-home) { scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
+}
+
+/* Align the creator heading to the same content rail as adjacent sections. */
+/* Player posts share the content edges; the next card remains fully opaque. */
+body.creator-home.mobile-search-open { overflow:hidden; }
+.mobile-search-back { display:none; }
+.leyuan-search-panel.is-mobile-page {
+  left:0!important;top:var(--mobile-search-top,0px)!important;width:100%!important;
+  height:var(--mobile-search-height,100dvh)!important;max-height:none!important;
+  padding:10px 20px max(12px,env(safe-area-inset-bottom)) 12px;gap:16px;
+  border:0;border-radius:0;box-shadow:none;
+}
+.leyuan-search-panel.is-mobile-page .mobile-search-back {
+  position:absolute;top:10px;left:12px;display:grid;place-items:center;width:24px;height:36px;
+  border:0;border-radius:12px;background:transparent;color:var(--text-primary);cursor:pointer;
+}
+.mobile-search-back svg { width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.leyuan-search-panel.is-mobile-page .search-box {
+  width:calc(100% - 32px);margin-left:32px;height:36px;min-height:36px;
+  padding:6px 12px;gap:8px;border:1px solid var(--brand-primary);border-radius:8px;
+  background:var(--surface);box-shadow:none;
+}
+.leyuan-search-panel.is-mobile-page .search-box::before,
+.leyuan-search-panel.is-mobile-page .search-box::after { content:none; }
+.leyuan-search-panel.is-mobile-page .search-box input { height:22px;line-height:22px;font-size:14px; }
+.mobile-search-leading { display:flex;flex:none;width:16px;height:16px;color:var(--text-primary); }
+.mobile-search-leading svg { width:100%;height:100%; }
+.mobile-search-divider { flex:none;width:1px;height:14px;background:var(--text-tertiary,#bdbdbd);margin-right:4px; }
+.leyuan-search-panel.is-mobile-page .search-box .search-submit {
+  width:24px;height:16px;min-width:24px;padding:0;border:0;border-radius:0;
+  background:none;box-shadow:none;color:var(--brand-primary);font:600 12px/16px "PingFang SC",sans-serif;
+}
+.leyuan-search-panel.is-mobile-page .leyuan-search-body { padding-inline:0; }
+.leyuan-search-panel.is-mobile-page .leyuan-search-results { grid-template-columns:minmax(0,1fr); }
+.leyuan-search-panel.is-mobile-page .element-scrollbar { display:none; }
+.leyuan-search-panel.is-mobile-page .leyuan-search-game { min-height:60px; }
+.leyuan-search-panel.is-mobile-page .leyuan-search-suggestion { min-height:32px; }
+.leyuan-search-panel.is-mobile-page .leyuan-search-tabs button { min-height:44px; }
+@media (width < 744px) {
+.creator-home .home-posts .post-viewport { mask-image:none;-webkit-mask-image:none; }
+.creator-home .home-posts .post-shell { width:100%; }
+.creator-home .l-creators-leaderboard .l-creator-follow-viewport {
+  scroll-snap-type:x mandatory;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;
+  --creator-edge-fade:24px;
+  mask-image:linear-gradient(to right,transparent,#000 var(--creator-edge-fade),#000 calc(100% - var(--creator-edge-fade)),transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--creator-edge-fade),#000 calc(100% - var(--creator-edge-fade)),transparent);
+}
+.creator-home .l-creators-leaderboard .l-leaderboard-card { scroll-snap-align:start;scroll-snap-stop:always; }
+.creator-home .l-creators-leaderboard :is(.creator-carousel-dragging,.creator-carousel-settling) { scroll-snap-type:none; }
+.creator-home .l-creators-leaderboard .creator-group-edge:disabled { visibility:hidden;pointer-events:none; }
+}
+@media (width < 744px) {
+  .creator-home .home-posts > .home-section { width:calc(100% - 24px); }
+  .creator-home .home-posts .post-shell { width:calc(100% + 12px); }
+  .creator-home .l-creators-leaderboard .l-creator-follow-viewport { --creator-edge-fade:16px; }
+  .creator-home .post-viewport { scroll-snap-type:x mandatory;touch-action:pan-x pan-y; }
+  .creator-home .post-track { justify-content:flex-start; }
+  /* Moving a snap target during entry makes the browser retain a shifted scrollLeft. */
+  .creator-home .post-track > a.gm-surface { translate:none;rotate:none;clip-path:none; }
+  .creator-home .post-track > a {
+    width:min(320px,calc(100vw - 84px));flex-basis:min(320px,calc(100vw - 84px));
+    scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .creator-home .post-track > a > div { min-width:0; }
+}
+@media (width <= 480px) {
+  .creator-home .landing-carousel { --landing-card-zoom:1.28; }
+  .creator-home .landing-stage { transform:translate(-50%,-50%) scale(calc(var(--arc-scale) * 1.28)); }
+}
+/* All mobile widths use exactly two rows, with the next column visible
+   through a viewport extending to the screen's right edge. */
+@media (width < 744px) {
+  .creator-home .landing-directory .u-popular-grid {
+    width:calc(100% + 12px);grid-template-columns:none;grid-template-rows:repeat(2,auto);
+    grid-auto-flow:column;grid-auto-columns:calc(100% - 40px);gap:12px;
+    overflow-x:auto;overflow-y:hidden;padding:0 12px 4px 0;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y;
+  }
+}
+/* Preserve the already approved internal card spacing and artwork sizing. */
+@media (width < 564px) {
+  .creator-home .landing-directory .u-popular-card {
+    height:auto;min-height:100px;gap:10px;scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .creator-home .landing-directory .u-popular-cover {
+    width:46%;max-width:none;height:auto;aspect-ratio:168/96;flex-shrink:0;
+  }
+}
+@media (width < 744px) {
+  .creator-home .page-content > .home-section { width:calc(100% - 24px); }
+  .creator-home .l-creators-leaderboard { width:calc(100% - 24px);align-items:stretch; }
+  .mobile-hero-carousel > .u-hero-small-grid { display:none; }
+  .creator-home .l-creators-leaderboard .creator-group-shell { width:calc(100% + 12px); }
+  .creator-home .sidebar nav,.creator-home.sidebar-collapsed .sidebar nav {
+    grid-template-columns:none;grid-template-rows:44px;grid-auto-flow:column;grid-auto-columns:20%;
+    overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:8px;
+    overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;
+  }
+  .creator-home .sidebar nav.is-nav-dragging { scroll-snap-type:none; }
+  .creator-home .sidebar nav .nav-item { scroll-snap-align:start;scroll-snap-stop:always; }
+  .creator-home .sidebar nav .nav-more-toggle { display:none!important; }
+  .creator-home .sidebar .nav-hover-motion { display:none!important; }
+  .creator-home .sidebar .nav-icon-default { visibility:visible!important; }
+  .creator-home .landing-directory .landing-category-directory .landing-category-window {
+    margin-left:0;padding-left:0;scroll-padding-left:0;
+    mask-image:linear-gradient(to right,#000,#000 calc(100% - 32px),transparent);
+    -webkit-mask-image:linear-gradient(to right,#000,#000 calc(100% - 32px),transparent);
+  }
+  .creator-home .landing-category-directory.at-category-end .landing-category-window { mask-image:none;-webkit-mask-image:none; }
+  .creator-home .navigation-rail,.creator-home.sidebar-collapsed .navigation-rail { max-width:360px; }
+  .creator-home .nav-more-toggle { display:flex;align-items:center;justify-content:center;width:100%;height:44px;padding:0;border:0;border-radius:22px;background:transparent;color:var(--text-primary);cursor:pointer; }
+  .creator-home .nav-more-toggle .icon-slot { display:grid;place-items:center;width:24px;height:24px; }
+  .creator-home .nav-more-toggle .nav-label { display:none; }
+  .creator-home .nav-more-toggle svg { transform:rotate(180deg); }
+  .creator-home .u-hero.mobile-hero-carousel { display:block;overflow:visible; }
+  .mobile-hero-track { display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;width:100%;margin-inline:0;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y; }
+  .creator-home .mobile-hero-track > :is(.u-hero-main,.u-hero-small) { flex:0 0 100%;width:100%;height:auto;aspect-ratio:770/448;scroll-snap-align:start;scroll-snap-stop:always;border-radius:12px;--hero-scale:1; }
+  .creator-home .mobile-hero-track > .u-hero-small { padding:12px; }
+  .creator-home .mobile-hero-track .u-hero-cover { object-fit:cover; }
+  .creator-home .mobile-hero-track .u-hero-main-content { flex-wrap:nowrap;padding:12px;gap:8px; }
+  .creator-home .mobile-hero-track .u-hero-small-content { align-items:center;gap:8px; }
+  .creator-home .mobile-hero-track :is(.u-main-game-icon,.u-small-game-icon) { width:40px;height:40px;flex:none; }
+  .creator-home .mobile-hero-track :is(.u-hero-copy,.u-hero-small-copy) { flex:1;min-width:0; }
+  .creator-home .mobile-hero-track :is(.u-hero-copy h1,.u-hero-small-title) { display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;line-height:22px; }
+  .creator-home .mobile-hero-track .u-hero-byline { display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:18px; }
+  .creator-home .mobile-hero-track .u-hero-byline > span + span { margin-left:4px; }
+  .creator-home .mobile-hero-track .u-play-main { display:flex;align-items:center;justify-content:center;flex:none;width:84px;height:36px;margin:0;font-size:14px;line-height:20px; }
+}
+
+@media (width < 744px) {
+  .creator-home .sidebar,.creator-home .sidebar #main-nav { transition:none }
+  .creator-home .sidebar #main-nav {
+    display:grid;width:100%;min-height:0;height:100%;padding:8px;justify-items:stretch;
+    grid-template-columns:none;grid-template-rows:44px;grid-auto-flow:column;grid-auto-columns:20%;
+    overflow:auto hidden;scrollbar-width:none;
+  }
+  .creator-home .sidebar #main-nav .nav-group[hidden] {display:contents}
+  .creator-home .sidebar #main-nav .nav-item {width:100%;padding:0;justify-content:center}
+  .creator-home .sidebar #main-nav .nav-pager,.creator-home .page-scrollbar {display:none}
+  .creator-home .mobile-hero-track .u-hero-byline {display:flex;min-width:0}
+  .creator-home .mobile-hero-dots {height:28px;--unit:1px}
+  .creator-home :is(.landing-category-window,.u-popular-grid,.mobile-hero-track,.post-viewport,.rank-viewport) {scrollbar-width:none}
+}
+
+@media (width <= 900px) {
+  html:has(body.creator-home),.leyuan-search-panel.is-mobile-page * {scrollbar-width:none}
+}

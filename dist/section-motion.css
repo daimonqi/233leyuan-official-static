@@ -1,0 +1,10 @@
+/* Only JS-prepared parts are concealed; ordinary rendering needs no motion script. */
+.sm-item{--sm-distance:20px}
+.sm-char{display:inline-block;vertical-align:baseline;--sm-distance:50px}
+.sm-item.sm-char{--sm-distance:50px}
+.sm-item.sm-media{--sm-distance:32px}
+.sm-item.sm-pending{opacity:0;translate:0 var(--sm-distance)}
+.sm-item.sm-entering{will-change:opacity,translate}
+.sm-item.sm-pending:focus-within{opacity:1;translate:none}
+@media(max-width:700px){.sm-item.sm-char{--sm-distance:24px}}
+@media(prefers-reduced-motion:reduce){.sm-item.sm-pending,.sm-item.sm-entering{opacity:1!important;translate:none!important;will-change:auto}}

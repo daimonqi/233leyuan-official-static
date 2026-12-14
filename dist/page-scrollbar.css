@@ -1,0 +1,10 @@
+.page-scrollbar{position:fixed;z-index:45;top:50%;right:4px;width:30px;height:min(180px,calc(100dvh - 96px));min-height:72px;transform:translateY(-50%);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.page-scrollbar[hidden]{display:none}
+.page-scrollbar-rail,.page-scrollbar-thumb{position:absolute;top:0;left:12px;width:6px;border-radius:999px;pointer-events:none}
+.page-scrollbar-rail{height:100%;background:#e9e9e9}
+.page-scrollbar-thumb{height:36px;background:#111;will-change:transform}
+.page-scrollbar.is-dragging{cursor:grabbing}
+.page-scrollbar:focus-visible{outline:2px solid var(--brand-primary,#ff5c00);outline-offset:3px;border-radius:8px}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){html.has-page-scrollbar{scrollbar-width:none}html.has-page-scrollbar::-webkit-scrollbar{width:0;height:0}}
+@media(max-width:900px),(hover:none),(pointer:coarse){.page-scrollbar{display:none}}
+@media(forced-colors:active){.page-scrollbar-rail{background:Canvas;border:1px solid GrayText}.page-scrollbar-thumb{background:ButtonText;forced-color-adjust:none}}

@@ -1,0 +1,29 @@
+/* Figma 40249:12944, 2026-11-26: 504px desktop shelves with square covers. */
+.s-collections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;min-width:0}
+.s-shelf{display:flex;flex-direction:column;gap:40px;min-width:0;height:504px;padding:24px 20px 44px;border-radius:12px;background:linear-gradient(180deg,var(--s-gradient-start),#fff);box-shadow:0 4px 16px #00000014;overflow:hidden}
+.s-shelf-header{min-width:0;min-height:64px;flex:none}
+.s-brand{height:20px;display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.s-brand img{display:block;flex:none}
+.s-heading{display:flex;align-items:center;gap:8px;margin:0;font:600 18px/24px "PingFang SC",sans-serif;color:#111;white-space:nowrap}
+.s-heading img{display:block;flex:none}
+.s-description{margin:4px 0 0;font:400 13px/16px "PingFang SC",sans-serif;color:#757575}
+.s-shelf-row{min-width:0;flex:none}
+.s-shelf-games{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 28px;min-width:0}
+.s-collections .s-shelf-game{display:block;position:relative;width:100%;max-width:128px;height:auto;aspect-ratio:1/1;min-width:0;min-height:0;border:0;border-radius:1px;padding:0;overflow:hidden;background:#f8f8f7;cursor:pointer;transition:transform .18s ease}
+.s-shelf:first-child .s-shelf-game{background:#f7f8f8}
+.s-shelf-game::after{content:"";position:absolute;inset:0;border:1px solid #e0e0e0;border-radius:1px;pointer-events:none}
+.s-shelf-game[data-game-id="2605973"]::after,.s-shelf-game[data-game-id="964472"]::after{border:.6px solid #ffffff52}
+.s-shelf-game .s-cover{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:1px}
+.s-shelf-game:hover{transform:translateY(-5px)}
+.s-shelf-game:focus-visible{outline:3px solid #ff7210;outline-offset:4px}
+.s-shelf-board{position:relative;width:100%;height:18px}
+/* Stretch only the board wrapper; each source SVG retains its original dimensions. */
+.s-board-track{position:absolute;left:0;top:0;width:469px;height:18px;transform:scaleX(var(--s-board-scale,1));transform-origin:left top}
+.s-board-track img{display:block;position:absolute;left:0;max-width:none}
+.s-board-top-wrapper{position:absolute;left:0;top:0;width:32px;height:32px;transform:scale(14.65625,.40625);transform-origin:0 0}
+.s-board-front{top:.1242px}.s-board-highlight{top:12.5px}
+.s-shelf-board-first .s-board-front{top:1.125px}
+@media(max-width:1919px){.s-shelf{height:auto}}
+@media(max-width:1100px){.s-collections{gap:16px}.s-shelf{padding:24px 16px 36px;gap:28px}.s-shelf-games{padding-inline:16px}}
+@media(max-width:700px){.s-collections{grid-template-columns:1fr;gap:20px}.s-shelf{padding:24px 20px 36px;gap:32px}.s-shelf-games{padding-inline:28px}}
+@media(prefers-reduced-motion:reduce){.s-shelf-game{transition:none}.s-shelf-game:hover{transform:none}}

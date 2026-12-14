@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>每日游戏 · 233乐园</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./daily.css">
+</head>
+<body class="daily-page">
+  <a class="skip-link" href="#experience">跳到每日游戏</a>
+  <header class="daily-header">
+    <a href="../index.html" aria-label="233乐园首页"><img src="../assets/header/brand.svg" alt="233乐园" width="108" height="26"></a>
+    <span class="header-divider"></span>
+    <nav aria-label="当前位置"><a href="../index.html">首页</a><span class="crumb">/</span><span aria-current="page">每日游戏</span></nav>
+    <a class="header-trailer" href="https://www.233leyuan.com/game-trailer" target="_blank" rel="noopener">游戏预告</a>
+  </header>
+  <main>
+    <section id="experience" class="experience" aria-label="每日游戏滚动卡片">
+      <div class="sticky-scene">
+        <div class="section-heading">
+          <div><div class="eyebrow" id="dateCaption">2026年12月4日 · 星期五</div><h1>每日游戏<span class="title-dot">.</span></h1><p id="daySummary">每天都有新发现，今天也有好游戏。</p></div>
+          <a id="allGames" class="all-games" href="https://www.233leyuan.com/daily-game/20261204" target="_blank" rel="noopener">查看当日全部 <span id="totalCount">14 款</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="轮播" aria-label="每日游戏，左右方向键切换">
+          <div class="stage-backdrop" aria-hidden="true"></div>
+          <div id="deck" class="deck"></div>
+          <button id="prevGame" class="game-arrow previous" aria-label="上一款游戏"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10.22 2.44 4.67 8l5.55 5.56"/></svg></button>
+          <button id="nextGame" class="game-arrow next" aria-label="下一款游戏"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5.78 2.44 11.33 8l-5.55 5.56"/></svg></button>
+          <div id="unavailable" class="unavailable" hidden><div class="empty-calendar">▦</div><h2>暂时无法获取这一天的游戏</h2><p>你可以前往官网查看，或选择其他日期。</p><a id="emptyLink" target="_blank" rel="noopener">前往官网</a><button id="backToday">回到今天</button></div>
+        </div>
+        <div class="deck-meta">
+          <span id="slideCounter">1 / 5</span>
+          <div class="slide-progress" id="slideProgress" aria-label="选择游戏"></div>
+          <div class="slide-actions">
+            <button id="playToggle" aria-label="暂停轮播" aria-controls="deck"></button>
+            <button class="spread-toggle" id="spreadToggle">展开游戏</button>
+          </div>
+        </div>
+        <div class="date-dock-wrap">
+          <div class="calendar-panel" id="calendarPanel" role="dialog" aria-label="选择日期" hidden>
+            <div class="calendar-head"><button id="prevMonth" aria-label="上个月">‹</button><strong id="calendarTitle"></strong><button id="nextMonth" aria-label="下个月">›</button></div>
+            <div class="weekday-grid" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-foot"><span>橙点日期可直接浏览</span><button id="calendarToday">回到今天</button></div>
+          </div>
+          <nav class="date-dock" aria-label="每日游戏日期">
+            <button class="calendar-trigger" id="calendarToggle" aria-label="打开日历" aria-expanded="false" aria-controls="calendarPanel"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16m-11 4h2m3 0h2m-7 3h2"/></svg><span id="monthLabel">12月</span></button>
+            <span class="dock-divider"></span>
+            <button class="date-arrow" id="prevDate" aria-label="前一天"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+            <div class="date-strip" id="dateStrip"></div>
+            <button class="date-arrow" id="nextDate" aria-label="后一天"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+            <span class="dock-divider"></span><button class="today-button" id="todayButton">今天</button>
+          </nav>
+        </div>
+        <p class="scroll-hint" id="scrollHint"><span class="mouse" aria-hidden="true"></span><span>向下滚动，发现今天的好游戏</span></p>
+        <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <footer class="daily-footer"><span>发现好玩，分享快乐</span><a id="footerAll" target="_blank" rel="noopener" href="https://www.233leyuan.com/daily-game/20261204">查看当日完整游戏列表</a></footer>
+  </main>
+  <script type="module" src="./daily.js"></script>
+</body>
+</html>

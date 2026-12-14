@@ -1,0 +1,24 @@
+.landing{position:relative;isolation:isolate;height:var(--landing-height,750px);width:100%;display:flex;align-items:flex-end;padding:72px 0 40px;overflow:hidden;background:#fff url('./assets/landing-rays.svg') center top/100% 100% no-repeat}
+.landing-content{width:100%;display:flex;flex-direction:column;align-items:center}
+.landing-copy{position:relative;z-index:2;text-align:center;padding:0 24px;margin-bottom:-30px;pointer-events:none}
+.landing-copy h1{font-family:'Alimama ShuHeiTi','PingFang SC',sans-serif;font-weight:700;font-size:48px;line-height:62px;letter-spacing:0;color:#212121}
+.landing-copy p{margin-top:20px;font-size:18px;line-height:24px;color:#757575}
+.landing-carousel{--arc-scale:1;position:relative;display:grid;place-items:center;width:100%;height:350px;margin-bottom:-30px;perspective:calc(700px * var(--arc-scale));perspective-origin:center;cursor:grab;touch-action:pan-y;outline-offset:-4px}
+.landing-stage{position:relative;width:calc(720px * var(--arc-scale));height:calc(405px * var(--arc-scale));transform-style:preserve-3d;pointer-events:none}
+.landing-game{position:absolute;inset:0;width:100%;height:100%;padding:0;border:1px solid #ffffff20;border-radius:12px;background:#eee;transform:rotateY(var(--angle)) translateZ(calc(-1700px * var(--arc-scale)));transform-style:preserve-3d;backface-visibility:hidden;pointer-events:auto;cursor:grab;overflow:hidden;box-shadow:0 4px 12px #00000005}
+.landing-game-cover{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.landing-game.i-game-card{transition:none}
+.landing-stage>.landing-game{position:absolute}
+.landing-game:focus-visible{outline:6px solid #ff6500;outline-offset:4px}
+.landing-carousel.is-dragging,.landing-carousel.is-dragging .landing-game{cursor:grabbing;user-select:none}
+.landing-downloads.download-actions{position:relative;z-index:3;display:flex;align-items:center;gap:24px;padding:0;background:transparent;border:0;border-radius:0;height:56px}
+.landing-downloads.download-actions button{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 24px;border:0;border-radius:999px;font-size:18px;line-height:24px;font-weight:600;transition:background .18s,transform .18s}
+.landing-downloads.download-actions .landing-download-app{width:232px;background:#212121;color:#fff}
+.landing-downloads.download-actions .landing-download-app:hover{background:#383838;transform:translateY(-2px)}
+.landing-downloads.download-actions .landing-download-pc{width:180px;background:transparent;color:#212121}
+.landing-downloads.download-actions .landing-download-pc:hover{background:#f5f5f5;transform:translateY(-2px)}
+.landing-downloads img{max-width:20px;max-height:20px;object-fit:contain}
+@media(max-width:1919px){.landing-carousel{--arc-scale:calc(100vw / 1920px)}}
+@media(max-width:1200px){.landing{padding-bottom:40px}.landing-copy h1{font-size:40px;line-height:54px}.landing-copy p{font-size:16px;line-height:24px}.landing-carousel{height:300px;--arc-scale:.7}}
+@media(max-width:700px){.landing{padding:90px 0 30px;min-height:560px;height:auto}.landing-copy{margin-bottom:-14px}.landing-copy h1{font-size:clamp(20px,6.2vw,28px);line-height:1.4}.landing-copy p{font-size:13px;line-height:21px;margin:14px auto 0;max-width:360px}.landing-carousel{height:260px;margin-bottom:-12px;--arc-scale:.64}.landing-downloads.download-actions{gap:8px;height:48px}.landing-downloads.download-actions button{height:48px;padding:0 14px;font-size:15px;line-height:22px}.landing-downloads.download-actions .landing-download-app{width:180px}.landing-downloads.download-actions .landing-download-pc{width:136px}}
+@media(prefers-reduced-motion:reduce){.landing-downloads.download-actions button{transition:none}.landing-downloads.download-actions button:hover{transform:none}.landing-game.i-game-card:hover{transform:rotateY(var(--angle)) translateZ(calc(-1700px * var(--arc-scale)))}}

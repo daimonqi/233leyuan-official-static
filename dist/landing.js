@@ -1,0 +1,42 @@
+export { renderLandingCategories } from './landing-categories.js';
+import { landingGames } from './landing-gallery.js';
+import { setupTunnel } from './landing-tunnel.js';
+import { renderLandingLight, setupLandingLight } from './landing-light.js';
+import { setupLandingCount } from './landing-count.js';
+const avatars = ["more/2725450-avatar.jpeg","e19a9714-4126-49ad-af2e-0ea0d85a0f4c.png","f08dc512-0270-43c4-b408-610b36607d45.png","32444288-e1ac-4b27-9a95-c6f116a4b28e.png"];
+export function renderLanding() {
+  return `<section class="landing" aria-labelledby="landing-title" data-node-id="41108:9679">
+    <div class="landing-light-field" aria-hidden="true">${renderLandingLight()}</div>
+    <div class="landing-content">
+      <div class="landing-copy"><h1 id="landing-title">创意各有不同<br>好玩不止一种</h1>
+        <div class="landing-community"><span class="landing-avatars">${avatars.map(file=>`<img src="./assets/${file}" alt="" width="28" height="28">`).join('')}</span><span class="landing-community-count"><span>超</span><strong>90,000,000+</strong><span>创作玩家</span></span></div>
+      </div>
+      <div class="landing-carousel" role="region" aria-roledescription="轮播画廊" aria-label="游戏创作展示，可左右拖拽或使用方向键，空格暂停" tabindex="0"><canvas class="landing-tunnel-canvas" aria-hidden="true"></canvas><div class="landing-gallery-fallback" aria-hidden="true"><div class="landing-stage">
+        ${landingGames.map(game=>`<div class="landing-game">${game.slices.map(([x,h,z,a,w,l,iw])=>`<span class="landing-slice" style="left:${x}px;top:${(320-h)/2}px;width:${w}px;height:${h}px;transform:translateZ(${z}px) rotateY(${a}deg)"><img class="landing-game-cover" src="./assets/${game.image}" alt="" draggable="false" style="left:${l}%;width:${iw}%" decoding="async"></span>`).join('')}</div>`).join('')}
+      </div></div><button type="button" class="landing-tunnel-toggle" aria-label="暂停画廊动画" aria-pressed="false" hidden><svg class="tunnel-pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg><svg class="tunnel-play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3.5 8 4.5-8 4.5z"/></svg></button><span class="landing-tunnel-status i-sr-only" role="status" aria-live="polite"></span></div>
+      <div class="landing-tools"><div class="landing-search-actions"><div class="search-box" role="search"><input type="search" placeholder="樱花校园模拟器" aria-label="游戏名称" autocomplete="off"><button class="search-submit icon-slot" type="button" aria-label="搜索游戏" disabled><img class="search-submit-dark" src="./assets/search-ui/submit-dark.svg" alt=""><img class="search-submit-light" src="./assets/search-ui/submit-light.svg" alt=""></button></div><a class="landing-create" href="https://maker.ark.online/" target="_blank" rel="noopener noreferrer"><img src="./assets/6359fb93-f901-4d64-8ff6-406d9997ffc5.svg" alt=""><span class="landing-create-label">创作游戏</span></a></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// Static source-composition fallback remains until covers and the GPU are ready.
+export function setupLandingMotion() {
+  const viewport=document.querySelector('.landing-carousel');
+  if(!viewport) return ()=>{};
+  const resize=()=>{
+    const width=viewport.clientWidth;
+    const scale=Math.max(.43,width/1920);
+    viewport.style.setProperty('--arc-scale',String(scale));
+    // Keep the same focal scale for the CSS fallback and the live WebGL strip.
+    // Crop the outer angles on narrow screens, leaving three full covers at 744.
+    if (matchMedia('(width >= 744px)').matches) {
+      viewport.style.setProperty('--landing-card-zoom',String((.8 + width / 9600) / scale));
+    } else viewport.style.removeProperty('--landing-card-zoom');
+  };
+  const observer=new ResizeObserver(resize); observer.observe(viewport); resize();
+  const stopTunnel=setupTunnel(viewport);
+  const stopLight=setupLandingLight(viewport.closest('.landing'));
+  const stopCount=setupLandingCount(viewport.closest('.landing'));
+  return ()=>{observer.disconnect();stopTunnel();stopLight();stopCount();};
+}

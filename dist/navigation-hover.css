@@ -1,0 +1,7 @@
+/* Keep source icon artwork intact; the Figma hover layer only takes over while active. */
+.creator-home .sidebar .nav-item{overflow:visible}
+.creator-home .sidebar .nav-hover-slot{position:relative;overflow:visible}
+.nav-hover-scene{position:absolute;inset:0;display:none;width:28px;height:28px;overflow:visible;pointer-events:none}
+.nav-hover-playing>.nav-hover-scene{display:block}
+.creator-home .sidebar .nav-hover-playing>.nav-icon-default,.creator-home .sidebar .nav-hover-playing>.nav-icon-selected{opacity:0}
+@media(prefers-reduced-motion:reduce){.nav-hover-scene{display:none!important}.creator-home .sidebar .nav-hover-playing>.nav-icon-default,.creator-home .sidebar .nav-hover-playing>.nav-icon-selected{opacity:1}}

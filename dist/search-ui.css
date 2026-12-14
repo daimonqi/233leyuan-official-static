@@ -1,0 +1,83 @@
+/* Search and button states from the approved desktop designs. */
+.creator-home .landing .landing-search-actions{position:relative;width:520px}
+.creator-home .landing .search-box.is-search-expanded{position:absolute;left:0;top:0;right:0;width:100%;max-width:none;z-index:4}
+.creator-home .landing-search-actions:has(.search-box.is-search-expanded) .landing-create,.creator-home .landing-search-actions.is-search-opening .landing-create{visibility:hidden;pointer-events:none}
+.creator-home .landing .search-box,.leyuan-search-panel.is-centered .search-box{--search-spectrum:conic-gradient(from 90deg,#ff9968,#ffc05b 14%,#ff9a75 28%,#b67d9c 42%,#906bce 49%,#6959ff 56%,#6255ff 70%,#886fff 76%,#ae88ff 82%,#d78dc7 88%,#ff918e 94%,#ff9968);--search-stroke:linear-gradient(#fe4d01,#fe4d01);position:relative;isolation:isolate;width:348px;padding-left:12px;padding-right:8px;border:2px solid transparent;background:none;box-shadow:0 4px 4px #0000000f}
+.creator-home .landing .search-box input{padding:0;height:20px}
+.creator-home .landing .search-box::before,.leyuan-search-panel.is-centered .search-box::before{content:"";position:absolute;inset:-2px;z-index:-2;border-radius:inherit;background:var(--search-spectrum);filter:blur(7.5px);opacity:.42;pointer-events:none}
+.creator-home .landing .search-box::after,.leyuan-search-panel.is-centered .search-box::after{content:"";position:absolute;inset:-2px;z-index:-1;border:2px solid transparent;border-radius:inherit;background:linear-gradient(#fff,#fff) padding-box,var(--search-stroke) border-box;pointer-events:none}
+.creator-home .landing .landing-create{border-color:#121213;background:#090909;transition:background .15s ease-in-out,box-shadow .15s ease-in-out}
+.creator-home .landing .landing-create:is(:hover,:focus-visible){background:#222;box-shadow:inset 0 1px #ffffff29,0 1px 2px #0000003d;transform:none}
+
+/* 41983:6135: reuse the live field when it docks into the navigation. */
+.search-box input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.search-box .search-submit{display:flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;transition:background-color .12s ease,opacity .08s ease}
+.search-box .search-submit:disabled{cursor:default}
+.search-box .search-submit-dark{display:block}
+.search-box .search-submit-light{display:none}
+.search-box .search-submit:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.creator-home .header-search-dock .search-box{padding-right:4px;transition:border-color .12s ease}
+.creator-home .header-search-dock .search-box:hover{border-color:var(--text-secondary)}
+.creator-home .header-search-dock .search-box:is(:focus-within,.has-search-value){border-color:var(--text-primary)}
+.creator-home .header-search-dock .search-box input{height:20px;padding:0;color:var(--text-primary);caret-color:var(--text-primary)}
+.search-box.has-search-value .search-submit{background:var(--text-primary)}
+.search-box.has-search-value .search-submit-dark{display:none}
+.search-box.has-search-value .search-submit-light{display:block}
+.search-box .search-submit:enabled:hover{opacity:.88}
+.search-box .search-submit:enabled:active{opacity:.72}
+
+/* Compact suggestions stay anchored to the original search field. */
+.leyuan-search-panel{box-sizing:border-box;position:fixed;inset:auto;left:var(--search-left);top:var(--search-top);margin:0;width:var(--search-width);max-width:none;height:auto;max-height:min(320px,var(--search-height));padding:12px;border:1px solid #e5e5e5;border-radius:12px;background:#fff;color:#212121;box-shadow:0 2px 8px #0000000f,0 8px 24px #00000014;overflow:hidden;font-family:inherit;z-index:1000}
+/* Figma 41843:30518: 740px scroll area + 24px padding + 2px border. */
+.leyuan-search-panel.is-docked{height:766px;max-height:var(--search-height)}
+.leyuan-search-panel[open]{display:flex;flex-direction:column}
+.leyuan-search-panel.is-centered{height:var(--search-panel-height);max-height:var(--search-panel-height);padding:20px;gap:12px;border-radius:18px;box-shadow:0 2px 8px #0000000f,0 30px 60px #0000001f}
+.leyuan-search-panel.is-centered .search-box{flex:none;gap:4px;width:100%;height:48px;min-height:48px;border-radius:12px}
+.leyuan-search-panel.is-centered .search-box input{flex:1;min-width:0;height:20px;padding:0;font-size:14px;line-height:20px}
+.leyuan-search-panel.is-centered .leyuan-search-body{padding-inline:12px}
+.leyuan-search-panel.is-centered .leyuan-search-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.leyuan-search-panel.is-revealing .leyuan-search-body{pointer-events:none}
+.leyuan-search-panel.is-revealing .element-scrollbar{visibility:hidden}
+.leyuan-search-body{flex:1;min-height:0;width:100%;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fffffffa}
+.leyuan-search-body.has-element-scrollbar{box-sizing:border-box;padding-right:8px;scrollbar-width:none}
+.leyuan-search-body.has-element-scrollbar::-webkit-scrollbar{display:none}
+.leyuan-search-panel .element-scrollbar{position:absolute;z-index:1;right:4px;width:18px;height:min(180px,calc(100% - 32px));min-height:0}
+.leyuan-search-panel .element-scrollbar .page-scrollbar-rail,.leyuan-search-panel .element-scrollbar .page-scrollbar-thumb{left:6px}
+.leyuan-search-section+.leyuan-search-section{margin-top:12px}
+.leyuan-search-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.leyuan-search-section h2{margin:0;font-size:14px;line-height:22px;font-weight:600}
+.leyuan-search-heading button{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;font-size:13px;line-height:16px;color:#757575;cursor:pointer}
+.leyuan-search-heading svg,.leyuan-search-heading img{width:16px;height:16px;flex:none}
+.leyuan-search-heading svg{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.leyuan-search-muted{color:#999;font-size:12px;line-height:20px;margin:0}
+.leyuan-search-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.leyuan-search-chip{max-width:100%;padding:5px 8px;border:0;border-radius:4px;background:#f7f7f7;color:#212121;font:inherit;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.leyuan-search-chip:hover{background:#eee;color:#ff7210}
+.leyuan-search-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:8px 0}
+.leyuan-search-suggestion{display:flex;align-items:center;gap:4px;min-width:0;padding:0;border:0;background:transparent;text-align:left;color:#212121;font-family:inherit;font-size:14px;line-height:22px;font-weight:500;cursor:pointer}
+.leyuan-search-suggestion>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leyuan-search-suggestion.is-highlight{color:#ff544c}
+.leyuan-search-suggestion:hover{color:#ff7210}
+.leyuan-search-suggestion>b{flex:none;width:14px;height:14px;border-radius:1px;background:linear-gradient(#ff7210,#fe3f34);color:#fff;font:600 10px/14px sans-serif;text-align:center}
+.leyuan-search-hot{border-radius:8px;background:linear-gradient(#fff8f6 0px,#fff8f6 42px,#fff 214px);padding:0 0 12px}
+.leyuan-search-tabs{display:flex;align-items:center;gap:20px;height:44px;margin:0 0 4px;padding:0 12px;border-bottom:1px solid #f3eeee}
+.leyuan-search-tabs button{padding:0;border:0;background:none;color:#757575;font:inherit;font-size:14px;line-height:22px;font-weight:600;cursor:pointer}
+.leyuan-search-tabs [aria-selected=true]{background:linear-gradient(196deg,#fe3f34 32%,#fb7a34 72%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.leyuan-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.leyuan-search-game{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:0;border-radius:4px;background:transparent;text-align:left;cursor:pointer;color:#212121;font:inherit}
+.leyuan-search-game:is(:hover,.is-active){background:#f5f5f5}
+.leyuan-search-rank{display:block;flex:none;width:12px;text-align:center;color:#bdbdbd;font-family:'TBMCYXT',sans-serif;font-size:9px;line-height:18px;font-variant-numeric:tabular-nums}
+.leyuan-search-rank.is-top{height:16px;color:#fff;background:linear-gradient(#ff6254,#ff9151);clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);line-height:13px}
+.leyuan-search-game:nth-child(2) .is-top{background:linear-gradient(#ff891a,#ffb458)}
+.leyuan-search-game:nth-child(3) .is-top{background:linear-gradient(#ffae22,#ffd86d)}
+.leyuan-search-game>img{width:40px;height:40px;object-fit:cover;border-radius:4px;flex:none}
+.leyuan-search-game-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+.leyuan-search-game strong{font-size:14px;line-height:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leyuan-search-game small{font-size:10px;line-height:16px;color:#757575;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leyuan-search-empty{grid-column:1/-1;padding:40px 0;text-align:center;color:#999;font-size:14px}
+.leyuan-search-panel button:focus-visible{outline:2px solid #ff7f49;outline-offset:2px}
+.leyuan-search-panel:not(.is-docked):not(.is-centered) .leyuan-search-results{grid-template-columns:minmax(0,1fr)}
+.leyuan-search-panel .leyuan-search-game{gap:8px;padding:8px}
+.leyuan-search-panel .leyuan-search-tabs{gap:16px;padding:0 8px}
+@media(max-width:600px){.leyuan-search-panel{padding:10px}.leyuan-search-game>img{width:36px;height:36px}.leyuan-search-game strong{font-size:13px}.leyuan-search-suggestions{gap:8px 12px}.leyuan-search-suggestion{font-size:13px}.leyuan-search-panel .leyuan-search-results{grid-template-columns:minmax(0,1fr)}.leyuan-search-panel .leyuan-search-tabs{gap:12px}}
+@media(prefers-reduced-motion:reduce){.creator-home .landing .landing-create,.search-box .search-submit,.creator-home .header-search-dock .search-box{transition:none}}

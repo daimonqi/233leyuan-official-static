@@ -1,0 +1,141 @@
+/* Keep the phone carousel independent of the desktop and tablet layouts. */
+@media (width >= 744px) {
+  .landing-directory .landing-category-track { gap:12px; }
+  .landing-directory .landing-category-more { width:94px; }
+  .creator-home .landing-category-directory :is(.category-entry,.landing-category-step,.landing-category-more),
+  .landing-directory .landing-games-more { border-radius:999px; }
+  .landing-directory .u-popular {
+    position:relative;
+    container:popular / inline-size;
+  }
+  .landing-directory .u-popular-grid {
+    --visible-cols:4;
+    --tile:calc((100cqi + var(--home-col-gap)) / var(--visible-cols) - var(--home-col-gap));
+    --growth:clamp(0px, var(--tile) - 261px, 109px);
+    grid-template-columns:repeat(4, var(--tile));
+    grid-template-rows:repeat(2, auto);
+    grid-auto-flow:row;
+    gap:20px var(--home-col-gap);
+  }
+  .landing-directory .u-popular-card {
+    /* Border included in the 10–12px inset. Leave 119px for text at 261px. */
+    padding:calc(9px + 2 * var(--growth) / 109);
+    gap:calc(10px + 6 * var(--growth) / 109);
+    height:auto;
+    min-height:calc(104px + 16 * var(--growth) / 109);
+    border-radius:12px;
+  }
+  .landing-directory .u-popular-card .u-popular-cover {
+    width:calc(112px + 56 * var(--growth) / 109);
+    height:auto;
+    max-width:none;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    border-radius:12px;
+    position:relative;
+  }
+  .landing-directory .u-popular-cover > :is(img,video) {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .landing-directory .u-popular-copy h3 {
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .landing-directory .u-popular-copy p {
+    display:block;
+    line-height:16px;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+  }
+  .landing-directory .u-workshop-creator { margin-top:calc(12 * var(--growth) / 109); }
+  .landing-directory .daily-edge { display:none; }
+
+  /* Only the hint extends into the gutter. All full cards still align with the
+     other sections, and the final position aligns to the same right edge. */
+  /* The page reaches C=1104 at W=1280. Use W to avoid subpixel rounding at zoom. */
+  @media (width < 1280px) {
+    .landing-directory .u-popular-grid {
+      --visible-cols:3;
+      --peek:clamp(24px, (100vw - 100cqi) / 2 - 8px, 40px);
+      margin-block:-12px;
+      padding-block:12px;
+      margin-inline-end:calc(-1 * var(--peek));
+      padding-inline-end:var(--peek);
+      scroll-padding-inline-end:var(--peek);
+      overflow:auto hidden;
+      overscroll-behavior-x:contain;
+      scroll-snap-type:x mandatory;
+      scrollbar-width:none;
+      user-select:none;
+    }
+    .landing-directory .u-popular-grid::-webkit-scrollbar { display:none; }
+    .landing-directory .u-popular-grid.is-panning { scroll-snap-type:none; }
+    .landing-directory .is-panning .u-popular-card { cursor:grabbing; }
+    .landing-directory .u-popular-card { scroll-snap-align:start; }
+    .landing-directory .u-popular-card:focus-visible { outline-offset:-2px; }
+    .landing-directory .daily-edge {
+      top:0;
+      bottom:40px; /* 12px gap + 28px more link */
+      margin-block:auto;
+      width:48px;
+      height:48px;
+      display:flex;
+      opacity:0;
+      pointer-events:none;
+    }
+    .landing-directory .daily-edge[hidden] { display:none; }
+    .landing-directory .daily-edge::before { opacity:1; background-color:#fffffff2; }
+    .landing-directory .daily-edge[data-step="-1"] { left:8px; }
+    .landing-directory .daily-edge[data-step="1"] { right:8px; }
+    .landing-directory .u-popular:has(:focus-visible) .daily-edge { opacity:1; pointer-events:auto; }
+    @media (any-hover:hover) {
+      .landing-directory .u-popular:hover .daily-edge { opacity:1; pointer-events:auto; }
+    }
+  }
+  @media (width < 1024px) {
+    .landing-directory .u-popular-grid { --visible-cols:2; }
+    .landing-directory .u-popular-card:nth-child(even) { scroll-snap-align:none; }
+  }
+
+  .recommendation { container:recommended / inline-size; }
+  .recommendation > .u-heading { margin-bottom:var(--home-title-gap); }
+  /* Master width 1552 = 764 + 24 + 764. Two 372px pictures leave a 20px
+     inner gutter. The row gutter scales to 20 × 9/16 so both sides align. */
+  .recommendation > .u-hero {
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    column-gap:calc(100% * 24 / 1552);
+    aspect-ratio:1552/429.75;
+  }
+  .recommendation .u-hero-small-grid { gap:calc(100% * 20 / 764); }
+  .recommendation .u-hero :is(.u-hero-main,.u-hero-small) {
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+  }
+  .recommendation .u-hero-main { border-radius:calc(24px * var(--hero-scale)); }
+  .creator-home .recommendation .u-hero .u-play-main {
+    border-radius:999px;
+    background:#ff4d00;
+    box-shadow:none;
+  }
+  @container recommended (width < 1264px) {
+    .recommendation .u-hero-byline { display:none; }
+    .recommendation .u-hero-small-content { align-items:center; }
+    .recommendation .u-hero-small-title {
+      font-size:max(12px, calc(15px * var(--hero-scale)));
+      line-height:1.35;
+    }
+    .recommendation .u-hero .u-hero-copy h1 { font-size:max(16px, calc(24px * var(--hero-scale))); line-height:1.35; }
+    .creator-home .recommendation .u-hero-copy p { font-size:12px; line-height:16px; height:18px; }
+    .recommendation .u-hero .game-card-rating { font-size:12px; line-height:16px; height:18px; }
+    .recommendation .u-hero .game-card-star { width:12px; height:12px; }
+    .recommendation .u-hero .u-play-main { min-width:84px; min-height:32px; font-size:13px; line-height:18px; }
+  }
+}

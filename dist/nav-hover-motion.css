@@ -1,0 +1,7 @@
+/* The 28px icon has 6px of overshoot space on each side. */
+.creator-home .sidebar .icon-slot.has-nav-hover-motion{position:relative;overflow:visible}
+.creator-home .sidebar .nav-hover-motion{position:absolute;top:-6px;left:-6px;width:40px;height:40px;pointer-events:none;visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .creator-home .sidebar .nav-item.is-hover-motion:not([aria-current="page"]) .nav-hover-motion{visibility:visible}
+  .creator-home .sidebar .nav-item.is-hover-motion:not([aria-current="page"]) .nav-icon-default{visibility:hidden}
+}

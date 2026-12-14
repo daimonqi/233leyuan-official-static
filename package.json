@@ -1,0 +1,10 @@
+{
+  "name": "233leyuan-official-static",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check dist/app.js && node --check dist/loading.js && node --check dist/sections-upper.js && node --check dist/discovery-data.js && node --check dist/sections-lower.js && node --check dist/lower-data.js && node --check dist/lower-more-data.js && node --check dist/hero-media.js && node --check dist/category-motion.js && node --check dist/collections-updated.js && node --check dist/interactions.js && node --check dist/events.js && node --check server.mjs && node --check dist/landing.js && node --check dist/landing-count.js && node --check dist/landing-tunnel.js && node --check dist/creation-sections.js && node --check dist/ai-creation-motion.js && node --check dist/navigation.js && node --check dist/section-motion.js && node --check dist/landing-controls-motion.js && node --check dist/page-scrollbar.js && node --check dist/motion-ready.js && node --check dist/landing-light.js && node --check dist/game-grid-motion.js && node --check dist/game-grid-curve.js && node --check dist/creator-carousel.js"
+  }
+}
