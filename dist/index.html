@@ -547,6 +547,7 @@
       console.error('Page initialization failed', error);
       const main = document.querySelector('#main');
       main.setAttribute('aria-busy', 'false');
+      if (main.querySelector('.landing-directory')) return;
       main.innerHTML = '<div class="page-load-error" role="alert"><p>页面暂时未能加载，请重试</p><button type="button">重新加载</button></div>';
       main.querySelector('button').addEventListener('click', () => window.location.reload());
     });
