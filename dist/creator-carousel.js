@@ -1,3 +1,4 @@
+import { setupIncomeDialog } from './income-dialog.js?v=2';
 const SPEED = 24;
 const DRAG_THRESHOLD = 5;
 const modulo = (value, length) => ((value % length) + length) % length;
@@ -325,7 +326,7 @@ function setup(viewport) {
 
   const section = viewport.closest('.l-creators-leaderboard');
   const rankButton = section?.querySelector('.l-creator-leaderboard-rank');
-  const rankNotice = section?.querySelector('.l-creator-rank-notice');
+
   // Keep one disclosure, including its expanded state and keyboard handling.
   const rankEntry = rankButton?.closest('.l-creator-rank-entry');
   const rankHome = rankEntry?.parentElement;
@@ -336,22 +337,7 @@ function setup(viewport) {
     on(desktop, 'change', positionRank);
     positionRank();
   }
-  let noticeTimer = 0;
-  const closeNotice = () => {
-    clearTimeout(noticeTimer);
-    if (rankNotice) rankNotice.hidden = true;
-    rankButton?.setAttribute('aria-expanded','false');
-  };
-  if (rankButton && rankNotice) {
-    on(rankButton,'click',() => {
-      if (!rankNotice.hidden) { closeNotice(); return; }
-      rankNotice.hidden = false;
-      rankButton.setAttribute('aria-expanded','true');
-      noticeTimer = setTimeout(closeNotice,3000);
-    });
-    on(document,'pointerdown',event => { if (!event.target.closest?.('.l-creator-rank-entry')) closeNotice(); });
-    on(rankButton,'keydown',event => { if (event.key === 'Escape') closeNotice(); });
-  }
+  const disposeIncome = setupIncomeDialog(rankButton);
 
   const intersection = new IntersectionObserver(entries => {
     visible = entries[0]?.isIntersecting ?? false;
@@ -383,7 +369,7 @@ function setup(viewport) {
     controller.abort();
     cancelAnimationFrame(frame);
     clearTimeout(scrollTimer);
-    closeNotice();
+    disposeIncome();
     if (rankHome && rankEntry.parentElement !== rankHome) rankHome.append(rankEntry);
     intersection.disconnect();
     resize.disconnect();

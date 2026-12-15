@@ -52,8 +52,8 @@
   }
   .creator-home .hn-card { padding:12px; }
   @media (width < 1280px) {
-    .creator-home .hn-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .creator-home .hn-feed { grid-column:1/-1; }
+    .creator-home .hn-feed { padding:12px; }
+    .creator-home .hn-feed li { padding-left:16px; }
     .home-footer .hf-main { grid-template-columns:100%;grid-template-areas:"official" "details";row-gap:24px; }
     .home-footer .hf-legal { grid-template-columns:100%; }
   }

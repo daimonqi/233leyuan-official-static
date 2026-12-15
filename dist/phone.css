@@ -53,7 +53,7 @@ body.creator-home #main {padding-top:142px;margin-top:0}
 #main .mobile-hero-track {width:calc(100% + 12px);gap:8px}
 #main .mobile-hero-track>:is(.u-hero-main,.u-hero-small){flex-basis:92%;aspect-ratio:16/9}
 #main :is(.l-game-grid,.u-discovery-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
-#main :is(.l-game-grid,.u-discovery-grid)>:nth-child(n+7){display:none}
+#main :is(.l-game-grid,.u-discovery-grid):not(.phone-expanded)>:nth-child(n+7){display:none}
 #main .post-track>a {flex:0 0 min(328px,88vw);padding:12px;min-height:106px}
 #main .hn-card {flex:0 0 163px;padding:8px;gap:8px}
 #main .hn-feed {flex:0 0 300px}
@@ -70,7 +70,7 @@ body.creator-home.header-search-docked .site-header .header-downloads button[dat
 body.creator-home.header-search-docked .header-create-dock .landing-create {height:28px;width:80px;min-height:0;padding:0;font-size:12px}
 #main .landing-directory .landing-category-directory .landing-category-track {height:24px;min-height:0}
 #main .landing-directory .landing-category-track .category-entry {height:24px;min-height:0;padding:0 12px;gap:2px;font-size:12px}
-#main :is(.landing-games-more,.landing-category-icon,.l-more-row,.rank-board-head,.daily-grid,.c-creation-hub:before,.c-creation-hub:after),.home-back-top {display:none!important}
+#main :is(.landing-games-more,.landing-category-icon,.rank-board-head,.daily-grid,.c-creation-hub:before,.c-creation-hub:after),.home-back-top {display:none!important}
 #main .landing-category-more {height:24px;min-height:0;font-size:12px;padding:0 10px}
 #main .landing+.home-section {margin-top:32px}
 #main #creators .l-leaderboard-card {display:grid;grid-template-columns:minmax(0,1fr) 50px;grid-template-rows:28px 12px;gap:8px 4px;padding:12px 8px;align-items:center;border-radius:12px}
@@ -246,8 +246,8 @@ body.creator-home {
 
 #main #workshop :is(.c-resource-art,.c-resource-inner,.c-resource-cover){width:100%}
 #main #workshop .c-resource-card {--resource-width:var(--phone-card)!important}
-#main #landing-game-grid>.u-popular-card,#main #workshop :is(.c-resource-card,.c-resource-inner) {height:calc(var(--phone-card) * 4 / 7 + 70px)}
-#main #landing-game-grid .u-popular-card .u-popular-cover,#main #workshop .c-resource-art {height:calc(var(--phone-card) * 4 / 7)}
+#main #landing-game-grid>.u-popular-card,#main #workshop :is(.c-resource-card,.c-resource-inner) {height:calc(var(--phone-card) * 93 / 162 + 70px)}
+#main #landing-game-grid .u-popular-card .u-popular-cover,#main #workshop .c-resource-art {height:calc(var(--phone-card) * 93 / 162)}
 #main .mobile-hero-track>:is(.u-hero-main,.u-hero-small){flex-basis:calc(var(--phone-edge) - 12px)}
 #main .hn-grid {gap:8px}
 #main .hn-grid .hn-card {grid-template-rows:auto 36px 14px 14px;height:auto}
@@ -374,3 +374,107 @@ body.creator-home .site-header::before {content:none}
 
 
 
+
+
+/* 375px reference: design/手机首页对照表.md */
+body.creator-home #main {padding-top:142px}
+#main .landing {padding-top:26px}
+#main .phone-gallery img {height:auto;aspect-ratio:5/3}
+.phone-tabs button {line-height:18px}
+.phone-tabs .active {line-height:22px}
+#main .landing-directory .landing-category-create {font-family:'Alimama ShuHeiTi',sans-serif}
+#main :is(#creators-title,#c-workshop-title,#posts-heading,#home-news-title,.recommendation h2,.home-daily h2,.l-heading h2,#discovery h2,.rank-desktop h2) {
+  font-size:15px;line-height:18px;font-weight:600;
+}
+#main :is(#creators,.recommendation,#friends,#discovery,.rank-desktop) {gap:0}
+#main :is(.l-creator-leaderboard-heading,.recommendation .u-heading,#friends .l-heading,#discovery .u-heading,.rank-desktop h2) {
+  height:40px;margin:0;display:flex;align-items:center;gap:4px;
+}
+#main :is(#friends .l-heading,#discovery .u-heading)::after {line-height:16px;margin-left:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#main #creators {gap:0}
+#main #creators-title {height:18px}
+#main #workshop .c-workshop-heading {gap:4px}
+#main :is(.u-popular-copy,.c-resource-card .c-resource-caption) {
+  display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:8px;height:70px;flex:none;
+}
+#main #landing-game-grid>.u-popular-card {border:0}
+#main :is(.u-popular-copy h3,.c-resource-caption h3,.u-hero-copy h1,.u-hero-small-title,#friends .game-card-title-row h3,.u-discovery-card h3,.rank-row-copy h4) {font-size:13px;line-height:16px;font-weight:600}
+#main :is(.u-popular-copy p,.c-resource-tags,.c-resource-byline,.u-workshop-creator,.u-hero-byline,.u-author,.daily-info p) {font-size:10px;line-height:12px;margin:0;font-weight:400}
+#main :is(.u-workshop-creator,.c-resource-byline) {height:16px;gap:4px;margin-top:4px}
+#main .mobile-hero-track>:is(.u-hero-main,.u-hero-small) {flex-basis:calc(var(--phone-edge) - 11px)}
+#main .mobile-hero-track .u-hero-main-content {align-items:center;padding:12px;gap:8px}
+#main .mobile-hero-track :is(.u-hero-copy,.u-hero-small-copy) {gap:2px}
+#main .mobile-hero-track .u-hero-byline {line-height:12px;font-size:10px;height:16px}
+#main .mobile-hero-track .game-card-workshop {width:auto;height:20px;font-size:10px;padding:3px 6px}
+#main .home-daily {--unit:clamp(.56px,.169444vw,.81px);padding:40px 0 0}
+#main .home-daily h2 {margin-top:-38px}
+#main .home-daily h2 span {line-height:22px;margin-top:-4px}
+#main .daily-item {--pad:13px;width:calc(308 * var(--unit));height:calc(411 * var(--unit))}
+#main .daily-item[data-offset="0"] {width:calc(359 * var(--unit));height:calc(480 * var(--unit))}
+#main .daily-item[data-offset="-1"] {--offset:-346}
+#main .daily-item[data-offset="1"] {--offset:346}
+#main .daily-item time {font-size:14px;line-height:20px;width:31px}
+#main .daily-item time span {font-size:10px;line-height:12px}
+#main .daily-item[data-offset="0"] .daily-media {width:calc(100% - 26px);height:auto;aspect-ratio:16/9;top:45.25%;border-radius:12px}
+#main .daily-item[data-offset="0"] .daily-info {gap:7px}
+#main .daily-item[data-offset="0"] .daily-info img {width:32px;height:32px}
+#main .daily-info b {font-size:13px;line-height:16px}
+#main .daily-info p {margin-top:1px}
+#main #friends .l-theme-content {gap:8px}
+#main #friends .l-game-picture,#main #discovery .u-discovery-cover {aspect-ratio:1.783}
+#main #friends .game-card-title-row h3 {line-height:16px}
+#main #discovery .u-discovery-card {gap:4px;padding:0 0 8px}
+#main #discovery .game-card-title-row {margin-top:8px;min-height:18px;height:18px}
+#main #discovery .u-author {height:16px;gap:4px}
+#main #discovery .u-author-avatar {width:16px;height:16px}
+#main #discovery .u-stat-group>span {font-size:11px;line-height:16px;background:none;padding:0;height:16px;gap:4px}
+#main :is(#friends,#discovery) .l-more-row {height:16px;gap:24px}
+#main :is(#friends,#discovery) .l-more-button {height:16px;font-size:12px;font-weight:400;line-height:16px;color:#757575}
+#main #rankings {width:calc(100% + 2px);margin-inline:-1px}
+#main #rankings .rank-browser {margin-top:12px}
+#main #rankings .rank-board {gap:12px}
+#main #rankings .rank-row-copy {display:flex;flex-direction:column;justify-content:center;gap:2px}
+#main #rankings .rank-row-copy>span {font-size:10px;line-height:12px}
+#main #rankings .rank-metrics {height:16px;font-size:12px;line-height:16px}
+#main #rankings .rank-number {font-family:'Alimama ShuHeiTi',sans-serif}
+#main #rankings .rank-all {height:16px;line-height:16px;margin-top:-4px}
+#main #news .hn-card time {font-weight:600}
+#main #templates .c-footer-actions a {font-size:14px;line-height:20px}
+#main #templates .c-footer-inner {gap:37px;padding:38px 12px 0;min-height:375px;justify-content:flex-start}
+#main #templates .c-footer-showcase {height:132px}
+#main #templates .c-footer-stage {transform:scale(.358)}
+#main #templates .c-footer-template {top:279px;transform:translateX(-50%);padding:12px 16px}
+body.creator-home .home-footer {margin-top:12px}
+.home-footer .hf-main {row-gap:0}
+.home-footer .hf-official {padding-bottom:12px}
+.home-footer .hf-records p {row-gap:0}
+.home-footer .hf-links a {padding-block:2px}
+.home-footer .hf-directory {gap:0}
+
+#main #discovery .u-discovery-stats {bottom:4px;left:8px;right:8px}
+#main #discovery .u-stat-group img {width:12px;height:12px}
+#main #discovery .game-card-title-row h3 {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0;line-height:16px}
+#main #rankings .rank-tabs>* {font-size:12px;line-height:16px;font-weight:400;padding-inline:8px}
+#main #rankings .rank-popularity {font-weight:600}
+#main #rankings .rank-number {font-weight:700;letter-spacing:0}
+#main #landing-game-grid .u-popular-copy .u-workshop-creator,#main #workshop .c-resource-caption .c-resource-byline {margin-top:6px}
+#main .mobile-hero-track .u-hero-copy p {height:16px;line-height:12px;font-size:10px;margin:2px 0 0}
+#main .mobile-hero-track .u-hero-description {font-size:10px;line-height:12px}
+#main .mobile-hero-track .u-hero-copy .game-card-rating {height:16px}
+#main .mobile-hero-track .u-hero-main-content {gap:8px}
+#main #workshop .c-resource-card .workshop-expand {width:24px;height:24px;bottom:4px;right:4px}
+#main #workshop .c-resource-art:after {padding-right:32px}
+#main #daily .daily-info b {font-size:13px;line-height:16px}
+#main #daily .daily-info p {font-size:10px;line-height:12px}
+#main #daily .daily-item time span {line-height:14px}
+#main #daily .daily-item time {row-gap:2px}
+body.creator-home .home-footer .hf-advice {line-height:20px}
+body.creator-home .home-footer .hf-advice span {line-height:18px}
+@media(width<355px){
+  #main #workshop .c-workshop-heading #c-workshop-title {font-size:13px;white-space:nowrap}
+  #main .c-footer-copy p {max-width:100%;text-wrap:balance}
+  #main #templates .c-footer-stage {transform:scale(.31)}
+  #main #templates .c-footer-showcase {width:292px}
+}
+
+body.creator-home #main #daily.home-daily {margin-block:32px}

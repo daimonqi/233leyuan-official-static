@@ -1,13 +1,13 @@
 import { initDiscoveryLayout } from './home-discovery-v25.js';
 import { initHeaderLayout } from './home-header-v25.js';
-import { renderDaily, setupDaily } from './daily.js?v=1214-toast-phone7-preview';
+import { renderDaily, setupDaily } from './daily.js?v=1214-toast-phone7-preview-income2';
 import { renderPosts } from './home-posts.js?v=1207b';
 import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
 import { renderNewsFooter } from './home-news.js?v=1214-r25';
 import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1214-arc5';
 import { setupLandingCategories } from './landing-categories.js';
 import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1214-r25';
-import { renderTheme, renderCreators } from './sections-lower.js?v=arc5';
+import { renderTheme, renderCreators } from './sections-lower.js?v=arc5-income2';
 import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=arc5';
 import { setupNavigation } from './navigation.js?v=phone1';
 import { setupLandingControlsMotion } from './landing-controls-motion.js';
@@ -17,7 +17,7 @@ import { setupInteractions } from './interactions.js?v=arc3';
 import { setupSectionMotion } from './section-motion.js?v=phone2';
 import { setupPageScrollbar } from './page-scrollbar.js';
 import { setupGameGridMotion } from './game-grid-motion.js?v=phone2';
-import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30';
+import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30-income2';
 
 const section = content => `<div class="home-section">${content}</div>`;
 const main = document.querySelector('#main');
@@ -238,3 +238,31 @@ applyPhone();
 
 
 
+
+// The mobile layout shows six cards initially in both two-column collections.
+const friendsMore = document.querySelector('#friends .l-more-row');
+const worksMore = friendsMore.cloneNode(true);
+const worksButton = worksMore.querySelector('button');
+worksButton.removeAttribute('data-more-section');
+worksButton.setAttribute('aria-controls','works-grid');
+worksButton.setAttribute('aria-label','查看更多创作者作品');
+worksButton.disabled=false;
+worksMore.hidden=false;
+worksButton.onclick=()=>{
+  document.querySelector('#works-grid').classList.add('phone-expanded');
+  worksMore.remove();
+};
+function placeWorksMore(){
+  if(phone.matches && !document.querySelector('#works-grid').classList.contains('phone-expanded')){
+    document.querySelector('#discovery').append(worksMore);
+  }else worksMore.remove();
+}
+friendsMore.querySelector('button').addEventListener('click',event=>{
+  const grid=document.querySelector('#friends-game-grid');
+  if(!phone.matches || grid.classList.contains('phone-expanded'))return;
+  event.stopImmediatePropagation();
+  grid.classList.add('phone-expanded');
+  event.currentTarget.setAttribute('aria-expanded','true');
+},true);
+phone.addEventListener('change',placeWorksMore);
+placeWorksMore();

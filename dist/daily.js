@@ -64,10 +64,11 @@ function renderCards(key) {
 
 export function renderDaily() {
   return `<section id="daily" data-node-id="42869:48579" class="home-daily" aria-label="每日游戏" aria-roledescription="轮播">
+    <div class="daily-toast" role="status" aria-live="polite" hidden>当前日期暂无游戏</div>
     <canvas class="daily-grid" aria-hidden="true"></canvas>
     <div class="home-section"><h2>每日游戏<span lang="en">Daily</span></h2></div>
     <div class="daily-stage home-section">
-      <div class="daily-toast" role="status" hidden>当前日期暂无游戏。</div>
+
       <div class="daily-viewport">
         <div class="daily-strip">
           <div class="daily-deck" data-day="${TODAY}" data-intro>${renderCards(TODAY)}</div>
@@ -311,10 +312,14 @@ export function setupDaily() {
   let toastTimer;
   function goToDate(key, keyboard = false) {
     const delta = daysBetween(selected, key);
-    if (!delta) return slide(track, position(track), 240);
+    if (!delta) { toast.hidden=true; clearTimeout(toastTimer); return slide(track, position(track), 240); }
     clearTimeout(toastTimer);
     if (!dailyData[key]?.games?.length) {
       toast.hidden = false;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        toast.getAnimations().forEach(anim=>anim.cancel());
+        toast.animate([{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.9},{opacity:0}],2000);
+      }
       toastTimer = setTimeout(() => { toast.hidden = true; }, 2000);
       if (track.style.translate) slide(track, position(track), 240);
       return;
