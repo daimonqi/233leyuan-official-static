@@ -1,5 +1,5 @@
 /* Desktop / tablet, Figma 41927:33563. Phone layouts keep the original cards. */
-@media (width >= 744px) {
+@media (width >= 834px) {
   .creator-home .c-creation-hub {
     --workshop-width:clamp(360px,calc(129px + 16.041667vw),437px);
     gap:clamp(48px,4.167vw,80px);
@@ -140,7 +140,7 @@
   }
 }
 
-@media (744px <= width < 1440px) {
+@media (834px <= width < 1440px) {
   .creator-home .c-creation-hub { --workshop-width:25vw; }
   .creator-home .c-workshop-heading { margin-bottom:32px; }
   .creator-home .c-workshop .c-resource-caption { padding-inline:12px;gap:6px; }
@@ -154,7 +154,7 @@
 @media (1024px <= width < 1280px) {
   .creator-home .c-creation-hub { --workshop-width:calc(120px + 15.625vw); }
 }
-@media (744px <= width < 1024px) {
+@media (834px <= width < 1024px) {
   .creator-home .c-creation-hub { --workshop-width:calc(260px + (100vw - 744px) / 14); }
   .creator-home .c-workshop-heading { margin-bottom:24px; }
   .creator-home .c-workshop-heading h2 { font-size:24px;line-height:32px; }
@@ -164,7 +164,7 @@
 /* The 42903:55940 template stack keeps a 16:9 centre cover. Its four
    transparent side assets already contain the perspective and shadows. */
 .c-footer-strip { display:contents; }
-@media (width >= 744px) {
+@media (width >= 834px) {
   .creator-home .c-creation-footer { min-height:0;padding:0; }
   .c-footer-inner {
     display:grid;
@@ -229,7 +229,7 @@
   .creator-home .c-footer-copy { padding-right:16px; }
   .creator-home .c-footer-copy p { font-size:14px;line-height:24px; }
 }
-@media (744px <= width < 1024px) {
+@media (834px <= width < 1024px) {
   .c-footer-inner { grid-template-columns:100%;padding:40px 0 132px;gap:32px; }
   .creator-home .c-footer-copy { text-align:center;align-items:center;gap:24px; }
   .creator-home .c-footer-copy p { margin-top:16px; }

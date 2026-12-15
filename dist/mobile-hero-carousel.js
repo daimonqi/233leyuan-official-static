@@ -1,6 +1,6 @@
 // Reuse the original cards and their bound actions across desktop/mobile layouts.
-const mobile = matchMedia('(width < 744px)');
-const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+const mobile = matchMedia('(width < 834px)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
 function initialize(hero) {
   const main = hero.querySelector('.u-hero-main');
   const grid = hero.querySelector('.u-hero-small-grid');

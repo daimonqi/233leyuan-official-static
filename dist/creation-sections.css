@@ -113,14 +113,14 @@
   .c-footer-template a{padding:8px 12px}
 }
 
-@media(min-width:744px){
+@media(min-width:834px){
   #workshop .c-workshop-heading{flex-flow:row wrap;justify-content:center;align-items:center;gap:4px;margin-bottom:40px}
   #workshop .c-workshop-heading h2{font-size:28px;line-height:36px}
   #workshop .c-workshop-heading p{order:2;flex:0 0 100%;font-size:18px;line-height:24px}
   #workshop .c-workshop-heading .l-creator-leaderboard-rank{width:108px;height:32px}
 }
 #workshop .c-resource-game{cursor:pointer;border-radius:20px;transition:background .2s,box-shadow .2s}
-@media (width >= 744px) {
+@media (width >= 834px) {
 #workshop .c-resource-game.is-selected{background:white;box-shadow:0 8px 24px rgba(20,26,41,.16)}
 #workshop .c-resource-game.is-selected h3{color:#212121}
 #workshop .c-resource-game.is-selected::after{content:"";position:absolute;inset:0;z-index:6;border:2px solid #ff4d00;border-radius:inherit;pointer-events:none}
@@ -135,7 +135,7 @@
 
 #workshop .c-resource-game .c-resource-art{transform:none;box-shadow:none}
 #workshop .c-workshop-heading .l-creator-rank-arrow{display:block;width:16px;height:16px;filter:none}
-@media(min-width:744px){
+@media(min-width:834px){
  #workshop .c-workshop-viewport{padding-block:40px;margin-block:-40px}
  .creator-home #main .c-creation-hub{overflow-x:clip;overflow-y:visible}
  #workshop .c-workshop-carousel{display:flow-root;overflow:visible}

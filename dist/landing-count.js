@@ -5,7 +5,7 @@ export function setupLandingCount(landing) {
   const count = landing?.querySelector('.landing-community-count strong');
   if (!count) return () => {};
   const value = count.textContent.trim();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
   const controller = new AbortController();
   const { signal } = controller;
   const animations = new Set();

@@ -20,7 +20,7 @@ const expoOut = value => value >= 1 ? 1 : value <= 0 ? 0 : 1 - 2 ** (-10 * value
 // clock; returning while it is still visible never reverses the entrance.
 export function setupGameGridMotion(root = document.querySelector('#main')) {
   previousCleanup?.();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
   if (!root || reduced.matches || !window.IntersectionObserver ||
       !CSS.supports('translate', '1px 0') || !CSS.supports('clip-path', 'inset(15%)')) return () => {};
 

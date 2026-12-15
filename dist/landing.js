@@ -29,8 +29,8 @@ export function setupLandingMotion() {
     const scale=Math.max(.43,width/1920);
     viewport.style.setProperty('--arc-scale',String(scale));
     // Keep the same focal scale for the CSS fallback and the live WebGL strip.
-    // Crop the outer angles on narrow screens, leaving three full covers at 744.
-    if (matchMedia('(width >= 744px)').matches) {
+    // Crop the outer angles on narrow screens, leaving three full covers at the original reference width.
+    if (matchMedia('(width >= 834px)').matches) {
       viewport.style.setProperty('--landing-card-zoom',String((.8 + width / 9600) / scale));
     } else viewport.style.removeProperty('--landing-card-zoom');
   };

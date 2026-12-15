@@ -17,10 +17,10 @@ function setup(viewport) {
   const initialPhase = isPosts || viewport.dataset.carouselAlign === 'start' ? 0 : -parseFloat(getComputedStyle(track).left || 0) - viewport.getBoundingClientRect().left;
   const controller = new AbortController();
   const { signal } = controller;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
   const copies = [];
   const paged = !!viewport.closest('.l-creators-leaderboard');
-  const narrow = matchMedia('(width < 744px)');
+  const narrow = matchMedia('(width < 834px)');
   let compact = false, stops = [];
   let pageFrame = 0, shell;
 
@@ -332,7 +332,7 @@ function setup(viewport) {
   const rankHome = rankEntry?.parentElement;
   const workshopIntro = section?.closest('.c-creation-hub')?.querySelector('.c-workshop-heading');
   if (rankEntry && workshopIntro) {
-    const desktop = matchMedia('(min-width:744px)');
+    const desktop = matchMedia('(min-width:834px)');
     const positionRank = () => (desktop.matches ? workshopIntro : rankHome).append(rankEntry);
     on(desktop, 'change', positionRank);
     positionRank();

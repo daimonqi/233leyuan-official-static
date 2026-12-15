@@ -1,6 +1,6 @@
 // Disable pointer-hover presentation by viewport, including desktop emulation.
 (() => {
-  const mobile = matchMedia('(width < 744px)');
+  const mobile = matchMedia('(width < 834px)');
   // Scope existing desktop hover selectors without changing keyboard focus or tap actions.
   function scopeHover(rules) {
     for (const rule of rules) {

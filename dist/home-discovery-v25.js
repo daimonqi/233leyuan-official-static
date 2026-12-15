@@ -13,7 +13,7 @@ export function initDiscoveryLayout() {
 
 function initShelf(grid, name) {
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  const desktop = matchMedia('(min-width:744px)');
+  const desktop = matchMedia('(min-width:834px)');
   const edges = [-1, 1].map(step => {
     const button = document.createElement('button');
     button.className = 'daily-edge';

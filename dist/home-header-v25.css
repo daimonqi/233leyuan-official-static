@@ -1,5 +1,5 @@
 .tablet-menu-toggle { display:none; }
-@media (width >= 744px) {
+@media (width >= 834px) {
   body.creator-home {
     --header-height:64px;
     --header-pad:16px;
@@ -120,7 +120,7 @@
 @media (width >= 1440px) {
   body.creator-home { --landing-height:clamp(544px, calc(424px + 100vw / 12), 584px); }
 }
-@media (744px <= width < 1024px) {
+@media (834px <= width < 1024px) {
   .creator-home .brand-area { gap:8px; }
   .tablet-menu-toggle { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; }
   .tablet-menu-toggle[aria-expanded=false] img { transform:rotate(180deg); }

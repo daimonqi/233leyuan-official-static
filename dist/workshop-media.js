@@ -27,7 +27,7 @@ export function setupWorkshopMedia(viewport, { signal, composer, videoSources = 
   if (!track) return () => {};
   const controller = new AbortController();
   const on = (node, name, handler, options = {}) => node?.addEventListener(name, handler, { ...options, signal:controller.signal });
-  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
   const groupClock = createAICreationClock();
   const originals = [...track.querySelectorAll('.c-resource-card:not(.c-resource-copy)')];
   const demoTemplate = composer && passiveComposer(composer);

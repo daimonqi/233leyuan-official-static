@@ -152,7 +152,7 @@ export function setupDaily() {
   let deck = root.querySelector('.daily-deck');
   const dots = root.querySelector('.daily-dots');
   const dock = root.querySelector('.daily-dates');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
   setupGrid(root, reduced);
   let active = 0;
   let playback;
@@ -294,7 +294,7 @@ export function setupDaily() {
       const value = shift(key, i - 8);
       button.dataset.date = value;
       button.dataset.fullDate = dateLabel(value);
-      button.textContent = matchMedia("(width < 744px)").matches ? button.dataset.fullDate.split(" ")[0] : button.dataset.fullDate;
+      button.textContent = matchMedia("(width < 834px)").matches ? button.dataset.fullDate.split(" ")[0] : button.dataset.fullDate;
       button.tabIndex = i === 8 ? 0 : -1;
       if (i === 8) button.setAttribute('aria-current', 'date');
       else button.removeAttribute('aria-current');

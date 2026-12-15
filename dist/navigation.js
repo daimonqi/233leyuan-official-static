@@ -112,7 +112,7 @@ function setupHeaderDocking(header, signal) {
     frame = 0;
     if (disposed || composing || search.hasAttribute('data-search-floating')) return;
     // Observe the retained 48px source slot, never the control that changes parents.
-    moveControls(matchMedia("(width < 744px)").matches || source.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom);
+    moveControls(matchMedia("(width < 834px)").matches || source.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom);
   }
   function schedule() {
     if (!disposed && !frame) frame = requestAnimationFrame(update);

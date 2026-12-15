@@ -27,7 +27,7 @@
 .bones-hero i{width:32cqw;height:18cqw;transform:none;margin:0 6px!important;border-radius:14px}
 .bones-list section{grid-template-columns:repeat(2,1fr)}
 .bones-list section i:nth-child(n+5){display:none}}
-@media(max-width:743.98px){
+@media(width < 834px){
 .bones-hero{height:410px}.bones-hero i{width:66cqw;height:37.125cqw}
 .bones-list{width:calc(100% - 24px)}.bones-list section{grid-template-columns:1fr}.bones-list div{margin-bottom:20px}}
 @media(prefers-reduced-motion:reduce){.home-bones:after,.home-bones.is-leaving{animation:none}}

@@ -4,7 +4,7 @@ export function initHeaderLayout() {
   const downloads = header?.querySelector('.header-downloads');
   if (!sidebar || !downloads || header.querySelector('.tablet-menu-toggle')) return;
   const actions = downloads.parentElement;
-  const tablet = matchMedia('(744px <= width < 1024px)');
+  const tablet = matchMedia('(834px <= width < 1024px)');
   const menu = document.createElement('button');
   menu.className = 'tablet-menu-toggle';
   menu.type = 'button';

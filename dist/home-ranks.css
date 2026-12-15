@@ -1,6 +1,6 @@
 .home-ranks { container-type: inline-size; font-family: 'PingFang SC', sans-serif; }
 .rank-desktop { display: none; }
-@media (min-width: 744px) {
+@media (min-width: 834px) {
   .rank-mobile { display: none; }
   .rank-desktop {
     --rank-cols: 1;

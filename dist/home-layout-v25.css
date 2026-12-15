@@ -1,6 +1,6 @@
 /* Body geometry shared by desktop and tablet. Full-bleed bands reference
    this same width even when nested inside a differently sized section. */
-@media (width >= 744px) {
+@media (width >= 834px) {
   body.creator-home {
     --home-inset:clamp(24px, 25vw - 168px, 88px);
     --home-content-width:min(1552px, 100vw - 2 * var(--home-inset));
@@ -133,7 +133,7 @@
   .home-posts .post-track a > img { width:min(38%,112px); height:auto; aspect-ratio:16/9; flex:none; }
   .home-posts .post-track a span { white-space:nowrap; overflow:hidden; }
 }
-@media (width < 744px) {
+@media (width < 834px) {
   .home-shelf { width:100%; }
   .home-shelf .daily-edge,.u-discovery > .u-heading { display:none; }
 }

@@ -1,5 +1,5 @@
 // Give the existing search experience a mobile page route without duplicating data.
-const mobile = matchMedia('(width < 744px)');
+const mobile = matchMedia('(width < 834px)');
 const panel = () => document.querySelector('.leyuan-search-panel');
 let background = [], previousTitle = document.title;
 let searchDecorations = [], submitContent = null, previousHint = null;

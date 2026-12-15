@@ -1,5 +1,5 @@
 /* Keep the phone carousel independent of the desktop and tablet layouts. */
-@media (width >= 744px) {
+@media (width >= 834px) {
   .landing-directory .landing-category-track { gap:12px; }
   .landing-directory .landing-category-more { width:94px; }
   .creator-home .landing-category-directory :is(.category-entry,.landing-category-step,.landing-category-more),

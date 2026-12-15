@@ -84,7 +84,7 @@ import('./mobile-hero-carousel.js?v=phone2');
 import('./mobile-search-page.js?v=1214-r25');
 
 import { landingGames } from './landing-gallery.js?v=1214-arc5';
-const phone = matchMedia('(width < 744px)');
+const phone = matchMedia('(width < 834px)');
 const title = document.querySelector('#landing-title');
 const desktopTitle = title.innerHTML;
 const header = document.querySelector('.site-header');

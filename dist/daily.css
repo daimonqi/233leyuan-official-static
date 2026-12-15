@@ -312,14 +312,11 @@
   transition: background-color .24s cubic-bezier(.22,1,.36,1);
 }
 .daily-trailer span { display:none; }
-@media (width >= 744px) {
+@media (width >= 834px) {
   .daily-dates a.daily-trailer { display:flex;align-items:center;justify-content:center;gap:4px;flex-basis:116px; }
   .daily-trailer span { display:inline; }
 }
-@media (744px <= width < 825px) {
-  .daily-dates .daily-date-track button { flex-basis:33.333333%; }
-  .daily-dates .daily-date-window { width:288px; }
-}
+
 .daily-date-window { overflow: clip; width: 447px; min-width: 0; }
 .daily-date-track { display: flex; justify-content: center; }
 .daily-dates .daily-date-track button { flex: 0 0 20%; min-width: 0; padding-inline: 0; }
@@ -385,7 +382,7 @@
 }
 
 .home-daily .daily-toast[hidden]{display:none}
-@media(min-width:744px){
+@media(min-width:834px){
  #daily .daily-dates,#daily .daily-dates :is(button,a){border-radius:999px}
  #daily .daily-dates :is(button,a):not([aria-current]):hover{background:#f5f5f5}
 }

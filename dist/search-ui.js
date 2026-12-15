@@ -183,7 +183,7 @@ export function setupSearchUI({ search, searchBox, catalog, openGame, signal, li
     if (panel.open || pendingOpen) return;
     const docked = isDocked();
     tab = '热玩'; render();
-    if (matchMedia('(width < 744px)').matches) {
+    if (matchMedia('(width < 834px)').matches) {
       pendingOpen = true;
       origin = { parent: searchBox.parentElement, next: searchBox.nextSibling };
       search.setAttribute('data-search-floating', '');

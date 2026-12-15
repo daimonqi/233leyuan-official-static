@@ -1,5 +1,5 @@
 /* Homepage frame 39954:97444. Phone layouts have their own component sizes. */
-@media (width >= 744px) {
+@media (width >= 834px) {
   body.creator-home {
     --home-card-radius:20px;
     --home-inset-radius:12px;
@@ -93,7 +93,7 @@
   .creator-home .home-posts .post-track { gap:12px; }
   .creator-home .home-posts .post-track > a { width:358px; }
 }
-@media (width >= 744px) { .creator-home .site-header .header-downloads.download-actions button::before { background:var(--home-action); } }
+@media (width >= 834px) { .creator-home .site-header .header-downloads.download-actions button::before { background:var(--home-action); } }
 
   .creator-home .rank-desktop { --rank-gap:12px; }
   .creator-home .rank-desktop .rank-board {
@@ -121,7 +121,7 @@
 @media (hover:hover) {
   .creator-home .l-more-button:hover { color:#ff4d00; }
 }
-@media (width < 744px) {
+@media (width < 834px) {
   .creator-home .rank-desktop { display:flex;flex-direction:column;min-width:0;gap:16px;--rank-cols:1;--rank-peek:0px; }
   .creator-home .rank-desktop .rank-board { padding:14px;gap:16px; }
   .rank-row .rank-picture { width:42%; }
@@ -152,7 +152,7 @@
 .home-back-top[inert] { opacity:0;pointer-events:none;transform:translateY(8px); }
 .home-back-top:is(:hover,:focus-visible) { background:#fff;transform:translateY(-2px); }
 @media (prefers-reduced-motion:reduce) { .home-back-top { transition:none; } }
-@media (width >= 744px) {
+@media (width >= 834px) {
   .creator-home .l-creators-leaderboard .l-creator-follow-grid { gap:12px; }
   .creator-home .l-creators-leaderboard .l-leaderboard-card {
     width:calc((100cqw + 12px) / var(--creator-count) - 12px);

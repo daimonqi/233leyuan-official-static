@@ -25,7 +25,7 @@ function setupFooterGlow(root, signal) {
 
 export function setupSectionMotion(root = document.querySelector('#main')) {
   previousCleanup?.();
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
   if (!root || reducedMotion.matches || !window.IntersectionObserver ||
       !Element.prototype.animate || !CSS.supports('translate', '0 1px')) return () => {};
   const controller = new AbortController();

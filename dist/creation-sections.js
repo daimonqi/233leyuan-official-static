@@ -60,11 +60,11 @@ export function setupCreationSections() {
   const controller = new AbortController();
   const {signal} = controller;
   const on = (element,event,handler,options={}) => element?.addEventListener(event,handler,{...options,signal});
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce), (width < 744px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
   const viewport = document.querySelector('.c-workshop-viewport');
   const templateStrip = document.querySelector('.c-footer-strip');
   if (templateStrip) {
-    const tablet = matchMedia('(744px <= width < 1024px)');
+    const tablet = matchMedia('(834px <= width < 1024px)');
     const alignTemplate = () => {
       if (!tablet.matches) {
         templateStrip.removeAttribute('tabindex');
@@ -85,7 +85,7 @@ export function setupCreationSections() {
   if (viewport) {
     const carousel = viewport.closest('.c-workshop-carousel');
     const track = viewport.querySelector('.c-workshop-track');
-    const phoneLayout = matchMedia('(width < 744px)');
+    const phoneLayout = matchMedia('(width < 834px)');
     const cards = [...track.querySelectorAll('.c-resource-card')];
     let copies = [];
     const autoSpeed = 36, inertiaDecay = 4.5, maxThrowSpeed = 2200;
