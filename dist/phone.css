@@ -252,7 +252,7 @@ body.creator-home {
 #main .hn-grid {gap:8px}
 #main .hn-grid .hn-card {grid-template-rows:auto 36px 14px 14px;height:auto}
 #main .hn-grid .hn-card img {width:100%;height:auto;aspect-ratio:16/9}
-body.creator-home.header-search-docked .site-header .header-create-dock {flex:0 0 84px;width:84px;height:29px}
+body.creator-home.header-search-docked .site-header .header-create-dock {flex:0 0 58px;width:58px;height:32px}
 body.creator-home.header-search-docked .site-header .header-create-dock .landing-create {
   display:flex;width:84px;min-width:84px;height:29px;padding:0;border:0;box-shadow:none;
   background:transparent url('./assets/header/phone-create.svg') center/contain no-repeat;
@@ -497,3 +497,40 @@ body.creator-home #sidebar #main-nav .nav-item .nav-label {
 body.creator-home #sidebar #main-nav .nav-item[aria-current="page"] .nav-label {
   color:#ff4d00;font-weight:600;
 }
+
+/* Mobile game shelves, Figma 43278:67755 and 43278:67875 */
+#main :is(#friends,#discovery) .home-shelf {overflow:visible;width:100%;min-width:0}
+#main :is(#friends-game-grid,#works-grid) {
+  display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);
+  grid-auto-flow:column;grid-auto-columns:var(--phone-card);gap:12px 8px;
+  width:calc(100% + 24px);max-width:none;margin-inline:-12px;padding-inline:12px;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  scroll-padding-inline:12px;scroll-snap-type:x proximity;touch-action:auto;user-select:none;
+}
+#main :is(#friends-game-grid,#works-grid).phone-dragging {scroll-snap-type:none}
+#main :is(#friends-game-grid,#works-grid)>:nth-child(n) {display:flex;flex-direction:column;scroll-snap-align:start;min-width:0;width:100%;padding:0 0 8px}
+#main #friends .l-more-row,#main #friends .theme-description,#main #discovery .u-heading img {display:none!important}
+#main #friends .l-game-picture {aspect-ratio:162.333/97}
+#main #discovery .u-discovery-cover {aspect-ratio:16/9}
+#main #friends .l-game-grid .l-game-card,#main #discovery .u-discovery-card {padding:0 0 8px}
+#main #workshop .c-resource-art:after {content:none}
+#main #workshop .l-creator-leaderboard-rank {width:70px;background:#ff4d00;color:white;justify-content:center;font-size:12px;font-weight:400}
+#main #workshop .l-creator-leaderboard-rank:before {content:'';width:16px;height:16px;background:url(./assets/header/mobile-rank.svg) center/contain no-repeat}
+#main #workshop .l-creator-leaderboard-rank span {position:static;clip-path:none;width:auto;height:auto;line-height:16px;color:white}
+body.creator-home .site-header .brand {width:78px;height:40px;background:url(./assets/header/mobile-brand.svg) center/78px auto no-repeat}
+body.creator-home .site-header .brand img {display:none}
+body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {width:72px}
+body.creator-home.header-search-docked .site-header .header-create-dock .landing-create {
+  width:58px;height:32px;min-width:58px;display:flex;align-items:center;justify-content:center;
+  background:white;border:1px solid #ddd;gap:4px;font-size:0;
+}
+body.creator-home .site-header .header-create-dock .landing-create:before {content:'';width:12px;height:12px;background:url(./assets/header/mobile-plus.svg) center/contain no-repeat}
+body.creator-home .site-header .header-create-dock .landing-create:after {content:'创作';font:600 12px/16px "PingFang SC",sans-serif;color:#212121}
+body.creator-home .phone-open {width:117px;white-space:nowrap}
+.phone-dots .active {width:36px}
+body.creator-home .phone-open {width:116.612px;font-size:0;gap:0;padding:0}
+body.creator-home .phone-open:before {width:54.612px;height:11.5px}
+body.creator-home .phone-open:after {content:"";width:36px;height:16px;margin-left:2px;background:url("./assets/header/mobile-open.svg") center no-repeat}
+body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {height:28px!important;min-height:0!important}
+body.creator-home .site-header .header-download-label {font-weight:400}
+#main :is(#friends-game-grid,#works-grid) {grid-auto-columns:calc(var(--phone-card) + .33333px)}

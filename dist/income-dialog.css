@@ -2,7 +2,12 @@ html:has(#creator-income[open]){overflow:hidden}
 #creator-income{margin:auto;width:min(1184px,calc(100vw - 112px));max-width:none;max-height:92dvh;border:0;border-radius:12px;padding:0;background:white;box-shadow:0 2px 4px #0000000f,0 30px 30px #0000001f;color:#212121;overflow:visible}
 #creator-income::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(8px)}
 .income-content{position:relative;height:min(608px,92dvh);display:flex;align-items:center;gap:0;border-radius:inherit;overflow:hidden}
-.income-hero{width:33.784%;height:100%;object-fit:contain}
+.income-hero{align-self:flex-start;flex:none;width:calc(100% * 400 / 1184);height:auto;max-height:100%;object-fit:contain;object-position:center top}
+@media (width >= 834px){
+ #creator-income{width:min(1184px,100vw - 112px,92dvh * 1184 / 608)}
+ .income-content{width:100%;height:auto;aspect-ratio:1184 / 608;min-height:0}
+ .income-table{min-height:0}
+}
 .income-close{
   position:absolute;
   left:calc(100% + 10px);
@@ -40,7 +45,6 @@ html:has(#creator-income[open]){overflow:hidden}
 .income-hint[hidden]{display:none}
 .income-hint:after{content:"";width:7px;height:7px;margin:0 0 9px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;box-shadow:3px 3px white,4px 4px currentColor}
 @media(min-width:641px) and (max-width:1120px){
- .income-hero{object-fit:contain;background:linear-gradient(157.209deg,#ffb899,#ffe6db 29.393%,white 72.163%)}
  .income-table{margin-inline:10px}
  #creator-income li,.income-label{padding-inline:8px;gap:8px}
  #creator-income small{gap:6px;font-size:11px}
@@ -51,9 +55,9 @@ html:has(#creator-income[open]){overflow:hidden}
  #creator-income[open].is-closing{animation:income-out .3s cubic-bezier(.36,0,.66,-.3) both}
  #creator-income[open].is-closing::backdrop{animation:workshop-game-backdrop-out .3s ease both}
  @keyframes income-round{from{border-radius:50%}}
- @keyframes income-scale{from{transform:scale(.7,.55)}}
+ @keyframes income-scale{from{transform:scale(.7)}}
  @keyframes income-focus{from{opacity:0;filter:blur(6px)}}
- @keyframes income-out{65%{opacity:1;filter:blur(2px);border-radius:40%}to{transform:scale(.55,.3);opacity:0;filter:blur(8px);border-radius:50%}}
+ @keyframes income-out{65%{opacity:1;filter:blur(2px);border-radius:40%}to{transform:scale(.55);opacity:0;filter:blur(8px);border-radius:50%}}
 }
 
 #creator-income li img { transition: translate .22s ease, box-shadow .22s ease; }

@@ -111,8 +111,8 @@ const dots=document.createElement('div');
 dots.className='phone-dots';
 const appLink=document.createElement('button');
 appLink.className='phone-open';
-appLink.textContent='打开';
-appLink.setAttribute('aria-label','打开233乐园');
+appLink.textContent='内打开';
+appLink.setAttribute('aria-label','233乐园内打开');
 appLink.onclick=()=>header.querySelector('[data-download-platform=app]').click();
 const rankEntry=document.querySelector('.l-creator-rank-entry');
 const rankHome=rankEntry.parentElement;
@@ -132,7 +132,7 @@ const resources=[...document.querySelectorAll('.c-resource-game:not(.c-resource-
 function mobileData(){
   for(const item of resources){
     item.name.textContent=phone.matches?item.byline.split(' · ')[0]:item.byline;
-    item.tags.textContent=phone.matches && item.description?item.description:item.original;
+    item.tags.textContent=item.original;
   }
   creatorStats.forEach((row,i)=>{
     const source=row[0].closest("[data-creator-source]").dataset.creatorSource;
@@ -156,7 +156,7 @@ function applyPhone(){
   if(phone.matches){
     header.append(tabs);
     title.textContent='玩你所想 创你所玩';
-    if(download) download.textContent='下载客户端';
+    if(download) download.textContent='下载APP';
     document.body.append(appLink);
     document.querySelector('.c-workshop-heading').append(rankEntry);
     document.querySelector('.landing-copy').after(gallery,dots);
@@ -236,34 +236,6 @@ applyPhone();
 
 
 
-
-// The mobile layout shows six cards initially in both two-column collections.
-const friendsMore = document.querySelector('#friends .l-more-row');
-const worksMore = friendsMore.cloneNode(true);
-const worksButton = worksMore.querySelector('button');
-worksButton.removeAttribute('data-more-section');
-worksButton.setAttribute('aria-controls','works-grid');
-worksButton.setAttribute('aria-label','查看更多创作者作品');
-worksButton.disabled=false;
-worksMore.hidden=false;
-worksButton.onclick=()=>{
-  document.querySelector('#works-grid').classList.add('phone-expanded');
-  worksMore.remove();
-};
-function placeWorksMore(){
-  if(phone.matches && !document.querySelector('#works-grid').classList.contains('phone-expanded')){
-    document.querySelector('#discovery').append(worksMore);
-  }else worksMore.remove();
-}
-friendsMore.querySelector('button').addEventListener('click',event=>{
-  const grid=document.querySelector('#friends-game-grid');
-  if(!phone.matches || grid.classList.contains('phone-expanded'))return;
-  event.stopImmediatePropagation();
-  grid.classList.add('phone-expanded');
-  event.currentTarget.setAttribute('aria-expanded','true');
-},true);
-phone.addEventListener('change',placeWorksMore);
-placeWorksMore();
 
 const profileLabel = document.querySelector('#main-nav [aria-label="为你推荐"] .nav-label');
 if (profileLabel) {
