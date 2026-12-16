@@ -12,10 +12,18 @@
 .bones-list div i{width:94px;height:42px;border-radius:21px}
 .bones-list div i:first-child{width:90px}
 .bones-list div i:nth-child(2){width:124px}
-.bones-list section{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.bones-list section{padding-bottom:12px}
-.bones-list section i{display:grid;grid-template-columns:55.41% 1fr;gap:12px;align-items:center;height:120px;background:none}
-.bones-list section i::before{content:"";height:100%;border-radius:12px;background:#edf2f5}
+.bones-list section{display:grid}
+.bones-list section i{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;background:none;box-sizing:border-box;border:1px solid var(--separator-strong,#e0e0e0);border-radius:var(--home-card-radius,20px)}
+.bones-list section i::before{content:"";border-radius:var(--home-inset-radius,12px);background:#edf2f5}
+@media(width >= 834px){
+  .bones-list{width:var(--home-content-width);container-type:inline-size;padding-bottom:4px}
+  .bones-list section i{padding-right:calc(9px + 6 * var(--growth) / 109)}
+}
+@media(width < 834px){
+  .bones-list section{gap:12px;padding-bottom:12px}
+  .bones-list section i{height:120px;gap:12px;padding:11px;grid-template-columns:50% 1fr}
+  .bones-list section i::before{width:100%;aspect-ratio:16/9;max-height:96px}
+}
 .bones-list section b{display:grid;gap:12px}
 .bones-list section b::before,.bones-list section b::after{content:"";height:16px;border-radius:44px;background:#edf2f5}
 .bones-list section b::after{width:48.41%}
@@ -25,12 +33,12 @@
 @keyframes bones-sweep{from{transform:translateX(-85%)}to{transform:translateX(85%)}}
 @keyframes bones-out{to{opacity:0}}
 @media(max-width:1279.98px){
-.bones-list section{grid-template-columns:repeat(3,1fr)}
+.bones-list section{--visible-cols:3;grid-template-columns:repeat(3,1fr)}
 .bones-list section i:nth-child(n+7){display:none}}
 @media(max-width:1023.98px){
 .bones-hero{height:var(--landing-height,440px)}
 .bones-hero i{width:32cqw;height:18cqw;transform:none;margin:0 6px!important;border-radius:14px}
-.bones-list section{grid-template-columns:repeat(2,1fr)}
+.bones-list section{--visible-cols:2;grid-template-columns:repeat(2,1fr)}
 .bones-list section i:nth-child(n+5){display:none}}
 @media(width < 834px){
 .bones-hero{height:410px}.bones-hero i{width:66cqw;height:37.125cqw}

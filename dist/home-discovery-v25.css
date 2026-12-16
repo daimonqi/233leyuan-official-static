@@ -8,6 +8,7 @@
     position:relative;
     container:popular / inline-size;
   }
+  .bones-list section,
   .landing-directory .u-popular-grid {
     --visible-cols:4;
     --tile:calc((100cqi + var(--home-col-gap)) / var(--visible-cols) - var(--home-col-gap));
@@ -17,6 +18,7 @@
     grid-auto-flow:row;
     gap:20px var(--home-col-gap);
   }
+  .bones-list section i,
   .landing-directory .u-popular-card {
     /* Border included in the 10–12px inset. Leave 119px for text at 261px. */
     padding:calc(9px + 2 * var(--growth) / 109);
@@ -25,6 +27,7 @@
     min-height:calc(104px + 16 * var(--growth) / 109);
     border-radius:12px;
   }
+  .bones-list section i::before,
   .landing-directory .u-popular-card .u-popular-cover {
     width:calc(112px + 56 * var(--growth) / 109);
     height:auto;
