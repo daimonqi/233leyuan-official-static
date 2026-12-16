@@ -70,10 +70,10 @@ html:has(#creator-income[open]){overflow:hidden}
   #creator-income {
     margin: auto auto 0;
     width: 100%;
-    height: min(664px, 82dvh);
+    height: min(664px, 82dvh, 100dvh - 64px - env(safe-area-inset-top, 0px));
     background: #edf2f5;
     border-radius: 18px 18px 0 0;
-    overflow: auto;
+    overflow: visible;
     overscroll-behavior: contain;
     scrollbar-width: none;
     box-shadow: none;
@@ -82,9 +82,12 @@ html:has(#creator-income[open]){overflow:hidden}
   #creator-income::backdrop { background: #fffc; backdrop-filter: blur(10px) }
   .income-content {
     display: block;
-    height: auto;
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
     --hero-height: min(68.8cqw, 300px);
-    background: linear-gradient(#ffb899, #edf2f5) top / 100% var(--hero-height) no-repeat;
+    background: linear-gradient(#ffb899, #edf2f5) top / 100% var(--hero-height) no-repeat local;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
   .income-hero, .income-hint { display: none }
@@ -110,7 +113,7 @@ html:has(#creator-income[open]){overflow:hidden}
     inset: 0 auto auto 0;
     mask-image: linear-gradient(120deg, black 29%, transparent 33%);
   }
-  .income-close { display: none }
+  .income-close { inset: auto 12px calc(100% + 12px) auto; }
   .income-table { margin: 0 10px; background: transparent; border-color: white }
   .income-label { min-height: 36px; padding: 0 10px; grid-template-columns: 24px 1fr auto; gap: 10px; font-size: 12px }
   #creator-income ol { overflow: visible }

@@ -243,7 +243,7 @@ export function setupTunnel(root) {
   let renderer, disposed=false, visible=true, frame=0, previousTime=0, offset=0, velocity=0, direction=1;
   let mouse=null;
   function hover(e){
-    if(e.pointerType!=='mouse') return;
+    if(e.pointerType!=='mouse' || matchMedia('(width < 834px)').matches) return;
     const rect=canvas.getBoundingClientRect();
     mouse={x:e.clientX-rect.left-rect.width/2,y:e.clientY-rect.top-rect.height/2};
     wake();

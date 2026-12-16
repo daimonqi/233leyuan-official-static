@@ -169,7 +169,7 @@ export function setupInteractions() {
       const stop = () => { wanted = false; clearTimeout(timer); video.pause(); video.classList.remove('i-preview-playing'); };
       stopPreviews.push(stop);
       const start = () => {
-        if (reduceMotion.matches || document.hidden || dialog.open) return;
+        if (matchMedia("(width < 834px)").matches || reduceMotion.matches || document.hidden || dialog.open) return;
         wanted = true;
         timer = window.setTimeout(async () => {
           if (!wanted) return;

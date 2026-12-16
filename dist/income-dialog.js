@@ -70,7 +70,7 @@ export function setupIncomeDialog(button) {
   function open(){
     if(dialog.open) return;
     dialog.classList.remove("is-closing"); dialog.showModal();
-    dialog.scrollTop=0; list.scrollTop=0; updateHint();
+    dialog.querySelector('.income-content').scrollTop=0; list.scrollTop=0; updateHint();
     button.setAttribute('aria-expanded','true');
   }
   button.addEventListener('click',open);
