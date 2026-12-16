@@ -79,26 +79,20 @@ html:has(#creator-income[open]){overflow:hidden}
   .income-content {
     display: block;
     height: auto;
+    --hero-height: min(68.533cqw, 300px);
+    background: linear-gradient(#ffb899, #edf2f5) top / 100% var(--hero-height) no-repeat;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
   .income-hero, .income-hint { display: none }
   .income-content::before {
     content: "";
     display: block;
-    height: min(68.533cqw, 300px);
-    background: url("./assets/workshop-dialog/income-mobile.png") center / contain no-repeat,
-                linear-gradient(#ffb899, #edf2f5);
+    height: var(--hero-height);
+    background: url("./assets/workshop-dialog/income-mobile.png") center / contain no-repeat;
+    /* Exclude the embedded close glyph and let the header gradient show through. */
+    clip-path: polygon(0 0, 68% 0, 68% 20%, 100% 20%, 100% 100%, 0 100%);
   }
-  /* The exported artwork includes the close glyph. Center its hit area on it. */
-  .income-close, .income-close:hover {
-    top: calc(min(7.733cqw, 33.85px) - 22px);
-    left: calc(50% + min(42.533cqw, 186.2px) - 22px);
-    width: 44px;
-    height: 44px;
-    background: transparent;
-    box-shadow: none;
-  }
-  .income-close::before, .income-close::after { display: none }
+  .income-close { display: none }
   .income-table { margin: 0 10px; background: transparent; border-color: white }
   .income-label { min-height: 36px; padding: 0 10px; grid-template-columns: 24px 1fr auto; gap: 10px; font-size: 12px }
   #creator-income ol { overflow: visible }
@@ -119,5 +113,10 @@ html:has(#creator-income[open]){overflow:hidden}
   #creator-income small span { gap: 2px }
   #creator-income small span::before { width: 12px; height: 12px; background-size: 24px 12px }
   #creator-income em { font-size: 15px; line-height: 18px }
-  #creator-income[open], #creator-income[open].is-closing { animation: none }
+  @media (prefers-reduced-motion: no-preference) {
+    #creator-income[open] { animation: income-sheet-in .32s cubic-bezier(.22, 1, .36, 1) both }
+    #creator-income[open].is-closing { animation: income-sheet-out .24s ease-in both }
+    @keyframes income-sheet-in { from { transform: translateY(100%) } }
+    @keyframes income-sheet-out { to { transform: translateY(100%) } }
+  }
 }

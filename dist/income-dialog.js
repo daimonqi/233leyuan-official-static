@@ -78,7 +78,7 @@ export function setupIncomeDialog(button) {
     if(dialog.classList.contains('is-closing')) return;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return dialog.close();
     dialog.classList.add('is-closing');
-    const exit = dialog.getAnimations().find(a=>a.animationName==='income-out');
+    const exit = dialog.getAnimations().find(a => ['income-out', 'income-sheet-out'].includes(a.animationName));
     if(!exit) return dialog.close();
     exit.finished.then(()=>dialog.close(),()=>{ if(dialog.open) dialog.close() });
   }
