@@ -1,18 +1,30 @@
 html:has(#creator-income[open]){overflow:hidden}
-#creator-income{margin:auto;width:min(1184px,94vw);max-width:none;max-height:92dvh;border:0;border-radius:12px;padding:0;background:linear-gradient(#ffb795,#fff);box-shadow:0 22px 54px #0002;color:#212121;overflow:hidden}
-#creator-income::backdrop{background:#ffffffb3;backdrop-filter:blur(8px)}
-.income-content{position:relative;height:min(608px,92dvh);display:flex;align-items:center;gap:2%;padding-right:2%}
-.income-hero{width:34.48%;height:100%;object-fit:fill}
-.income-close{position:absolute;right:16px;top:8px;width:40px;height:40px;background:transparent;border:0;cursor:pointer;border-radius:50%}
-.income-close:hover{background:#ffffff70}
+#creator-income{margin:auto;width:min(1184px,calc(100vw - 112px));max-width:none;max-height:92dvh;border:0;border-radius:12px;padding:0;background:white;box-shadow:0 2px 4px #0000000f,0 30px 30px #0000001f;color:#212121;overflow:visible}
+#creator-income::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(8px)}
+.income-content{position:relative;height:min(608px,92dvh);display:flex;align-items:center;gap:0;border-radius:inherit}
+.income-hero{width:33.784%;height:100%;object-fit:contain;border-radius:inherit;}
+.income-close{
+  position:absolute;
+  left:calc(100% + 10px);
+  top:0;
+  width:40px;
+  height:40px;
+  padding:0;
+  cursor:pointer;
+  border:0;
+  border-radius:50%;
+  background:white;
+  box-shadow:inset 0 0 0 1px #00000014,0 0 0 .5px #e8e8e8,0 8px 15px #00000005,0 4px 32px #0000000d;
+}
+.income-close:hover{background:#f5f5f5}
 .income-close:before,.income-close:after{content:"";position:absolute;left:11px;top:19px;width:18px;height:2px;background:#212121;transform:rotate(45deg)}
 .income-close:after{transform:rotate(-45deg)}
-.income-table{flex:1;min-width:0;align-self:stretch;margin:56px 0 16px;display:flex;flex-direction:column;border-radius:12px;background:#ffffffce;border:1px solid #ffffff90;overflow:hidden}
+.income-table{flex:1;min-width:0;align-self:stretch;position:relative;margin:16px 24px 41px;display:flex;flex-direction:column;border-radius:12px;background:#ffffffce;border:1px solid #ffffff90;overflow:hidden}
 .income-label,#creator-income li{display:grid;align-items:center;grid-template-columns:28px 1fr auto;gap:10px;padding:0 16px}
-.income-label{min-height:40px;color:#757575;font-size:14px}
-#creator-income ol{list-style:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#0002 transparent;margin:0;padding:0;outline-offset:-3px}
-#creator-income li{grid-template-columns:28px 40px minmax(0,1fr) auto;height:64px}
-#creator-income li img{width:40px;height:40px;border-radius:9px}
+.income-label{min-height:32px;color:#757575;font-size:14px}
+#creator-income ol{list-style:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;scrollbar-color:#0002 transparent;margin:0;padding:0;outline-offset:-3px}
+#creator-income li{grid-template-columns:18px 40px minmax(0,1fr) auto;gap:14px;height:64px;border-radius:20px;transition:background-color .22s ease}
+#creator-income li img{width:40px;height:40px;border-radius:8px}
 #creator-income b,#creator-income em{font:700 20px/1 'Oswald','Arial Narrow',sans-serif;letter-spacing:-.6px;transform:scaleX(.8);transform-origin:right;color:#ff4d00}
 #creator-income b{color:#bbb;text-align:center;transform-origin:center}
 #creator-income li:nth-child(-n+3) b{width:20px;height:24px;color:#fff;background:linear-gradient(140deg,#ff4928,#ff9361);clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);font-size:14px;line-height:20px;transform:none}
@@ -23,9 +35,22 @@ html:has(#creator-income[open]){overflow:hidden}
 #creator-income small span{display:flex;align-items:center;gap:4px}
 #creator-income small span:before{content:'';width:16px;height:16px;background:url('./assets/workshop-dialog/income-metrics.svg') left center/32px 16px}
 #creator-income small span+span:before{background-position:right center}
-@media(max-width:960px),(max-height:580px){
+#creator-income li:hover{background:#fafafa}
+.income-hint{position:absolute;inset:auto 0 15px;height:min(195px,35%);padding-bottom:12px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;color:#bdbdbd;font-size:12px;line-height:18px;background:linear-gradient(transparent,white 85.385%);pointer-events:none}
+.income-hint[hidden]{display:none}
+.income-hint:after{content:"";width:7px;height:7px;margin:0 0 9px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;box-shadow:3px 3px white,4px 4px currentColor}
+@media(min-width:641px) and (max-width:1120px){
+ .income-hero{object-fit:contain;background:linear-gradient(157.209deg,#ffb899,#ffe6db 29.393%,white 72.163%)}
+ .income-table{margin-inline:10px}
+ #creator-income li,.income-label{padding-inline:8px;gap:8px}
+ #creator-income small{gap:6px;font-size:11px}
+}
+@media(max-width:640px){
+ #creator-income{width:94vw}
+ .income-close{left:auto;right:10px;top:6px}
+ .income-table{margin-block:56px 1px}
  .income-hero{display:none}
- .income-content{padding-left:2%}
+ .income-table{margin-inline:10px}
  .income-content:before{content:'收益榜';position:absolute;top:12px;left:20px;font-size:20px;font-weight:700}
 }
 @media(max-width:550px){
@@ -36,6 +61,20 @@ html:has(#creator-income[open]){overflow:hidden}
  #creator-income em{font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
- #creator-income[open]{animation:income-in .24s ease-out}
- @keyframes income-in{from{opacity:0;transform:translateY(10px) scale(.985)}}
+ #creator-income[open]{animation:income-round .58s cubic-bezier(.32,.06,.26,1) backwards,income-scale .62s cubic-bezier(.22,1.12,.36,1) backwards,income-focus .26s ease-out backwards}
+ #creator-income[open]::backdrop{animation:workshop-game-backdrop-in .24s ease both}
+ #creator-income[open] .income-close{animation:income-close-in .7s .38s cubic-bezier(.22,1,.36,1) backwards}
+ #creator-income[open].is-closing{animation:income-out .3s cubic-bezier(.36,0,.66,-.3) both}
+ #creator-income[open].is-closing::backdrop{animation:workshop-game-backdrop-out .3s ease both}
+ @keyframes income-round{from{border-radius:50%}}
+ @keyframes income-scale{from{transform:scale(.7,.55)}}
+ @keyframes income-focus{from{opacity:0;filter:blur(6px)}}
+ @keyframes income-close-in{from{transform:scale(0)}}
+ @keyframes income-out{65%{opacity:1;filter:blur(2px);border-radius:40%}to{transform:scale(.55,.3);opacity:0;filter:blur(8px);border-radius:50%}}
+}
+
+#creator-income li img { transition: translate .22s ease, box-shadow .22s ease; }
+#creator-income li:hover img { translate: 0 -3px; box-shadow: 0 10px 26px #21212116; }
+@media (prefers-reduced-motion: reduce) {
+  #creator-income li img { transition: none; translate: none; }
 }

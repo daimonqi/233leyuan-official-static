@@ -298,13 +298,13 @@ body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-
 .phone-gallery.dragging {cursor:grabbing;scroll-snap-type:none}
 .phone-dots.paused .active:before {animation-play-state:paused}
 
-/* Keep the three mobile header rows on a single live backdrop. */
+/* Opaque brand strip above lightly frosted search and tabs. */
 body.creator-home .site-header::before {content:none}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   body.creator-home .site-header {
-    background:rgba(255,255,255,.72);
-    -webkit-backdrop-filter:blur(22px) saturate(150%);
-    backdrop-filter:blur(22px) saturate(150%);
+    background:linear-gradient(white 44px,rgba(255,255,255,.94) 44px);
+    -webkit-backdrop-filter:blur(14px) saturate(105%);
+    backdrop-filter:blur(14px) saturate(105%);
   }
   body.creator-home.header-scrolled .site-header {
     box-shadow:inset 0 -1px rgba(33,33,33,.06);

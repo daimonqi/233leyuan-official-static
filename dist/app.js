@@ -1,15 +1,15 @@
 import { initDiscoveryLayout } from './home-discovery-v25.js';
-import { initHeaderLayout } from './home-header-v25.js';
+import { initHeaderLayout } from './home-header-v25.js?v=1216c';
 import { renderDaily, setupDaily } from './daily.js?v=1214-toast-phone7-preview-income2';
 import { renderPosts } from './home-posts.js?v=1207b';
 import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
 import { renderNewsFooter } from './home-news.js?v=1214-r25';
-import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1214-arc5';
-import { setupLandingCategories } from './landing-categories.js';
+import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1216-hover';
+import { setupLandingCategories } from './landing-categories.js?v=1216b';
 import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1216-tags';
 import { renderTheme, renderCreators } from './sections-lower.js?v=arc5-income2';
 import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=arc5';
-import { setupNavigation } from './navigation.js?v=phone1';
+import { setupNavigation } from './navigation.js?v=1216c';
 import { setupLandingControlsMotion } from './landing-controls-motion.js';
 import { setupHeroMedia } from './hero-media.js';
 import { setupMediaLoading } from './loading.js';
@@ -17,7 +17,7 @@ import { setupInteractions } from './interactions.js?v=arc3';
 import { setupSectionMotion } from './section-motion.js?v=phone2';
 import { setupPageScrollbar } from './page-scrollbar.js';
 import { setupGameGridMotion } from './game-grid-motion.js?v=phone2';
-import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30-income2';
+import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30-income4';
 
 const section = content => `<div class="home-section">${content}</div>`;
 const main = document.querySelector('#main');
@@ -79,7 +79,7 @@ if (location.hash === '#templates') {
 }
 
 // Attach to the existing controls only after the local homepage has rendered.
-import('./navigation-adaptive.js?v=1214-r25');
+import('./navigation-adaptive.js?v=1216c');
 import('./mobile-hero-carousel.js?v=phone2');
 import('./mobile-search-page.js?v=1214-r25');
 
@@ -122,7 +122,6 @@ const creatorStats=[...document.querySelectorAll('#creators .l-leaderboard-card:
 const originalStats=creatorStats.map(row=>row.map(el=>el.textContent));
 const phoneStats=[['6666','5555','66'],['606','2.5k','7']];
 import {defaultGames} from './home-featured-data.js';
-const categoryMore=document.querySelector('.landing-category-more');
 const resources=[...document.querySelectorAll('.c-resource-game:not(.c-resource-copy)')].map(card=>{
   const name=card.querySelector('.c-resource-byline span');
   const tags=card.querySelector('.c-resource-tags');
@@ -131,7 +130,6 @@ const resources=[...document.querySelectorAll('.c-resource-game:not(.c-resource-
   return {name,tags,byline:name.textContent,original:tags.textContent,description:game?.description};
 });
 function mobileData(){
-  categoryMore.textContent=phone.matches?'全部':'查看全部';
   for(const item of resources){
     item.name.textContent=phone.matches?item.byline.split(' · ')[0]:item.byline;
     item.tags.textContent=phone.matches && item.description?item.description:item.original;
@@ -146,7 +144,7 @@ function mobileData(){
   templateLink.href=phone.matches?'https://maker.ark.online/':templateUrl;
 }
 const download=header.querySelector('.header-download-label');
-const original=download.textContent;
+const original=download?.textContent;
 function applyPhone(){
   const all=document.querySelector(".daily-all");
   all.textContent=phone.matches?"所有":"查看所有";
@@ -158,7 +156,7 @@ function applyPhone(){
   if(phone.matches){
     header.append(tabs);
     title.textContent='玩你所想 创你所玩';
-    download.textContent='下载客户端';
+    if(download) download.textContent='下载客户端';
     document.body.append(appLink);
     document.querySelector('.c-workshop-heading').append(rankEntry);
     document.querySelector('.landing-copy').after(gallery,dots);
@@ -176,7 +174,7 @@ function applyPhone(){
     title.innerHTML=desktopTitle;
     appLink.remove();
     rankHome.append(rankEntry);
-    download.textContent=original;
+    if(download) download.textContent=original;
   }
 }
 

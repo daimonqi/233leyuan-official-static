@@ -69,10 +69,21 @@ void main(){vUV=aPosition*.5+.5;gl_Position=vec4(aPosition,0.,1.);}`;
 const compositeShader = `
 precision mediump float;
 uniform sampler2D uScene;
+uniform vec4 uBounds;
+uniform vec4 uHover;
 varying vec2 vUV;
 void main(){
   // Match the source alpha fade without adding edge blur, chromatic fringes or mirrored sampling.
-  gl_FragColor=texture2D(uScene,vUV);
+  vec4 sceneColor=texture2D(uScene,vUV);
+  if(uHover.z>0. && sceneColor.a<1.){
+    vec2 p=(vUV-.5)*uHover.xy-vec2(uBounds.x,-10.+uHover.w);
+    float t=clamp(p.x/uBounds.y+.5,0.,1.);
+    vec2 d=abs(p)-vec2(uBounds.y,mix(uBounds.z,uBounds.w,t))*.5+16.;
+    float dist=length(max(d,0.))+min(max(d.x,d.y),0.)-16.;
+    float a=.086*uHover.z*(1.-smoothstep(-25.,25.,dist));
+    sceneColor+=vec4(vec3(.129),1.)*a*(1.-sceneColor.a);
+  }
+  gl_FragColor=sceneColor;
 }`;
 
 function program(gl, vertex, fragment) {
@@ -117,6 +128,8 @@ function createRenderer(canvas, images) {
   const attrib = (p, name) => gl.getAttribLocation(p, name);
   const uniform = (p, name) => gl.getUniformLocation(p, name);
   const locations = { position: attrib(cards,'aPosition'), uv: attrib(cards,'aUV'), view: uniform(cards,'uView'), focal: uniform(cards,'uFocal'), image: uniform(cards,'uImage'), crop: uniform(cards,'uCrop'), cardSize: uniform(cards,'uCardSize'), radius: uniform(cards,'uRadius'), edgeAA: uniform(cards,'uEdgeAA'), presence: uniform(cards,'uPresence'), reveal: uniform(cards,'uReveal'), introTime: uniform(cards,'uIntroTime'), screen: attrib(composite,'aPosition'), scene: uniform(composite,'uScene') };
+  const boundsLoc=uniform(composite,'uBounds'), hoverLoc=uniform(composite,'uHover');
+  const lifts=new Map();
   const vertices = new Float32Array(SEGMENTS * 6 * 5);
   let width = 0, height = 0, cardZoom = 1;
   function resize() {
@@ -136,7 +149,7 @@ function createRenderer(canvas, images) {
     if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('Gallery framebuffer unavailable');
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
-  function draw(offset, fold, elapsed = GALLERY_ENTRANCE_DURATION, entranceTravel = true) {
+  function draw(offset, fold, elapsed = GALLERY_ENTRANCE_DURATION, entranceTravel = true, mouse=null, dt=.016, reduced=false) {
     if (!width || !height || gl.isContextLost()) return;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.bindFramebuffer(gl.FRAMEBUFFER, target);
@@ -157,6 +170,7 @@ function createRenderer(canvas, images) {
     const position = offset + (entranceTravel ? entrance.travel * PITCH : 0);
     const base = Math.floor(position / PITCH), progress = position - base * PITCH;
     // Far cards draw first, keeping the near exits in front during a fast fold.
+    let shadow=[0,1,0,0], strength=0, moving=false;
     const slots = Array.from({length:11},(_,j)=>j-5).sort((a,b)=>Math.abs(a*PITCH-progress)-Math.abs(b*PITCH-progress));
     for (const slot of slots) {
       const center = slot * PITCH - progress;
@@ -169,6 +183,18 @@ function createRenderer(canvas, images) {
       const layout = galleryCard(center/PITCH);
       const origin = {x:layout.x/100,z:-10};
       const w=layout.width/100, h=layout.height/100;
+      // Match the projected straight edges, including the varying height at each end.
+      const unit=focal/1000, cx=layout.x*unit, cw=layout.width*unit;
+      const t=mouse ? (mouse.x-cx)/cw+.5 : -1;
+      const half=(layout.left+(layout.right-layout.left)*t)*unit/2;
+      const radius=CARD_RADIUS*100*unit;
+      const hit=t>=0 && t<=1 && Math.hypot(Math.max(0, radius-cw*Math.min(t,1-t)),Math.max(0,Math.abs(mouse.y)-half+radius))<=radius;
+      const old=lifts.get(slot+base)||0, goal=hit?1:0;
+      let level=goal+(old-goal)*Math.exp(-dt*24);
+      if(Math.abs(level-goal)<.006) level=goal; else moving=true;
+      if(level) lifts.set(slot+base,level); else lifts.delete(slot+base);
+      const rise=reduced?0:3*level;
+      if(level>strength){strength=level;shadow=[cx,cw,layout.left*unit,layout.right*unit]}
       gl.uniform2f(locations.cardSize,w,h);
       gl.uniform1f(locations.edgeAA,Math.max(.00001,-origin.z/(focal*canvas.height/height)));
       const angle = fold * (1 - clamp((Math.abs(center)-8)/5,0,1));
@@ -176,9 +202,9 @@ function createRenderer(canvas, images) {
       let cursor = 0;
       function point(u, v) {
         const x=(u-.5)*w*entrance.scale;
-        const depthRatio=layout.height/(u===0?layout.left:layout.right);
+        const depthRatio=layout.height/(layout.left+(layout.right-layout.left)*u);
         vertices[cursor++]=(origin.x+x*cosine)*depthRatio;
-        vertices[cursor++]=h*.5+(v-1)*h*entrance.scale;
+        vertices[cursor++]=h*.5+(v-1)*h*entrance.scale+rise*(-origin.z*depthRatio+x*sine)/focal;
         vertices[cursor++]=origin.z*depthRatio-x*sine;
         vertices[cursor++]=u; vertices[cursor++]=v;
       }
@@ -198,7 +224,10 @@ function createRenderer(canvas, images) {
     gl.useProgram(composite); gl.bindBuffer(gl.ARRAY_BUFFER,screen);
     gl.enableVertexAttribArray(locations.screen);gl.vertexAttribPointer(locations.screen,2,gl.FLOAT,false,8,0);
     gl.bindTexture(gl.TEXTURE_2D,scene);gl.uniform1i(locations.scene,0);
+    gl.uniform4fv(boundsLoc,shadow);
+    gl.uniform4f(hoverLoc,width,height,strength,reduced?0:3*strength);
     gl.drawArrays(gl.TRIANGLES,0,6); gl.disableVertexAttribArray(locations.screen);
+    return moving;
   }
   resize();
   return { draw, resize, upgrade(index,image){ upload(textures[index],image); }, destroy(){ textures.forEach(t=>gl.deleteTexture(t)); gl.deleteTexture(scene);gl.deleteFramebuffer(target);gl.deleteBuffer(mesh);gl.deleteBuffer(screen);gl.deleteProgram(cards);gl.deleteProgram(composite); } };
@@ -212,6 +241,17 @@ export function setupTunnel(root) {
   const on = (element,event,handler,options={}) => element.addEventListener(event,handler,{...options,signal});
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let renderer, disposed=false, visible=true, frame=0, previousTime=0, offset=0, velocity=0, direction=1;
+  let mouse=null;
+  function hover(e){
+    if(e.pointerType!=='mouse') return;
+    const rect=canvas.getBoundingClientRect();
+    mouse={x:e.clientX-rect.left-rect.width/2,y:e.clientY-rect.top-rect.height/2};
+    wake();
+  }
+  on(root,'pointerenter',hover);
+  on(root,'pointermove',hover);
+  on(root,'pointerleave',()=>{mouse=null;wake()});
+  on(window,'blur',()=>{mouse=null;wake()});
   let fold=0, foldVelocity=0, pointer=null, paused=reduced.matches, ready=false;
   let entranceTime=reduced.matches?GALLERY_ENTRANCE_DURATION:0;
   let entranceStarted=false, entranceTravel=true;
@@ -232,7 +272,8 @@ export function setupTunnel(root) {
     const elapsed=Math.max(0,previousTime?(time-previousTime)/1000:1/60);
     const dt=Math.min(.033,elapsed);previousTime=time;
     entranceTime=Math.min(GALLERY_ENTRANCE_DURATION,entranceTime+elapsed);
-    if(!pointer){
+    const hold=mouse && !pointer && entranceTime>=GALLERY_ENTRANCE_DURATION;
+    if(hold) velocity=0; else if(!pointer){
       const target=paused?0:SPEED*direction*galleryEntrance(entranceTime).drift;
       velocity=target+(velocity-target)*Math.exp(-dt/.7);
       offset+=velocity*dt;
@@ -243,10 +284,10 @@ export function setupTunnel(root) {
     foldVelocity+=acceleration*dt;fold+=foldVelocity*dt;
     // Keep card identities stable while their reveal is still staggered.
     if(entranceTime>=GALLERY_ENTRANCE_DURATION)offset=mod(offset,landingGames.length*PITCH);
-    renderer.draw(offset,fold,entranceTime,entranceTravel);
+    const lifting=renderer.draw(offset,fold,entranceTime,entranceTravel,hold?mouse:null,dt,reduced.matches);
     root.dataset.entranceState=entranceTime<GALLERY_ENTRANCE_DURATION?'entering':'complete';
-    root.dataset.motionState=pointer?'dragging':paused?'paused':'playing';
-    if(entranceTime<GALLERY_ENTRANCE_DURATION || !paused || pointer || Math.abs(velocity)>.002 || Math.abs(fold)>.001) frame=requestAnimationFrame(render);
+    root.dataset.motionState=pointer?'dragging':(paused||hold)?'paused':'playing';
+    if(entranceTime<GALLERY_ENTRANCE_DURATION || lifting || (!paused && !hold) || pointer || Math.abs(velocity)>.002 || Math.abs(fold)>.001) frame=requestAnimationFrame(render);
   }
   function wake(){if(!frame && renderer && visible && !document.hidden && !disposed){previousTime=0;frame=requestAnimationFrame(render);}}
   function fail(){

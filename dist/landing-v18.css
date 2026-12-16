@@ -59,3 +59,8 @@
 @media(max-width:700px){.landing{height:auto;min-height:478px;padding:100px 0 0}.landing-copy h1{font-size:30px;line-height:42px}.landing-community{font-size:13px;gap:8px;margin-top:18px}.landing-avatars img{width:28px;height:28px}.landing-carousel{height:220px;margin-bottom:-16px}.landing-search-actions{gap:8px}.landing-create{width:110px;font-size:13px}.landing-tools{gap:20px}.landing-directory{gap:24px}.creator-home .page-content>.landing+.home-section{margin-top:24px}}
 
 #daily, #creators, #player-posts, #rankings, #news { scroll-margin-top: 12px; }
+
+@media (hover:hover) and (pointer:fine){
+ .landing-gallery-fallback .landing-game{pointer-events:auto;transition:translate .22s ease,box-shadow .22s ease}
+ .landing-gallery-fallback .landing-game:hover{translate:0 -3px;box-shadow:0 10px 26px #21212116}
+}

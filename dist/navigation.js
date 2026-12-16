@@ -183,8 +183,8 @@ export function setupNavigation() {
     toggle.setAttribute('aria-expanded', String(!collapsed));
     toggle.setAttribute('aria-label', action);
   };
-  const rail = matchMedia('(width >= 1024px)');
-  const wide = matchMedia('(width >= 1920px)');
+  const rail = matchMedia('(width >= 834px)');
+  const wide = matchMedia('(width >= 1440px)');
   const resetRail = () => applyCollapsed(rail.matches && (!wide.matches || window.scrollY > 24));
   rail.addEventListener('change', resetRail, { signal });
   wide.addEventListener('change', resetRail, { signal });

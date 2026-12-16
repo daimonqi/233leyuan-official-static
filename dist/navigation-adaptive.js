@@ -4,7 +4,7 @@ const header = document.querySelector('.site-header');
 const toggle = document.querySelector('.sidebar-toggle');
 const items = [...nav.querySelectorAll('.nav-item')];
 const mobile = matchMedia('(width < 834px)');
-const rail = matchMedia('(width >= 1024px)');
+const rail = matchMedia('(width >= 834px)');
 // The local rail already provides a two-page menu. Keep it when space allows.
 let frame = 0;
 let wasMobile = false;

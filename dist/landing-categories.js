@@ -31,7 +31,7 @@ function renderEntry({ title, label, icon }, index) {
 }
 
 export function renderLandingCategories() {
-  return '<div class="landing-categories landing-category-directory" aria-label="游戏分类" data-node-id="41754:10226"><button class="landing-category-step category-prev" type="button" aria-label="向左浏览分类"><img src="./assets/1d11bef7-5256-4683-92ef-06f38587039b.svg" alt="" width="16" height="16"></button><div class="landing-category-window"><div class="landing-category-track" role="tablist" aria-label="游戏分类">' + entries.map(renderEntry).join('') + '</div></div><button class="landing-category-step category-next" type="button" aria-label="向右浏览分类"><img src="./assets/1d11bef7-5256-4683-92ef-06f38587039b.svg" alt="" width="16" height="16"></button><a class="landing-category-more" href="https://www.233leyuan.com/find" target="_blank" rel="noopener" aria-label="查看全部分类，前往官网找游戏">查看全部</a></div>';
+  return '<div class="landing-categories landing-category-directory" aria-label="游戏分类" data-node-id="41754:10226"><button class="landing-category-step category-prev" type="button" aria-label="向左浏览分类"><img src="./assets/1d11bef7-5256-4683-92ef-06f38587039b.svg" alt="" width="16" height="16"></button><div class="landing-category-window"><div class="landing-category-track" role="tablist" aria-label="游戏分类">' + entries.map(renderEntry).join('') + '</div></div><button class="landing-category-step category-next" type="button" aria-label="向右浏览分类"><img src="./assets/1d11bef7-5256-4683-92ef-06f38587039b.svg" alt="" width="16" height="16"></button></div>';
 }
 
 let previousCleanup;
@@ -67,9 +67,7 @@ export function setupLandingCategories() {
   function measure() {
     frame = 0;
     if (signal.aborted) return;
-    const more = directory.querySelector('.landing-category-more');
-    const gap = parseFloat(getComputedStyle(directory).columnGap) || 0;
-    const overflowing = track.scrollWidth > directory.clientWidth - more.offsetWidth - gap + 1;
+    const overflowing = track.scrollWidth > directory.clientWidth + 1;
     directory.classList.toggle('has-category-overflow', overflowing);
     if (!overflowing) windowElement.scrollLeft = 0;
     syncStep();

@@ -195,3 +195,42 @@
 .rank-board:is(:hover,.rank-selected,:focus-within) .rank-stack img:nth-child(2) { left:-14%; }
 .rank-board:is(:hover,.rank-selected,:focus-within) .rank-stack img:last-child { left:69%; }
 .creator-home .creator-group-edge:disabled { visibility:hidden;pointer-events:none; }
+
+/* Desktop header and primary actions */
+.creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{height:36px;gap:2px}
+@media (834px <= width < 1280px){
+ .creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{width:36px;padding:0;gap:0}
+}
+.creator-home .sidebar .nav-item[aria-label="投稿"]{background:#eee;border-radius:999px}
+.creator-home .sidebar .nav-item[aria-label="投稿"]:hover{background:#e4e4e4}
+.creator-home .landing .landing-search-actions .landing-create{
+ border:2px solid transparent;
+ background:linear-gradient(var(--create-fill,#090909),var(--create-fill,#090909)) padding-box,linear-gradient(#121213 50%,transparent 100%) border-box,linear-gradient(90deg,#40a1ff,#a142fe 30%,#ff4242 55%,#a0ff42) border-box
+}
+.creator-home .landing .landing-create:is(:hover,:focus-visible){--create-fill:#222}
+.creator-home .recommendation .u-hero .u-play-main{
+ border-radius:999px;background:linear-gradient(170deg,#ffffff38,transparent 48%,#ffffff12),#ff4d00ed;
+ backdrop-filter:blur(16px) saturate(160%);
+ box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -2px 4px #aa31004d,inset 0 0 0 1px #ffffff52,0 15px 15px #ff4d004d
+}
+.u-play-main .u-play-flare{display:none}
+.creator-home .landing-directory .landing-games-more{
+ width:auto;padding-inline:8px;gap:0;color:#757575;font-size:14px;line-height:20px;font-weight:400
+}
+.creator-home .landing-games-more>img{width:16px;height:16px;opacity:.62}
+@media(min-width:744px){
+}
+
+@media (834px <= width < 1280px){
+ body.creator-home .site-header .header-actions .header-downloads.download-actions{display:flex;gap:4px}
+ body.creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{display:flex;align-items:center;justify-content:center;border-radius:50%;min-width:36px}
+ body.creator-home .site-header .header-download-label{display:none}
+}
+@media (834px <= width < 1024px){
+ body.creator-home .navigation-rail{display:block}
+ body.creator-home.header-search-docked .site-header{grid-template-columns:auto minmax(0,1fr) auto}
+}
+.l-themed-section .l-heading>.l-chevron,#discovery>.u-heading>img{display:none}
+@media(width >= 834px){
+ #friends .l-heading::after,#discovery .u-heading::after{content:'· 招兵买马，能群殴绝对不单挑';color:#999;font-size:14px;line-height:20px;font-weight:400}
+}

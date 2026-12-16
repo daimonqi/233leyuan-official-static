@@ -77,6 +77,8 @@
     --landing-height:clamp(480px, calc(480px + (100vw - 1024px) / 8), 512px);
     --intro-action:140px;
   }
+}
+@media (width >= 834px) {
   .creator-home .sidebar #main-nav {
     top:var(--nav-fit-top, calc(50% - 40px - var(--rail-height) / 2));
     max-height:var(--nav-fit-height, calc(100dvh - 180px));
@@ -95,7 +97,8 @@
     .creator-home .sidebar #main-nav { transition:width .36s cubic-bezier(.22,1,.36,1),background-color .18s; }
   }
 }
-@media (1024px <= width < 1280px) {
+@media (834px <= width < 1280px) {
+  .creator-home .site-header .header-actions .header-downloads { display:flex; flex:none; gap:8px; }
   .creator-home .header-downloads .header-download-label { display:none; }
   .creator-home .header-downloads.download-actions button { width:44px; height:44px; padding:0; gap:0; }
 }
@@ -119,76 +122,4 @@
 }
 @media (width >= 1440px) {
   body.creator-home { --landing-height:clamp(544px, calc(424px + 100vw / 12), 584px); }
-}
-@media (834px <= width < 1024px) {
-  .creator-home .brand-area { gap:8px; }
-  .tablet-menu-toggle { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; }
-  .tablet-menu-toggle[aria-expanded=false] img { transform:rotate(180deg); }
-  .tablet-menu-toggle:is(:hover,[aria-expanded=true]) { background:rgb(33 33 33 / 6%); }
-  .creator-home .site-header .header-actions .header-downloads { display:none; }
-  .creator-home .navigation-rail { width:0; }
-  .creator-home .navigation-rail .sidebar {
-    inset:calc(var(--header-height) + 8px) auto auto 12px;
-    width:192px;
-    height:auto;
-    max-height:calc(100dvh - var(--header-height) - 20px);
-    padding:8px;
-    border:1px solid #eee;
-    border-radius:24px;
-    box-shadow:0 8px 32px #21212114;
-    background:#ffffffed;
-    backdrop-filter:blur(20px);
-    overflow:auto;
-    overscroll-behavior:contain;
-    transform:translateX(calc(-100% - 20px));
-    opacity:0;
-    visibility:hidden;
-    transition:transform .24s ease, opacity .2s ease, visibility .24s;
-  }
-  .creator-home.tablet-menu-open .navigation-rail .sidebar {
-    pointer-events:auto;
-    visibility:visible;
-    transform:translateX(0);
-    opacity:1;
-  }
-  .creator-home .sidebar .sidebar-toggle { display:none; }
-  .creator-home .sidebar #main-nav {
-    position:relative;
-    inset:auto;
-    grid-template-rows:repeat(10,40px);
-    width:100%;
-    height:auto;
-    max-height:none;
-    padding:0;
-    overflow:visible;
-    border-radius:0;
-    box-shadow:none;
-  }
-  .creator-home .sidebar #main-nav::before { display:none; }
-  .creator-home .sidebar #main-nav :is(.nav-item,.nav-pager) {
-    width:100%;
-    height:40px;
-    padding-inline:12px;
-  }
-  .creator-home .sidebar #main-nav .nav-label { display:block; }
-  .creator-home .sidebar .header-downloads {
-    display:flex;
-    flex-direction:column;
-    height:auto;
-    gap:0;
-    border-top:1px solid var(--separator);
-    margin-top:4px;
-    padding-top:4px;
-  }
-  .creator-home .sidebar .header-downloads button {
-    width:100%;
-    height:40px;
-    justify-content:flex-start;
-    gap:8px;
-    padding-inline:16px;
-  }
-  .creator-home .sidebar .header-download-label { display:inline; }
-  @media (prefers-reduced-motion:reduce) {
-    .creator-home .navigation-rail .sidebar { transition:none; }
-  }
 }

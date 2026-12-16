@@ -1,4 +1,4 @@
-// Figma 43458:58156, weekly snapshot (2026.10.20 16:00:00).
+// Figma 43786:22135, weekly snapshot (2026.10.20 16:00:00).
 const weekly = [
   [
     "+1力量投掷：喂养做宠物",
@@ -57,22 +57,38 @@ export function setupIncomeDialog(button) {
         return `<li><b>${i+1}</b><img src="./assets/workshop-dialog/income-${i+1}.${i<8?"png":"jpg"}" alt="">
           <div><strong>${name}</strong><small><span>周游玩 ${count}</span><span>日均活跃 ${count}</span></small></div>
           <em>${amount}</em></li>`;
-      }).join('')}</ol>
+      }).join('')}</ol><div class="income-hint" aria-hidden="true">向下滑动查看更多</div>
     </div></div>`;
   document.body.append(dialog);
+  const list = dialog.querySelector('ol');
+  function updateHint(){
+    list.nextElementSibling.hidden = list.scrollTop > 0 || list.scrollHeight <= list.clientHeight;
+  }
+  list.addEventListener('scroll',updateHint,{passive:true});
+  const observer = new ResizeObserver(updateHint);
+  observer.observe(list);
   function open(){
     if(dialog.open) return;
-    dialog.showModal();
-    dialog.querySelector('ol').scrollTop=0;
+    dialog.classList.remove("is-closing"); dialog.showModal();
+    list.scrollTop=0; updateHint();
     button.setAttribute('aria-expanded','true');
   }
   button.addEventListener('click',open);
-  dialog.querySelector('button').onclick=()=>dialog.close();
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  function dismiss(){
+    if(dialog.classList.contains('is-closing')) return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return dialog.close();
+    dialog.classList.add('is-closing');
+    const exit = dialog.getAnimations().find(a=>a.animationName==='income-out');
+    if(!exit) return dialog.close();
+    exit.finished.then(()=>dialog.close(),()=>{ if(dialog.open) dialog.close() });
+  }
+  dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+  dialog.querySelector('button').onclick=dismiss;
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss()});
   dialog.addEventListener('close',()=>button.setAttribute('aria-expanded','false'));
   return ()=>{
     button.removeEventListener('click',open);
     dialog.close();
-    dialog.remove();
+    observer.disconnect(); dialog.remove();
   };
 }

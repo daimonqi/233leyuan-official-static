@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./landing.css">
   <link rel="stylesheet" href="./creation-sections.css?v=1214-phone-selection">
   <link rel="stylesheet" href="./site-layout.css?v=1209glass">
-  <link rel="stylesheet" href="./landing-v18.css?v=1207b">
+  <link rel="stylesheet" href="./landing-v18.css?v=1216-hover">
   <link rel="stylesheet" href="./landing-categories.css?v=1214-round">
   <link rel="stylesheet" href="./section-motion.css">
   <link rel="stylesheet" href="./game-grid-motion.css">
@@ -36,14 +36,14 @@
   <link rel="stylesheet" href="./game-card-ui.css?v=1216-tags">
   <link rel="stylesheet" href="./responsive.css?v=1214-r25">
   <link rel="stylesheet" href="./home-layout-v25.css?v=1214-spacing-news15b">
-  <link rel="stylesheet" href="./home-header-v25.css?v=1214-r25">
+  <link rel="stylesheet" href="./home-header-v25.css?v=1216c-download">
   <link rel="stylesheet" href="./home-discovery-v25.css?v=1214-r25">
   <link rel="stylesheet" href="./home-creators-v25.css?v=1214-r30">
-  <link rel="stylesheet" href="./home-components.css?v=1214-6">
+  <link rel="stylesheet" href="./home-components.css?v=1216-tags">
   <script src="./mobile-ui.js?v=phone10"></script>
-  <link rel="stylesheet" href="./phone.css?v=18-layout" media="(width < 834px)">
+  <link rel="stylesheet" href="./phone.css?v=19-layout" media="(width < 834px)">
   <link rel="stylesheet" href="./home-bones.css?v=2">
-  <link rel="stylesheet" href="./income-dialog.css">
+  <link rel="stylesheet" href="./income-dialog.css?v=1216b">
 </head>
 <body class="creator-home">
   <a class="skip-link" href="#main">跳到页面内容</a>
@@ -56,7 +56,7 @@
       <div class="header-create-dock" data-node-id="41824:20758" data-icon-src="./assets/header/create-game.svg" hidden></div>
     </div>
     <div class="header-actions">
-      <div class="header-downloads download-actions"><button type="button" data-download-platform="app"><span class="download-icon"><img src="./assets/navigation/header-mobile3.svg" alt=""></span><span class="header-download-label">下载手机APP</span></button><button type="button" data-download-platform="pc"><span class="download-icon"><img src="./assets/navigation/header-monitor3.svg" alt=""></span><span class="header-download-label">下载PC版</span></button></div>
+      <div class="header-downloads download-actions"><button type="button" data-download-platform="app"><span class="download-icon"><img src="./assets/navigation/header-mobile3.svg" alt=""></span><span class="header-download-label">下载手机APP</span></button><button type="button" data-download-platform="pc"><span class="download-icon"><img src="./assets/navigation/header-monitor3.svg" alt=""></span><span class="header-download-label">下载电脑版</span></button></div>
       <div class="header-user-actions"><div class="header-buttons">
         <button type="button" class="user-entry" aria-label="登录"><span class="user-entry-label">登录</span></button>
       </div></div>
@@ -544,7 +544,7 @@
     </div>
   </footer>
   <script type="module">
-    import('./app.js?v=1216-tags').catch(error => {
+    import('./app.js?v=1216-tags-hover').catch(error => {
       console.error('Page initialization failed', error);
       const main = document.querySelector('#main');
       main.setAttribute('aria-busy', 'false');
