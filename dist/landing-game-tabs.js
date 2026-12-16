@@ -33,7 +33,7 @@ function renderCards(games) {
 }
 
 export function renderLandingGamePanel() {
-  return `<section class="u-popular" id="popular-categories" role="tabpanel" aria-labelledby="landing-category-tab-0" data-active-category="233创作" data-node-id="41373:9611"><div class="u-popular-grid">${renderCards(defaultGames)}</div><a class="landing-games-more" href="${defaultGroup.moreUrl}" target="_blank" rel="noopener noreferrer" aria-label="查看更多233创作游戏">更多<img src="./assets/category-tabs/more-chevron-right.svg" alt="" width="16" height="16"></a><span class="i-sr-only landing-games-status" role="status" aria-live="polite"></span></section>`;
+  return `<section class="u-popular" id="popular-categories" role="tabpanel" aria-labelledby="landing-category-tab-0" data-active-category="233创作" data-node-id="41373:9611"><div class="u-popular-grid">${renderCards(defaultGames)}</div><a class="landing-games-more" href="${defaultGroup.moreUrl}" target="_blank" rel="noopener noreferrer" aria-label="查看更多233创作游戏">更多<img src="./assets/category-tabs/more-up-right.svg" alt="" width="16" height="16"></a><span class="i-sr-only landing-games-status" role="status" aria-live="polite"></span></section>`;
 }
 
 export function setupLandingGameTabs(track, signal) {

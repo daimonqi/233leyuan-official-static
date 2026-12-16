@@ -1,7 +1,7 @@
 // Current Figma composition, with local game groups and media retained, 2026-12-01.
 import { renderGameRating, renderWorkshopBadge, resolveCardId } from './game-card-ui.js';
 import { discoveryGroups } from './discovery-data.js';
-import { renderLandingGamePanel } from './landing-game-tabs.js';
+import { renderLandingGamePanel } from './landing-game-tabs.js?v=1216-more';
 const asset = file => `./assets/${file}`;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const image = (file, alt = '', cls = '', attributes = '') => `<img src="${asset(file)}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${attributes}>`;

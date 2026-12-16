@@ -215,9 +215,9 @@
 }
 .u-play-main .u-play-flare{display:none}
 .creator-home .landing-directory .landing-games-more{
- width:auto;padding-inline:8px;gap:0;color:#757575;font-size:14px;line-height:20px;font-weight:400
+ width:62px;height:28px;padding-inline:8px;gap:0;color:#757575;font-size:14px;line-height:20px;font-weight:400
 }
-.creator-home .landing-games-more>img{width:16px;height:16px;opacity:.62}
+.creator-home .landing-games-more>img{width:16px;height:16px}
 @media(min-width:744px){
 }
 

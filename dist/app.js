@@ -6,7 +6,7 @@ import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
 import { renderNewsFooter } from './home-news.js?v=1214-r25';
 import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1216-hover';
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
-import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1216-tags';
+import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1216-more';
 import { renderTheme, renderCreators } from './sections-lower.js?v=arc5-income2';
 import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=arc5';
 import { setupNavigation } from './navigation.js?v=1216c';
@@ -264,3 +264,13 @@ friendsMore.querySelector('button').addEventListener('click',event=>{
 },true);
 phone.addEventListener('change',placeWorksMore);
 placeWorksMore();
+
+const profileLabel = document.querySelector('#main-nav [aria-label="为你推荐"] .nav-label');
+if (profileLabel) {
+  const desktopLabel = profileLabel.textContent;
+  profileLabel.id = 'responsive-nav-label';
+  profileLabel.closest('button').setAttribute('aria-labelledby', profileLabel.id);
+  const syncLabel = () => { profileLabel.textContent = phone.matches ? '我的' : desktopLabel; };
+  phone.addEventListener('change', syncLabel);
+  syncLabel();
+}

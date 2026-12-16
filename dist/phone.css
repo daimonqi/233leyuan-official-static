@@ -478,3 +478,22 @@ body.creator-home .home-footer .hf-advice span {line-height:18px}
 }
 
 body.creator-home #main #daily.home-daily {margin-block:32px}
+
+/* Figma 43278:72962 — mobile tab bar */
+body.creator-home #sidebar #main-nav {
+  display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:8px 24px;gap:0;
+}
+body.creator-home #sidebar #main-nav .nav-item {
+  flex:0 0 36px;width:36px;height:44px;flex-direction:column;gap:0;padding:0;
+}
+body.creator-home #sidebar #main-nav .nav-item .icon-slot {
+  display:grid;place-items:center;flex:none;width:36px;height:36px;
+}
+body.creator-home #sidebar #main-nav .nav-item .nav-label {
+  display:block!important;flex:none;width:36px;height:12px;margin:-4px 0 0;
+  font:400 10px/12px "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;
+  color:#212121;text-align:center;white-space:nowrap;opacity:1;transform:none;
+}
+body.creator-home #sidebar #main-nav .nav-item[aria-current="page"] .nav-label {
+  color:#ff4d00;font-weight:600;
+}

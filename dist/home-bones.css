@@ -7,13 +7,18 @@
 .bones-hero div{position:absolute;top:41.44%;height:54.8%;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .bones-hero i{width:var(--w);height:var(--h);transform:perspective(15.36cqw) rotateY(var(--angle));border-radius:20px}
 .bones-hero i:nth-child(3),.bones-hero i:nth-child(5){margin-inline:-.2cqw}
-.bones-list{width:min(1552px,100% - 2 * clamp(24px,25vw - 168px,88px));margin:20px auto 76px;overflow:hidden}
+.bones-list{width:min(1552px,100% - 2 * clamp(24px,25vw - 168px,88px));margin:20px auto 64px;overflow:hidden}
 .bones-list div{display:flex;justify-content:space-between;gap:16px;margin-bottom:40px}
 .bones-list div i{width:94px;height:42px;border-radius:21px}
 .bones-list div i:first-child{width:90px}
 .bones-list div i:nth-child(2){width:124px}
 .bones-list section{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.bones-list section i{border-radius:20px;height:120px}
+.bones-list section{padding-bottom:12px}
+.bones-list section i{display:grid;grid-template-columns:55.41% 1fr;gap:12px;align-items:center;height:120px;background:none}
+.bones-list section i::before{content:"";height:100%;border-radius:12px;background:#edf2f5}
+.bones-list section b{display:grid;gap:12px}
+.bones-list section b::before,.bones-list section b::after{content:"";height:16px;border-radius:44px;background:#edf2f5}
+.bones-list section b::after{width:48.41%}
 .home-bones img{display:block;width:100%;height:auto}
 .home-bones:after{content:"";position:absolute;inset:0 0 auto;height:100vh;background:linear-gradient(108deg,transparent 32%,#ffffff99 50%,transparent 68%);animation:bones-sweep 1.4s linear infinite}
 .home-bones.is-leaving:after{animation-delay:var(--sweep-delay)}
