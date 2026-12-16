@@ -123,8 +123,6 @@ appLink.setAttribute('aria-label','233乐园内打开');
 appLink.onclick=()=>header.querySelector('[data-download-platform=app]').click();
 const rankEntry=document.querySelector('.l-creator-rank-entry');
 const rankHome=rankEntry.parentElement;
-const templateLink=document.querySelector('.c-footer-actions a');
-const templateUrl=templateLink.href;
 const creatorStats=[...document.querySelectorAll('#creators .l-leaderboard-card:not(.creator-carousel-copy)')].slice(0,2).map(card=>[...card.querySelectorAll('dd')]);
 const originalStats=creatorStats.map(row=>row.map(el=>el.textContent));
 const phoneStats=[['6666','5555','66'],['606','2.5k','7']];
@@ -147,8 +145,6 @@ function mobileData(){
       card.querySelectorAll("dd").forEach((el,j)=>el.textContent=(phone.matches?phoneStats:originalStats)[i][j]);
     });
   });
-  templateLink.textContent=phone.matches?'创作游戏':'使用模板';
-  templateLink.href=phone.matches?'https://maker.ark.online/':templateUrl;
 }
 const download=header.querySelector('.header-download-label');
 const original=download?.textContent;

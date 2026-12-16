@@ -19,7 +19,7 @@ function renderCreationFooter() {
         <div><h2 id="c-footer-title">让想象，<br>变成游戏！</h2>
           <p>用 AI 把你的创意变成可玩的作品。<br>从一句话或一个模板开始，创造属于你的游戏世界。</p></div>
         <div class="c-footer-actions">
-          ${link('使用模板',market)}
+          ${link('创作游戏','https://maker.ark.online/','tpl-create')}
           ${link('创作指南','https://maker.ark.online/discover/capabilities','c-footer-guide')}
         </div>
       </div>
