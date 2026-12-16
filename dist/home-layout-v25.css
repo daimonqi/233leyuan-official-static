@@ -138,3 +138,28 @@
   .home-shelf { width:100%; }
   .home-shelf .daily-edge,.u-discovery > .u-heading { display:none; }
 }
+
+/* Ultra-wide desktop: center the 1920 canvas in the space beside navigation. */
+@media (width >= 2560px) {
+  body.creator-home {
+    --wide-rail:184px;
+    --wide-canvas:1920px;
+    --wide-start:calc((100% - var(--wide-canvas) + var(--wide-rail)) / 2);
+  }
+  body.creator-home.sidebar-collapsed { --wide-rail:88px; }
+  body.creator-home :is(.page-content,.home-footer,.home-bones.is-leaving) {
+    width:var(--wide-canvas);
+    margin-inline:var(--wide-start) auto;
+    overflow-x:clip;
+    transition:none;
+  }
+  body.creator-home header.site-header,
+  body.creator-home.header-search-docked header.site-header {
+    padding-inline:calc(var(--wide-start) + var(--header-pad)) calc(var(--wide-start) - var(--wide-rail) + var(--header-pad));
+  }
+  body.creator-home #rank-panel {
+    width:var(--wide-canvas);
+    margin-inline:calc((100% - var(--wide-canvas)) / 2);
+    --rank-gutter:calc((var(--wide-canvas) - 100cqw) / 2);
+  }
+}
