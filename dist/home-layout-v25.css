@@ -61,7 +61,8 @@
     .home-daily .daily-date-window { width:270px; }
     .home-daily .daily-date-track button { flex-basis:calc(100% / 3); }
   }
-  .creator-home .home-daily { --unit:clamp(.72px, calc((100vw - 176px) / 1480), 1px); }
+  /* Five cards and four gaps, with clearance for the outer corners. */
+  .creator-home .home-daily { --unit:calc((var(--home-content-width) - 12px) / 1668); }
   .home-daily .daily-stage { max-width:1552px; }
 
   /* Horizontal overflow belongs to the two-row list, never the page.
