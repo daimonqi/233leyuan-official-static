@@ -271,7 +271,7 @@ export function setupDaily() {
   const dateWindow = dock.querySelector('.daily-date-window');
   const track = dateWindow.firstElementChild;
   let selected = TODAY;
-  const pitch = () => track.firstElementChild.getBoundingClientRect().width;
+  const pitch = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
   const position = el => parseFloat(getComputedStyle(el).translate) || 0;
   // CSS serializes fractional translations with reduced precision.
   const rowOffsets = new WeakMap();
@@ -288,7 +288,35 @@ export function setupDaily() {
     };
   }
 
+  const mobileDates = matchMedia('(width < 834px)');
+  function revealDate(button) {
+    const view = dateWindow.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    const inset = 28;
+    const room = Math.min(pitch(), Math.max(inset, view.width - box.width - inset));
+    const dx = box.left < view.left + inset
+      ? box.left - view.left - inset
+      : Math.max(0, box.right + room - view.right);
+    if (Math.abs(dx) > 0.5) dateWindow.scrollBy({
+      left: dx, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
   function scrollCalendar(key, delta, duration, keyboard) {
+    dock.querySelector('.daily-all').href = './daily-game/?date=' + key;
+    if (mobileDates.matches) {
+      const target = track.querySelector('[data-date="' + key + '"]');
+      if (target) {
+        const old = track.querySelector('[aria-current]');
+        old?.removeAttribute('aria-current');
+        if (old) old.tabIndex = -1;
+        target.tabIndex = 0;
+        target.setAttribute('aria-current','date');
+        revealDate(target);
+        if (keyboard) target.focus({preventScroll:true});
+        return;
+      }
+    }
     const distance = position(track) + Math.max(-6, Math.min(6, delta)) * pitch();
     for (const [i, button] of [...track.children].entries()) {
       const value = shift(key, i - 8);
@@ -299,10 +327,19 @@ export function setupDaily() {
       if (i === 8) button.setAttribute('aria-current', 'date');
       else button.removeAttribute('aria-current');
     }
-    dock.querySelector('.daily-all').href = './daily-game/?date=' + key;
     if (keyboard) track.children[8].focus({preventScroll:true});
     slide(track, distance, duration);
   }
+
+  function resetDateLayout() {
+    track.getAnimations().filter(a=>a.id==='daily-slide').forEach(a=>a.cancel());
+    track.style.translate = '';
+    dateWindow.scrollLeft = 0;
+    if (mobileDates.matches) dateWindow.scrollLeft = 7 * pitch();
+    scrollCalendar(selected, 0, 0, false);
+  }
+  mobileDates.addEventListener('change',resetDateLayout);
+  resetDateLayout();
 
   function stepGame(step) {
     select(active + step);
@@ -312,7 +349,7 @@ export function setupDaily() {
   let toastTimer;
   function goToDate(key, keyboard = false) {
     const delta = daysBetween(selected, key);
-    if (!delta) { toast.hidden=true; clearTimeout(toastTimer); return slide(track, position(track), 240); }
+    if (!delta) { if (mobileDates.matches) revealDate(track.querySelector("[aria-current]")); toast.hidden=true; clearTimeout(toastTimer); return slide(track, position(track), 240); }
     clearTimeout(toastTimer);
     if (!dailyData[key]?.games?.length) {
       toast.hidden = false;
@@ -412,6 +449,7 @@ export function setupDaily() {
     let origin = 0;
     area.addEventListener('dragstart', event => event.preventDefault());
     area.addEventListener('pointerdown', event => {
+      if (strip === track && mobileDates.matches) return;
       if (event.button !== 0 || !event.isPrimary || start || (rolling && strip === stage)) return;
       moved = false;
       start = {id:event.pointerId, area, x:event.clientX, y:event.clientY};

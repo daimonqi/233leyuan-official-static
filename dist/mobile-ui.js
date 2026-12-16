@@ -32,7 +32,7 @@
 
 // Touch uses native scrolling. Add pointer dragging only to rows without their own handler.
 (() => {
-  const rows='.phone-tabs,.landing-category-window,#landing-game-grid,.hn-grid,.mobile-hero-track,#friends-game-grid,#works-grid';
+  const rows='.daily-date-window,.phone-tabs,.landing-category-window,#landing-game-grid,.hn-grid,.mobile-hero-track,#friends-game-grid,#works-grid';
   let drag, blocked;
   document.addEventListener('pointerdown',e=>{
     blocked=null;

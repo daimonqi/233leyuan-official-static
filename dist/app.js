@@ -1,6 +1,6 @@
 import { initDiscoveryLayout } from './home-discovery-v25.js';
 import { initHeaderLayout } from './home-header-v25.js?v=1216c';
-import { renderDaily, setupDaily } from './daily.js?v=1214-toast-phone7-preview-income2';
+import { renderDaily, setupDaily } from './daily.js?v=1216-calendar-free2';
 import { renderPosts } from './home-posts.js?v=1207b';
 import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
 import { renderNewsFooter } from './home-news.js?v=1214-r25-fallback';
@@ -91,20 +91,27 @@ const header = document.querySelector('.site-header');
 const tabs = document.createElement('nav');
 tabs.className = 'phone-tabs';
 tabs.ariaLabel = '首页栏目';
-const entries = [['精选','main'],['创作者中心','creators'],['每日游戏','daily'],['网游'],['PC 游戏'],['云游戏'],['Steam'],['EPIC'],['游戏预告']];
-for (const [name,id] of entries) {
-  const button = document.createElement('button');
-  button.textContent = name;
-  button.onclick = () => {
-    if (!id) return document.querySelector('#main-nav [aria-label="'+name+'"]')?.click();
-    if (id==='main') window.scrollTo({top:0});
-    else document.getElementById(id).scrollIntoView();
-    tabs.querySelector('.active')?.classList.remove('active');
-    button.classList.add('active');
-  };
-  tabs.append(button);
+const entries = [
+  ['精选','./'],
+  ['为你推荐','https://www.233leyuan.com/recommend'],
+  ['每日游戏','./daily-game/'],
+  ['网游','https://www.233leyuan.com/online-game'],
+  ['PC游戏','https://www.233leyuan.com/pc-game'],
+  ['云游戏','https://www.233leyuan.com/cloud-gaming'],
+  ['Steam','https://www.233leyuan.com/steam'],
+  ['EPIC','https://www.233leyuan.com/epic'],
+
+];
+for (const [name,href] of entries) {
+  const link = document.createElement('a');
+  link.textContent = name;
+  link.href = href;
+
+  link.draggable = false;
+  tabs.append(link);
 }
 tabs.firstChild.className='active';
+tabs.firstChild.setAttribute('aria-current','page');
 const gallery = document.createElement('div');
 gallery.className='phone-gallery';
 const dots=document.createElement('div');
@@ -146,8 +153,8 @@ function mobileData(){
 const download=header.querySelector('.header-download-label');
 const original=download?.textContent;
 function applyPhone(){
-  const all=document.querySelector(".daily-all");
-  all.textContent=phone.matches?"所有":"查看所有";
+
+
   document.querySelectorAll(".daily-date-track button").forEach(b=>{
     if(phone.matches) b.textContent=b.textContent.split(" ")[0];
     else if(b.dataset.fullDate) b.textContent=b.dataset.fullDate;
@@ -160,14 +167,21 @@ function applyPhone(){
     document.body.append(appLink);
     document.querySelector('.c-workshop-heading').append(rankEntry);
     document.querySelector('.landing-copy').after(gallery,dots);
-    if(!gallery.childElementCount) for(const game of landingGames){
-      const img=new Image();
-      img.src='./assets/'+game.image;
-      img.alt=game.name;
-      gallery.append(img);
-      dots.append(document.createElement('i'));
+    if(!gallery.childElementCount){
+      // Adjacent copies keep both neighbours visible through a wrap.
+      for(const copy of [-1,0,1]) for(const game of landingGames){
+        const img=new Image();
+        img.src='./assets/'+game.image;
+        img.alt=copy ? '' : game.name;
+        gallery.append(img);
+        if(!copy) dots.append(document.createElement('i'));
+      }
     }
-    requestAnimationFrame(()=>{if(phone.matches){gallery.scrollTo({left:3*(gallery.children[0].offsetWidth+8),behavior:"instant"});syncDots()}});
+    requestAnimationFrame(()=>{
+      if(!phone.matches) return;
+      gallery.scrollTo({left:(landingGames.length+currentSlide)*stride(),behavior:'instant'});
+      syncDots();
+    });
   }else if(tabs.isConnected){
     clearTimeout(countdown);
     tabs.remove(); gallery.remove(); dots.remove();
@@ -181,18 +195,31 @@ function applyPhone(){
 const interval=5000;
 dots.style.setProperty('--duration',interval+'ms');
 let countdown, touching=false, inView=false;
-const stride=()=>gallery.children[0].getBoundingClientRect().width+8;
+const stride=()=>gallery.children[1].getBoundingClientRect().left-gallery.children[0].getBoundingClientRect().left;
+let currentSlide=3;
+new ResizeObserver(()=>{
+  if(!gallery.isConnected || !gallery.childElementCount || touching) return;
+  gallery.scrollTo({left:(landingGames.length+currentSlide)*stride(),behavior:'instant'});
+  syncDots();
+}).observe(gallery);
 function syncDots(){
   clearTimeout(countdown);
-  if(!gallery.childElementCount) return;
-  const index=Math.round(gallery.scrollLeft/stride());
+  if(!gallery.isConnected || !gallery.childElementCount || touching) return;
+  const step=stride();
+  const slot=Math.round(gallery.scrollLeft/step);
+  const count=landingGames.length;
+  const index=slot%count; currentSlide=index;
+  // Rebase only at a snapped position, never during a drag or smooth slide.
+  if(slot!==count+index && Math.abs(gallery.scrollLeft-slot*step)<2){
+    gallery.scrollTo({left:(count+index)*step,behavior:'instant'});
+  }
   dots.querySelector('.active')?.classList.remove('active');
   if(!phone.matches || document.hidden || touching || !inView) return;
   void dots.offsetWidth;
   dots.children[index]?.classList.add('active');
   countdown=setTimeout(()=>{
-    const next=(index+1)%gallery.children.length;
-    gallery.scrollTo({left:next*stride(),behavior:next && !matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+    const next=count+index+1;
+    gallery.scrollTo({left:next*stride(),behavior:!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
   },interval);
 }
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncDots()}).observe(gallery);
@@ -246,3 +273,36 @@ if (profileLabel) {
   phone.addEventListener('change', syncLabel);
   syncLabel();
 }
+
+// Mobile footer uses the same destinations and contact data as desktop.
+const siteFooter = document.querySelector('.home-footer');
+function mountPhoneFooter() {
+  const old = siteFooter.querySelector('.phone-info');
+  if (!phone.matches) { old?.remove(); return; }
+  if (old) return;
+  const panel = document.createElement('div');
+  panel.className = 'phone-info';
+  const copy = sel => [...siteFooter.querySelectorAll(sel)].map(node=>node.cloneNode(true));
+  function line(name,...items) {
+    const el=document.createElement('div');
+    el.className=name;
+    el.append(...items);
+    panel.append(el);
+  }
+  const links = copy('.hf-official a');
+  line('phone-links',...[0,1,3,6,5,4,2,7,8].map(i=>links[i]));
+  const [age,contact]=copy('.hf-contact span');
+  line('phone-age',age,' ',links[9]);
+  line('phone-path',...copy('.hf-path a:first-child'),'/当前位置');
+  line('phone-contact',contact,' ',siteFooter.querySelector('.hf-records p:last-child').textContent);
+  line('phone-advice',copy('.hf-advice span').map(n=>n.textContent).join(' ').split(/\s+/).join(' | '));
+  line('phone-records',...copy('.hf-records a'));
+  line('phone-copyright',...copy('.hf-records p span').reverse().map(n=>n.textContent+' '));
+  for(const group of siteFooter.querySelectorAll('.hf-links')){
+    const parts=[...group.querySelectorAll('a')].flatMap((a,i)=>i?[' | ',a.cloneNode(true)]:[a.cloneNode(true)]);
+    line('phone-directory',group.getAttribute('aria-label')+'： ',...parts);
+  }
+  siteFooter.append(panel);
+}
+phone.addEventListener('change',mountPhoneFooter);
+mountPhoneFooter();

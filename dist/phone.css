@@ -10,7 +10,7 @@ body.creator-home .header-create-dock .landing-create {height:28px;width:80px;pa
 body.creator-home .header-user-actions,.site-header .download-icon {display:none}
 body.creator-home .header-downloads button[data-download-platform=app] {height:28px;width:84px;background:#ff5000;color:white;border-radius:20px;padding:0;font-size:12px}
 .phone-tabs {display:flex;grid-column:1/-1;overflow:auto;gap:20px;scrollbar-width:none}
-.phone-tabs button {flex:none;height:44px;font:inherit;font-size:16px;padding:0;background:none;border:0;position:relative}
+.phone-tabs a {display:flex;align-items:center;color:#212121;text-decoration:none;white-space:nowrap;flex:none;height:44px;font:inherit;font-size:16px;padding:0;background:none;border:0;position:relative}
 .phone-tabs .active {font-weight:bold}
 .phone-tabs .active:after {content:"";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:29px;height:10px;background:url("./assets/header/phone-selected.svg") center/contain no-repeat}
 body.creator-home #main {padding-top:142px;margin-top:0}
@@ -115,7 +115,7 @@ body.creator-home.header-search-docked .header-create-dock .landing-create {heig
 .home-footer .hf-official {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .home-footer .hf-official a {font-size:11px}
 .phone-open {display:block;margin:16px auto 0;width:105px;height:28px;background:#ff5000;color:white;border:0;border-radius:20px;font-size:12px}
-body.creator-home .navigation-rail {width:calc(100vw - 40px);max-width:335px}
+body.creator-home .navigation-rail,body.creator-home.sidebar-collapsed .navigation-rail {width:calc(100% - 40px);max-width:none}
 body.creator-home .sidebar #main-nav .nav-item:not([aria-label="首页"],[aria-label="在线玩"],[aria-label="找游戏"],[aria-label="为你推荐"]){display:none}
 body.creator-home .sidebar #main-nav .nav-item[aria-label="为你推荐"] {order:4}
 #main #creators .l-leaderboard-statistics div+div::before {content:'';position:absolute;left:-4px;top:2px;width:1px;height:8px;background:#d7dce0}
@@ -270,7 +270,7 @@ body.creator-home .phone-open {
 body.mobile-search-open .phone-open,body:has(dialog[open]) .phone-open {display:none}
 body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 
-.phone-tabs button:not(.active) {font-size:15px}
+.phone-tabs a:not(.active) {font-size:15px}
 .phone-dots .active {background:#ddd;overflow:hidden}
 .phone-dots .active:before {content:"";display:block;height:100%;background:#111;border-radius:4px;transform-origin:left;animation:phone-countdown var(--duration) linear forwards}
 @keyframes phone-countdown {from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -280,18 +280,40 @@ body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-
 #main .home-posts .post-track :is(span,time) {font-size:10px;line-height:12px;margin-top:4px}
 #main .home-posts .post-track span img {width:16px;height:16px}
 #main .home-daily .daily-dots {height:24px}
-#main .home-daily .daily-dates {width:calc(100% - 24px);height:40px;box-sizing:border-box;padding:8px;gap:4px;border-radius:20px;justify-content:space-between}
-#main .daily-dates :is(button,a) {height:24px;line-height:16px;font-size:13px;display:flex;justify-content:center;align-items:center;padding:0 8px;border-radius:16px}
-#main .daily-dates .daily-date-window {flex:1;position:relative;margin-inline:4px;container-type:inline-size}
-#main .daily-dates .daily-date-track button {flex:0 0 33.333333%;padding:0;font-weight:500}
-#main .daily-dates .daily-date-window::before,#main .daily-dates .daily-date-window::after {content:"";position:absolute;top:4px;height:16px;width:1px;background:#eee}
-#main .daily-dates .daily-date-window::after {right:0}
-#main .daily-dates .daily-date-track {width:min(100% - 8px,159px);margin:auto;overflow:clip;justify-content:center}
-@container (min-width: 255px) {#main .daily-dates .daily-date-track {width:min(100% - 16px,310px)} #main .daily-dates .daily-date-track button {flex-basis:20%}}
-#main .daily-dates > :is(button[data-date],.daily-all) {flex:0 0 52px}
-#main .daily-dates .daily-trailer {flex:0 0 24px;padding:0}
-#main .daily-dates .daily-trailer svg {width:18px;height:18px}
-#main .daily-dates button[aria-current=date] {background:#ff4d00;font-weight:600;border-inline:2px solid transparent;background-clip:padding-box}
+/* Figma 43278:67709. One previous day before the selected date. */
+#main #daily .daily-dates {
+  display:grid;grid-template-columns:42px minmax(0,1fr) 68px 16px;gap:2px;
+  width:calc(100% - 24px);height:40px;box-sizing:border-box;padding:8px 12px;
+  border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(25px);
+  box-shadow:0 4px 32px #0000000d,0 8px 15px #00000005,0 0 0 .5px #e8e8e8;
+}
+#main #daily .daily-dates :is(button,a) {
+  height:24px;display:flex;align-items:center;justify-content:center;padding:0;border:0;
+  border-radius:999px;font-size:13px;line-height:16px;font-weight:400;color:#212121;background:none;
+}
+#main #daily .daily-dates [data-shift] {display:none}
+#main #daily .daily-date-window {
+  --date-fade:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);
+  -webkit-mask-image:var(--date-fade);
+  mask-image:var(--date-fade);
+  width:auto;min-width:0;margin: -8px 2px;height:40px;box-sizing:border-box;padding-block:8px;overflow:auto hidden;touch-action:pan-x pan-y pinch-zoom;user-select:none;scrollbar-width:none;overscroll-behavior-x:none;scroll-snap-type:none;scroll-behavior:auto;cursor:grab;
+  position:relative;
+}
+#main #daily .daily-dates {position:relative}
+#main #daily .daily-dates::before,#main #daily .daily-dates::after {
+  content:"";position:absolute;top:12px;width:1px;height:16px;background:#eee;pointer-events:none;
+}
+#main #daily .daily-dates::before {left:56px}
+#main #daily .daily-dates::after {right:100px}
+#main #daily .daily-date-track {
+  --step:53px;display:flex;justify-content:flex-start;gap:4px;width:max-content;
+  margin:0;overflow:visible;touch-action:auto;
+}
+#main #daily .daily-date-track button {flex:0 0 calc(var(--step) - 4px)}
+
+#main #daily .daily-date-track button[aria-current=date] {background:#ff4d00;color:white;font-weight:600}
+
+#main #daily .daily-dates .daily-trailer svg {width:16px;height:16px}
 
 .phone-gallery {cursor:grab;user-select:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
 .phone-gallery img {pointer-events:none;-webkit-user-drag:none;scroll-snap-stop:always}
@@ -380,7 +402,7 @@ body.creator-home .site-header::before {content:none}
 body.creator-home #main {padding-top:142px}
 #main .landing {padding-top:26px}
 #main .phone-gallery img {height:auto;aspect-ratio:5/3}
-.phone-tabs button {line-height:18px}
+.phone-tabs a {line-height:18px}
 .phone-tabs .active {line-height:22px}
 #main .landing-directory .landing-category-create {font-family:'Alimama ShuHeiTi',sans-serif}
 #main :is(#creators-title,#c-workshop-title,#posts-heading,#home-news-title,.recommendation h2,.home-daily h2,.l-heading h2,#discovery h2,.rank-desktop h2) {
@@ -477,7 +499,7 @@ body.creator-home .home-footer .hf-advice span {line-height:18px}
   #main #templates .c-footer-showcase {width:292px}
 }
 
-body.creator-home #main #daily.home-daily {margin-block:32px}
+body.creator-home #main #daily.home-daily {margin-block:32px;overflow:clip visible}
 
 /* Figma 43278:72962 — mobile tab bar */
 body.creator-home #sidebar #main-nav {
@@ -534,3 +556,55 @@ body.creator-home .phone-open:after {content:"";width:36px;height:16px;margin-le
 body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {height:28px!important;min-height:0!important}
 body.creator-home .site-header .header-download-label {font-weight:400}
 #main :is(#friends-game-grid,#works-grid) {grid-auto-columns:calc(var(--phone-card) + .33333px)}
+
+/* 43278:77069 — the artwork scrolls with the document. */
+body.creator-home #main {padding-top:144px;background:url(./assets/header/phone-rays.jpg) center -54px / 100% 599px no-repeat}
+body.creator-home #main .landing {background:transparent;border-radius:0;padding-top:24px}
+body.creator-home:not(.mobile-search-open) .site-header {
+  background:transparent;isolation:isolate;backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:none;
+}
+body.creator-home:not(.mobile-search-open) .site-header::before {
+  content:"";position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;
+  background:linear-gradient(#fff 44px,rgba(255,255,255,.96) 44px);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 -1px rgba(33,33,33,.06);
+  opacity:0;transition:opacity 320ms ease-in-out;
+}
+body.creator-home.header-scrolled:not(.mobile-search-open) .site-header::before {opacity:1}
+body.creator-home .site-header .search-box {transition:background-color 320ms ease-in-out}
+body.creator-home:not(.header-scrolled) .site-header .search-box {background:white}
+@media(prefers-reduced-motion:reduce) {
+  body.creator-home:not(.mobile-search-open) .site-header::before,
+  body.creator-home .site-header .search-box {transition:none}
+}
+body.creator-home .site-header .header-downloads button[data-download-platform=app] {
+  display:flex;align-items:center;justify-content:center;gap:0;
+}
+body.creator-home .site-header [data-download-platform=app] .header-download-label {
+  display:block;width:48px;height:16px;overflow:hidden;text-indent:-999px;
+  background:url(./assets/header/mobile-download-label.svg) center no-repeat;
+}
+/* 43912:85171 */
+body.creator-home .home-footer:has(.phone-info) {
+  display:block;height:auto;margin:0;padding:36px 12px calc(160px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(#f6fcff,white 50%);border:0;
+}
+.home-footer:has(.phone-info)>.home-section,.home-footer:has(.phone-info)::after {display:none}
+.home-footer .phone-info {text-align:center;font:400 12px/20px "PingFang SC","Microsoft YaHei",sans-serif;color:#8c8c8c}
+.home-footer .phone-info a {font:inherit;color:inherit;text-decoration:none}
+.phone-info .phone-links {display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:13px;line-height:22px;margin-bottom:8px}
+.phone-info .phone-path,.phone-info .phone-contact {margin-top:2px}
+.phone-info .phone-advice {margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone-info .phone-advice,.phone-info .phone-advice~div {color:#bdbdbd}
+.phone-info .phone-advice~div {margin-top:4px}
+.phone-info .phone-records {display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.phone-info .phone-directory {overflow-wrap:anywhere}
+
+.phone-info .phone-contact {text-wrap:balance}
+.phone-info .phone-contact a {white-space:nowrap}
+.phone-info .phone-links a {white-space:nowrap}
+@media(width < 360px){.phone-info .phone-links {column-gap:8px}}
+
+.phone-info .phone-contact {text-wrap:pretty}
+.phone-info .phone-contact span {display:block}
