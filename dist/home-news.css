@@ -4,7 +4,8 @@
 .home-news a:not(.hn-card):hover,.home-footer a:hover{color:var(--brand-primary)}
 .hn-grid{display:grid;grid-template-columns:1fr 1fr 1.34fr;gap:12px}
 .hn-card,.hn-feed{display:flex;flex-direction:column;min-width:0;border:1px solid var(--separator-strong);border-radius:12px;padding:24px}
-.hn-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:24px}
+.hn-cover{display:block;flex:none;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin-bottom:24px}
+.hn-cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .hn-card h3,.hn-feed h3{font-size:18px;line-height:24px;font-weight:600}
 .hn-card{padding:12px}
 .hn-card h3{font-size:var(--home-card-title);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

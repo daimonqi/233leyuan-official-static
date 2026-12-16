@@ -43,12 +43,25 @@
   position: relative;
   display: flow-root;
 }
+@property --daily-left-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --daily-right-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+.daily-stage:has(> .daily-edge[data-step="-1"]:is(:hover,:focus-visible)) > .daily-viewport { --daily-left-alpha: 0; }
+.daily-stage:has(> .daily-edge[data-step="1"]:is(:hover,:focus-visible)) > .daily-viewport { --daily-right-alpha: 0; }
 .daily-viewport {
   /* The two ends belong to the content column, independent of card movement. */
   --falloff: clamp(0px, 50% - 564 * var(--unit), 212 * var(--unit));
   --fade-width: max(min(9%, 50% - 218 * var(--unit)), var(--falloff));
-  mask-image: linear-gradient(to right, transparent, black var(--fade-width),
-    black calc(100% - var(--fade-width)), transparent);
+  mask-image: linear-gradient(to right, rgb(0 0 0 / var(--daily-left-alpha, 1)), black var(--fade-width),
+    black calc(100% - var(--fade-width)), rgb(0 0 0 / var(--daily-right-alpha, 1)));
+  transition: --daily-left-alpha .18s ease, --daily-right-alpha .18s ease;
   overflow: clip;
   padding-block: 80px;
   margin-block: -80px;

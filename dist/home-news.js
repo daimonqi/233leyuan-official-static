@@ -42,7 +42,7 @@ export function renderNewsFooter() {
   return `<section id="news" data-node-id="42778:6785" class="home-section home-news" aria-labelledby="home-news-title">
     <h2 id="home-news-title">${link('新闻资讯',site+'/news')}</h2>
     <div class="hn-grid">
-      ${news.slice(0,2).map(([id,title,date,summary])=>link(`<img loading="lazy" width="408" height="230" src="./assets/news-${id}.webp" alt=""><h3>${title}</h3><p>${summary}</p><time>${date}</time>`,site+'/news/'+id,'hn-card')).join('')}
+      ${news.slice(0,2).map(([id,title,date,summary])=>link(`<span class="hn-cover"><img loading="lazy" width="408" height="230" src="./assets/news-${id}.webp" alt=""></span><h3>${title}</h3><p>${summary}</p><time>${date}</time>`,site+'/news/'+id,'hn-card')).join('')}
       <div class="hn-feed"><h3>更多快讯</h3><ul>${news.slice(2).map(([id,title,date])=>`<li>${link(title,site+'/news/'+id)}<time>${date}</time></li>`).join('')}</ul>${link('查看更多',site+'/news','hn-more')}</div>
     </div>
   </section>

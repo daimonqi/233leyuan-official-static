@@ -26,10 +26,16 @@ export function renderThemeGames(games) {
   return games.map(game => gameCard(game, true)).join('');
 }
 
+const themeDescriptions = {
+  story:'换个身份，走进故事里的另一种人生',
+  brain:'换个思路，解开眼前的难题',
+  create:'从一块积木开始，搭出你的世界',
+  relax:'玩上几分钟，给心情放个假'
+};
 export function renderTheme(key) {
   const section = lowerData[key];
   return `<section class="l-section l-themed-section" id="${key}" data-node-id="${section.node}">
-    ${heading(section.title, section.arrow)}
+    <div class="l-heading"><h2>${esc(section.title)}</h2>${themeDescriptions[key] ? `<span class="theme-description">· ${esc(themeDescriptions[key])}</span>` : ""}</div>
     <div class="l-theme-content"><div class="home-shelf"><div class="l-game-grid" id="${key}-game-grid">${renderThemeGames(section.cards)}</div></div>
       <div class="l-more-row"><span class="l-more-line" style="background-image:url('${asset(section.moreLine)}')" aria-hidden="true"></span><button class="l-more-button" type="button" data-more-section="${key}" aria-controls="${key}-game-grid" aria-expanded="false" aria-label="查看更多${esc(section.title)}游戏"><span>查看更多</span><span class="l-more-icon" aria-hidden="true">${image(section.moreIcon)}</span></button><span class="l-more-line" style="background-image:url('${asset(section.moreLine)}')" aria-hidden="true"></span></div>
     </div>

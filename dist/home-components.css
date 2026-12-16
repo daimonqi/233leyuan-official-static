@@ -201,8 +201,6 @@
 @media (834px <= width < 1280px){
  .creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{width:36px;padding:0;gap:0}
 }
-.creator-home .sidebar .nav-item[aria-label="投稿"]{background:#eee;border-radius:999px}
-.creator-home .sidebar .nav-item[aria-label="投稿"]:hover{background:#e4e4e4}
 .creator-home .landing .landing-search-actions .landing-create{
  border:2px solid transparent;
  background:linear-gradient(var(--create-fill,#090909),var(--create-fill,#090909)) padding-box,linear-gradient(#121213 50%,transparent 100%) border-box,linear-gradient(90deg,#40a1ff,#a142fe 30%,#ff4242 55%,#a0ff42) border-box
@@ -234,3 +232,6 @@
 @media(width >= 834px){
  #friends .l-heading::after,#discovery .u-heading::after{content:'· 招兵买马，能群殴绝对不单挑';color:#999;font-size:14px;line-height:20px;font-weight:400}
 }
+
+.l-themed-section .theme-description{color:#999;font-size:14px;line-height:20px;font-weight:400;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(width < 834px){.l-themed-section .theme-description{font-size:12px;line-height:16px}}

@@ -28,3 +28,29 @@
 @media(max-width:1100px){.loading-cards:not(.loading-grid),.loading-grid,.loading-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.loading-cards:not(.loading-grid)>.loading-card:nth-child(n+4){display:none}.loading-categories{row-gap:24px}}
 @media(max-width:700px){.page-skeleton{gap:36px}.loading-cards:not(.loading-grid){display:flex;overflow:hidden}.loading-cards:not(.loading-grid)>.loading-card{flex:0 0 208px}.loading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.loading-category{height:60px}}
 @media(prefers-reduced-motion:reduce){.loading-block,.media-loading>.media-placeholder{animation:none;background:#f0f2f4}}
+
+/* Figma 43677:143411 — keep badges and captions above failed artwork. */
+img.game-icon-default{content:url("./assets/game-icon-default.png")!important;object-fit:contain!important;background:#edf2f5}
+.game-cover-failed:not(.daily-media,.landing-game,.c-footer-main){position:relative}
+.game-cover-failed.game-cover-failed{background:#edf2f5!important}
+.game-cover-hidden,.game-cover-failed>video,.game-cover-failed>.i-preview-video{visibility:hidden!important}
+.game-cover-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;color:#757575;font:400 16px/24px "PingFang SC","Microsoft YaHei",sans-serif;text-shadow:none;white-space:nowrap}
+.game-cover-retry{display:block;flex:none;width:36px;height:36px;border-radius:50%;background:white url("./assets/game-retry.svg") center/100% no-repeat;pointer-events:auto;cursor:pointer;position:relative;z-index:6}
+.game-cover-retry:hover{box-shadow:0 2px 8px #0002}
+:is(.u-popular-cover,.rank-picture)>.game-cover-error{gap:8px;font-size:14px;line-height:20px}
+:is(.u-popular-cover,.rank-picture) .game-cover-retry{width:28px;height:28px}
+.u-hero-main>.game-cover-error{gap:16px}
+.daily-media>.game-cover-error{opacity:clamp(0,(var(--daily-reveal) - .36)*10000,1);background:#edf2f5}
+.daily-item:not([data-offset="0"]) .game-cover-retry{visibility:hidden}
+@media(max-width:1100px){.game-cover-error{gap:4px;font-size:12px;line-height:16px}.game-cover-retry{width:26px;height:26px}}
+/* Keep the transparent margins and perspective of the template artwork. */
+.c-footer-strip > img.template-default{content:url("./assets/template-side-default.svg");background:transparent}
+.c-footer-side-right.template-default{scale:-1 1}
+.c-footer-strip > :is(.c-footer-back-left,.c-footer-back-right).template-default{content:url("./assets/template-back-default.svg")}
+@media(min-width:1024px){
+  .c-footer-strip > :is(.c-footer-back-left,.c-footer-back-right).template-default{display:none}
+}
+@media(min-width:1440px){
+  .c-footer-side-left.template-default{translate:11.81% 0}
+  .c-footer-side-right.template-default{translate:-11.81% 0}
+}
