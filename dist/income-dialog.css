@@ -45,21 +45,6 @@ html:has(#creator-income[open]){overflow:hidden}
  #creator-income li,.income-label{padding-inline:8px;gap:8px}
  #creator-income small{gap:6px;font-size:11px}
 }
-@media(max-width:640px){
- #creator-income{width:94vw}
- .income-close{left:auto;right:10px;top:6px}
- .income-table{margin-block:56px 1px}
- .income-hero{display:none}
- .income-table{margin-inline:10px}
- .income-content:before{content:'收益榜';position:absolute;top:12px;left:20px;font-size:20px;font-weight:700}
-}
-@media(max-width:550px){
- #creator-income li,.income-label{padding:0 6px;gap:5px}
- #creator-income small{flex-wrap:wrap;gap:0 6px;line-height:15px;font-size:10px}
- #creator-income small span:before{display:none}
- #creator-income strong{font-size:13px}
- #creator-income em{font-size:16px}
-}
 @media(prefers-reduced-motion:no-preference){
  #creator-income[open]{animation:income-round .58s cubic-bezier(.32,.06,.26,1) backwards,income-scale .62s cubic-bezier(.22,1.12,.36,1) backwards,income-focus .26s ease-out backwards}
  #creator-income[open]::backdrop{animation:workshop-game-backdrop-in .24s ease both}
@@ -75,4 +60,63 @@ html:has(#creator-income[open]){overflow:hidden}
 #creator-income li:hover img { translate: 0 -3px; box-shadow: 0 10px 26px #21212116; }
 @media (prefers-reduced-motion: reduce) {
   #creator-income li img { transition: none; translate: none; }
+}
+
+@media (width < 834px) {
+  #creator-income {
+    margin: auto auto 0;
+    width: 100%;
+    height: min(664px, 82dvh);
+    background: #edf2f5;
+    border-radius: 18px 18px 0 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    box-shadow: none;
+    container-type: inline-size;
+  }
+  #creator-income::backdrop { background: #fffc; backdrop-filter: blur(10px) }
+  .income-content {
+    display: block;
+    height: auto;
+    --hero-height: min(68.533cqw, 300px);
+    background: linear-gradient(#ffb899, #edf2f5) top / 100% var(--hero-height) no-repeat;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .income-hero, .income-hint { display: none }
+  .income-content::before {
+    content: "";
+    display: block;
+    height: var(--hero-height);
+    background: url("./assets/workshop-dialog/income-mobile.png") center / contain no-repeat;
+    /* Exclude the embedded close glyph and let the header gradient show through. */
+    clip-path: polygon(0 0, 68% 0, 68% 20%, 100% 20%, 100% 100%, 0 100%);
+  }
+  .income-close { display: none }
+  .income-table { margin: 0 10px; background: transparent; border-color: white }
+  .income-label { min-height: 36px; padding: 0 10px; grid-template-columns: 24px 1fr auto; gap: 10px; font-size: 12px }
+  #creator-income ol { overflow: visible }
+  #creator-income li {
+    grid-template-columns: 12px 36px minmax(0, 1fr) auto;
+    min-height: 60px;
+    height: auto;
+    gap: 10px;
+    padding: 12px 10px;
+    background: #fffc;
+    border-radius: 0;
+  }
+  #creator-income li img { width: 36px; height: 36px }
+  #creator-income b { font-size: 12px }
+  #creator-income li:nth-child(-n+3) b { width: 12px; height: 16px; font-size: 9px; line-height: 14px }
+  #creator-income strong { font-size: 13px; line-height: 16px; margin-bottom: 2px }
+  #creator-income small { flex-wrap: wrap; gap: 4px; font-size: 10px; line-height: 12px }
+  #creator-income small span { gap: 2px }
+  #creator-income small span::before { width: 12px; height: 12px; background-size: 24px 12px }
+  #creator-income em { font-size: 15px; line-height: 18px }
+  @media (prefers-reduced-motion: no-preference) {
+    #creator-income[open] { animation: income-sheet-in .32s cubic-bezier(.22, 1, .36, 1) both }
+    #creator-income[open].is-closing { animation: income-sheet-out .24s ease-in both }
+    @keyframes income-sheet-in { from { transform: translateY(100%) } }
+    @keyframes income-sheet-out { to { transform: translateY(100%) } }
+  }
 }
