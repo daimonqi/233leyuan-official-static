@@ -306,3 +306,106 @@ function mountPhoneFooter() {
 }
 phone.addEventListener('change',mountPhoneFooter);
 mountPhoneFooter();
+
+import {workshopCards as creationGames} from './workshop-data.js';
+// Mobile creation shelf and template preview.
+const popularGrid = document.querySelector('#landing-game-grid');
+function syncCreationCard(){
+  const card=popularGrid.querySelector('.u-popular-card');
+  if(!card)return;
+  const existing=card.querySelector('.phone-create-now');
+  const enabled=phone.matches && popularGrid.closest('[data-active-category]')?.dataset.activeCategory==='233创作';
+  const second=popularGrid.querySelectorAll('.u-popular-card')[1];
+  const intro=second?.querySelector('.u-popular-copy p');
+  const tags=creationGames.find(game=>game.id===second?.dataset.gameId)?.tags;
+  if(intro && tags){
+    intro.dataset.description ??= intro.textContent;
+    intro.textContent=enabled ? tags : intro.dataset.description;
+  }
+  if(!enabled){existing?.remove();return;}
+  if(existing)return;
+  const action=document.createElement('span');
+  action.className='phone-create-now';
+  action.textContent='立即创作';
+  action.tabIndex=0;
+  action.setAttribute('role','link');
+  card.querySelector('.u-popular-copy').append(action);
+}
+function openCreation(event){
+  if(!event.target.closest('.phone-create-now'))return;
+  if(event.type==='keydown' && event.key!=='Enter')return;
+  event.stopPropagation();
+  event.preventDefault();
+  window.open('https://maker.ark.online/','_blank','noopener,noreferrer');
+}
+popularGrid.addEventListener('click',openCreation,true);
+popularGrid.addEventListener('keydown',openCreation,true);
+document.addEventListener('landing-games-changed',syncCreationCard);
+phone.addEventListener('change',syncCreationCard);
+syncCreationCard();
+
+function installTemplateCarousel(){
+  const stage=document.querySelector('#templates .c-footer-stage');
+  const strip=stage.querySelector('.c-footer-strip');
+  const slides=['back-left','side-left','main','side-right','back-right'].map(name=>strip.querySelector('.c-footer-'+name));
+  const title=stage.querySelector('.c-footer-template strong');
+  const original=title.textContent;
+  const dots=document.createElement('div');
+  dots.className='template-progress';
+  dots.setAttribute('aria-hidden','true');
+  slides.forEach(()=>dots.append(document.createElement('i')));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=2, start=null, visible=false;
+  function show(step=0){
+    active=(active+step+5)%5;
+    strip.style.removeProperty('--drag');
+    slides.forEach((slide,i)=>{
+      const slot=(i-active+7)%5-2;
+      slide.style.transition=step && Math.abs(slot)<2 && !reduced.matches?'translate .26s ease':'none';
+      slide.style.setProperty('--slot',slot);
+      dots.children[i].classList.toggle('current',i===active && visible);
+    });
+    title.textContent=active===2?original:'创作模板';
+  }
+  dots.addEventListener('animationend',()=>{if(visible && start===null && phone.matches)show(1)});
+  strip.addEventListener('pointerdown',e=>{
+    if(!phone.matches || !e.isPrimary || e.button!==0)return;
+    start=e.clientX;
+    strip.setPointerCapture(e.pointerId);
+    slides.forEach(slide=>slide.style.transition='none');
+    dots.children[active].classList.remove('current');
+  });
+  strip.addEventListener('pointermove',e=>{
+    if(start!==null && e.isPrimary)strip.style.setProperty('--drag',Math.max(-190,Math.min(190,e.clientX-start))+'px');
+  });
+  function finish(e){
+    if(start===null || !e.isPrimary)return;
+    const delta=e.type==='pointerup'?start-e.clientX:0;
+    start=null;
+    show(Math.abs(delta)>22?Math.sign(delta):0);
+  }
+  strip.addEventListener('pointerup',finish);
+  strip.addEventListener('lostpointercapture',finish);
+  const observer=new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(phone.matches && start===null)show();
+  },{threshold:.5});
+  function sync(){
+    if(phone.matches){
+      stage.append(dots);
+      observer.observe(strip);
+      show();
+    }else{
+      observer.disconnect();
+      dots.remove();
+      title.textContent=original;
+      slides.forEach(slide=>{
+        slide.style.removeProperty('--slot');
+        slide.style.removeProperty('transition');
+      });
+    }
+  }
+  phone.addEventListener('change',sync);
+  sync();
+}
+installTemplateCarousel();
