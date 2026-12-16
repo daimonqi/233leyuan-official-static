@@ -12,29 +12,31 @@ function link(text, href, cls='') {
 }
 function renderCreationFooter() {
   const market = 'https://maker.ark.online/templates/marketplace';
-  const cover = (file, cls, alt = '') => `<img class="${cls}" src="./assets/sync-creation/footer-img${file}.png" alt="${alt}" loading="lazy" decoding="async" draggable="false">`;
-  return `<section class="c-creation-footer" id="templates" aria-labelledby="c-footer-title">
-    <div class="c-footer-inner" data-node-id="42903:55940">
-      <div class="c-footer-copy">
-        <div><h2 id="c-footer-title">让想象，<br>变成游戏！</h2>
+  const templates = [
+    ['Link233','搜打撤模板',''],
+    ['Rectangle161126331','变强吧！我的XXX！','right'],
+    ['Rectangle161126330','横版数值成长模板','back'],
+    ['Rectangle161126328','火柴人对战','left']
+  ];
+  return `<section id="templates" class="tpl-home" aria-labelledby="tpl-title">
+    <div class="tpl-layout" data-node-id="42903:55940">
+      <div class="tpl-copy">
+        <div><h2 id="tpl-title">让想象，<br>变成游戏！</h2>
           <p>用 AI 把你的创意变成可玩的作品。<br>从一句话或一个模板开始，创造属于你的游戏世界。</p></div>
-        <div class="c-footer-actions">
+        <div class="tpl-actions">
           ${link('创作游戏','https://maker.ark.online/','tpl-create')}
-          ${link('创作指南','https://maker.ark.online/discover/capabilities','c-footer-guide')}
+          ${link('创作指南','https://maker.ark.online/discover/capabilities','tpl-guide')}
         </div>
       </div>
-      <div class="c-footer-showcase"><div class="c-footer-stage">
-        <div class="c-footer-strip">
-          ${cover('Rectangle161126330','c-footer-back-left')}
-          ${cover('Rectangle161126332','c-footer-back-right')}
-          ${cover('Rectangle161126328','c-footer-side-left')}
-          ${cover('Rectangle161126331','c-footer-side-right')}
-          <figure class="c-footer-main">${cover('Link233','','搜打撤模板')}</figure>
+      <div class="tpl-show" role="region" aria-label="创作模板轮播">
+        <div class="tpl-deck">
+          ${templates.map(([file,name,shape],i)=>`<button type="button" class="tpl-card" data-slot="${i===3?-1:i}" aria-label="${name}">
+            <img data-shape="${shape}" src="./assets/sync-creation/footer-img${file}.png" alt="" draggable="false">
+          </button>`).join('')}
         </div>
-        <div class="c-footer-template"><strong>搜打撤模板</strong>
-          <div><span>@平台官方</span>${link('试玩模板 ↗',market)}</div>
-        </div>
-      </div></div>
+        <div class="daily-dots" aria-label="选择模板">${templates.map(([,name])=>`<button type="button" aria-label="切换到${name}"><span></span></button>`).join('')}</div>
+        <div class="tpl-info"><strong>搜打撤模板</strong><span>@平台官方</span>${link('试玩模板 ↗',market)}</div>
+      </div>
     </div>
   </section>`;
 }

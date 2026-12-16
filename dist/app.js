@@ -3,7 +3,7 @@ import { initHeaderLayout } from './home-header-v25.js?v=1216c';
 import { renderDaily, setupDaily } from './daily.js?v=1216-calendar-free2';
 import { renderPosts } from './home-posts.js?v=1207b';
 import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
-import { renderNewsFooter } from './home-news.js?v=1214-r25-fallback';
+import { renderNewsFooter } from './home-news.js?v=1216-templates';
 import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1216-hover';
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
 import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1216-more';
@@ -341,67 +341,82 @@ phone.addEventListener('change',syncCreationCard);
 syncCreationCard();
 
 function installTemplateCarousel(){
-  const stage=document.querySelector('#templates .c-footer-stage');
-  const strip=stage.querySelector('.c-footer-strip');
-  const slides=['back-left','side-left','main','side-right','back-right'].map(name=>strip.querySelector('.c-footer-'+name));
-  const title=stage.querySelector('.c-footer-template strong');
-  const original=title.textContent;
-  const dots=document.createElement('div');
-  dots.className='template-progress';
-  dots.setAttribute('aria-hidden','true');
-  slides.forEach(()=>dots.append(document.createElement('i')));
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let active=2, start=null, visible=false;
-  function show(step=0){
-    active=(active+step+5)%5;
-    strip.style.removeProperty('--drag');
-    slides.forEach((slide,i)=>{
-      const slot=(i-active+7)%5-2;
-      slide.style.transition=step && Math.abs(slot)<2 && !reduced.matches?'translate .26s ease':'none';
-      slide.style.setProperty('--slot',slot);
-      dots.children[i].classList.toggle('current',i===active && visible);
-    });
-    title.textContent=active===2?original:'创作模板';
-  }
-  dots.addEventListener('animationend',()=>{if(visible && start===null && phone.matches)show(1)});
-  strip.addEventListener('pointerdown',e=>{
-    if(!phone.matches || !e.isPrimary || e.button!==0)return;
-    start=e.clientX;
-    strip.setPointerCapture(e.pointerId);
-    slides.forEach(slide=>slide.style.transition='none');
-    dots.children[active].classList.remove('current');
-  });
-  strip.addEventListener('pointermove',e=>{
-    if(start!==null && e.isPrimary)strip.style.setProperty('--drag',Math.max(-190,Math.min(190,e.clientX-start))+'px');
-  });
-  function finish(e){
-    if(start===null || !e.isPrimary)return;
-    const delta=e.type==='pointerup'?start-e.clientX:0;
-    start=null;
-    show(Math.abs(delta)>22?Math.sign(delta):0);
-  }
-  strip.addEventListener('pointerup',finish);
-  strip.addEventListener('lostpointercapture',finish);
-  const observer=new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
-    if(phone.matches && start===null)show();
-  },{threshold:.5});
+  const root=document.querySelector('#templates .tpl-show');
+  const deck=root.querySelector('.tpl-deck');
+  const cards=[...deck.children], dots=[...root.querySelectorAll('.daily-dots button')];
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=0, timer, visible=false, down=null, dragged=false;
   function sync(){
-    if(phone.matches){
-      stage.append(dots);
-      observer.observe(strip);
-      show();
-    }else{
-      observer.disconnect();
-      dots.remove();
-      title.textContent=original;
-      slides.forEach(slide=>{
-        slide.style.removeProperty('--slot');
-        slide.style.removeProperty('transition');
-      });
-    }
+    if(!visible || document.hidden || motion.matches || down || (!phone.matches && root.matches(':hover')) || root.querySelector(':focus-visible')) timer.pause();
+    else timer.play();
   }
-  phone.addEventListener('change',sync);
-  sync();
+  function select(index){
+    active=(index+cards.length)%cards.length;
+    cards.forEach((card,i)=>{
+      const slot=(i-active+cards.length+1)%cards.length-1;
+      card.dataset.slot=slot;
+      card.tabIndex=Math.abs(slot)>1?-1:0;
+      card.setAttribute('aria-pressed',String(slot===0));
+      dots[i].setAttribute('aria-current',String(slot===0));
+    });
+    root.querySelector('strong').textContent=cards[active].getAttribute('aria-label');
+    timer?.cancel();
+    timer=dots[active].firstElementChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5000,fill:'both'});
+    timer.onfinish=()=>select(active+1);
+    sync();
+  }
+  root.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    select(active+(e.key==='ArrowRight'?1:-1));
+    dots[active].focus({preventScroll:true});
+  };
+  deck.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0)return;
+    dragged=false;
+    down=e;
+    e.target.setPointerCapture(e.pointerId);
+    sync();
+  };
+  deck.onlostpointercapture=deck.onpointercancel=deck.onpointerup=e=>{
+    if(!down || down.pointerId!==e.pointerId)return;
+    const dx=down.clientX-e.clientX;
+    down=null;
+    dragged=Math.abs(dx)>8;
+    if(e.type==='pointerup' && Math.abs(dx)>32)select(active+Math.sign(dx));
+    else sync();
+  };
+  // The phone composition repeats the rear artwork on both sides.
+  const rear=cards[2].cloneNode(true);
+  const rearDot=dots[2].cloneNode(true);
+  function syncDeck(){
+    if(phone.matches && !rear.isConnected){
+      cards.splice(3,0,rear);
+      dots.splice(3,0,rearDot);
+      deck.insertBefore(rear,cards[4]);
+      dots[4].before(rearDot);
+    }else if(!phone.matches && rear.isConnected){
+      cards.splice(3,1);
+      dots.splice(3,1);
+      rear.remove();
+      rearDot.remove();
+    }
+    cards.forEach((card,i)=>{
+      card.onclick=e=>{
+        if(dragged && e.detail)return;
+        if(i===active)root.querySelector('.tpl-info a').click();
+        else select(i);
+      };
+      dots[i].onclick=()=>select(i);
+      dots[i].style.order=phone.matches?(i+2)%5:0;
+    });
+    select(0);
+  }
+  phone.addEventListener('change',syncDeck);
+  syncDeck();
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root);
+  for(const type of ['mouseenter','mouseleave','focusin','focusout'])root.addEventListener(type,()=>requestAnimationFrame(sync));
+  motion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
 }
 installTemplateCarousel();

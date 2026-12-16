@@ -235,18 +235,3 @@
 
 .l-themed-section .theme-description{color:#999;font-size:14px;line-height:20px;font-weight:400;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(width < 834px){.l-themed-section .theme-description{font-size:12px;line-height:16px}}
-
-@media (min-width:834px) {
-  #templates a.tpl-create {
-    box-sizing:border-box;width:160px;height:48px;gap:4px;border-radius:999px;
-    font:600 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;color:white;
-    border:1.28px solid transparent;box-shadow:none;
-    background:linear-gradient(#090909,#090909) padding-box,
-      linear-gradient(#121213 50%,rgba(18,18,19,.6) 80%,transparent) border-box,
-      linear-gradient(90deg,#40a1ff,#a142fe 30%,#ff4242 55%,#a0ff42) border-box;
-  }
-  #templates a.tpl-create::before {
-    content:"";flex:0 0 16px;height:16px;border:0;
-    background:url("./assets/6359fb93-f901-4d64-8ff6-406d9997ffc5.svg") center/contain no-repeat;
-  }
-}
