@@ -76,7 +76,7 @@
     margin-top:40px;background:none;overflow:visible;position:relative;
   }
   #main #templates.tpl-home::before {
-    content:"";position:absolute;inset:0 0 auto;height:375px;pointer-events:none;
+    content:"";position:absolute;inset:0 0 auto;height:max(375px,100%);pointer-events:none;
     background:linear-gradient(#f0fbff00,#f0fbff 15.9%,#f0fbff00),
       radial-gradient(22% 54% at 6.3% 46%,#c0d6ff70,transparent),
       radial-gradient(28% 59% at 100% 50%,#ecdcff70,transparent),white;
@@ -91,8 +91,8 @@
   .tpl-actions .tpl-guide {background:white;border-color:#ddd}
   .tpl-actions .tpl-create {gap:4px;border:1px solid transparent;background:linear-gradient(#090909,#090909) padding-box,linear-gradient(#121212 65%,transparent) border-box,linear-gradient(90deg,#40a1ff,#a142fe,#ff4242,#a0ff42) border-box}
   .tpl-actions .tpl-create:before {content:"";border:0;background:url("./assets/6359fb93-f901-4d64-8ff6-406d9997ffc5.svg") center/contain no-repeat}
-  .tpl-show {min-height:0;height:170px;justify-content:flex-start}
-  .tpl-deck {width:min(52%,182px);height:102px;flex:none;--gap:4.65%}
+  .tpl-show {min-height:0;max-width:none;height:auto;justify-content:flex-start}
+  .tpl-deck {width:51.6%;height:auto;flex:none;--gap:4.65%}
   .tpl-card {box-shadow:0 5px 12px #392b641a;border-radius:6px}
   .tpl-card[data-slot="0"]:after {border:1px solid #8c6bff}
   .tpl-card:is([data-slot="2"],[data-slot="3"]) {transform:translateX(48%) scale(.516,.769);filter:none;box-shadow:none}
@@ -106,10 +106,10 @@
   .tpl-card[data-slot="0"] img[data-shape="left"] {transform:translate(6%,6%) perspective(133cqw) rotateY(30deg) scale(1.75,1.68)}
   .tpl-card:is([data-slot="2"],[data-slot="3"]) img[data-shape="back"] {transform:none}
   .tpl-card[data-slot="2"] img[data-shape="back"] {scale:-1 1}
-  .tpl-info {order:1;margin-top:5px;width:150px;height:34px;padding:4px 8px;gap:0;grid-template-rows:11px 14px;border-radius:4px;border-color:#ded7ee80;background:white;box-shadow:0 3px 6px #392b6412}
-  .tpl-info strong {grid-column:1/-1;font-size:7.1px;line-height:10.65px}
-  .tpl-info span {font-size:5.32px;line-height:8.87px}
-  .tpl-info a {grid-row:2;font-size:5.77px;line-height:9px;padding:1.5px 5px;background:linear-gradient(100deg,#ff8500,#ff5000)}
+  .tpl-info {order:1;margin-top:5px;width:clamp(150px,43%,320px);height:auto;padding:4px 8px;gap:0;grid-template-rows:auto auto;border-radius:4px;border-color:#ded7ee80;background:white;box-shadow:0 3px 6px #392b6412}
+  .tpl-info strong {grid-column:1/-1;font-size:clamp(9px,2vw,14px);line-height:1.5}
+  .tpl-info span {font-size:clamp(8px,1.6vw,12px);line-height:1.5}
+  .tpl-info a {grid-row:2;font-size:clamp(8px,1.6vw,12px);line-height:1.5;padding:1.5px 5px;background:linear-gradient(100deg,#ff8500,#ff5000)}
   .tpl-show .daily-dots {order:2;height:24px;margin-top:2px}
   .tpl-show .daily-dots [aria-current="true"]::before {background:#ddd}
   .tpl-actions a:hover,.tpl-info a:hover {transform:none;box-shadow:none}
