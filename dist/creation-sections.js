@@ -23,7 +23,7 @@ function workshopCard(card) {
   const details = creation
     ? `<p class="c-resource-description">${esc(card.description)}</p><span class="c-resource-create">立即创作</span>`
     : `<p class="c-resource-tags">${esc(card.tags)}</p><div class="c-resource-byline">${picture(card.creator.avatar, 'c-resource-avatar')}<span>${esc(card.creator.name)} · ${esc(card.meta)}</span></div>`;
-  const expand = `<button class="workshop-expand" type="button" aria-label="全屏查看${esc(card.title)}" aria-haspopup="dialog"><img src="./assets/workshop-dialog/expand.svg" alt=""></button>`;
+  const expand = `<button class="workshop-expand" type="button" aria-label="打开游戏${esc(card.title)}" aria-haspopup="dialog"><img src="./assets/workshop-dialog/expand.svg" alt=""></button>`;
   const inner = `<div class="c-resource-inner"><div class="c-resource-art">${picture(card.cover, 'c-resource-cover', card.title)}${creation ? '' : renderWorkshopBadge(card)+expand}</div><div class="c-resource-caption"><h3 title="${esc(card.title)}">${esc(card.title)}</h3>${details}</div></div>`;
   const attrs = `data-source-node="${esc(card.node)}" style="--resource-width:437px;--resource-height:378px"`;
   if(creation) return `<a class="c-resource-card c-resource-creation" href="${esc(href)}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`;

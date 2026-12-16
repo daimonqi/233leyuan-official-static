@@ -12,7 +12,7 @@ export function setupWorkshopDialog({ signal, beforeOpen, live }) {
   panel.id = 'workshop-game-dialog';
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-labelledby', 'workshop-game-title');
-  panel.innerHTML = '<div class="workshop-game-stage"><img class="workshop-game-image" alt=""><div class="workshop-game-status" role="status"></div><div class="workshop-game-top"><button class="workshop-game-close" type="button" aria-label="关闭游戏"><img src="./assets/workshop-dialog/close.svg" alt=""></button></div><div class="workshop-game-footer"><div class="workshop-game-copy"><h2 id="workshop-game-title"></h2><p class="workshop-game-tags"></p></div><button class="workshop-game-fullscreen" type="button" aria-label="全屏查看" aria-pressed="false"><img src="./assets/workshop-dialog/fullscreen.svg" alt=""></button></div></div>';
+  panel.innerHTML = '<div class="workshop-game-stage"><img class="workshop-game-image" alt=""><div class="workshop-game-status" role="status"></div><div class="workshop-game-top"><button class="workshop-game-close" type="button" aria-label="关闭游戏"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M5.5 5.5l13 13m0-13-13 13"/></svg></button><button class="workshop-game-fullscreen" type="button" aria-label="全屏查看" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path class="enter" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path class="exit" d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg></button><button class="workshop-game-refresh" type="button" aria-label="刷新游戏"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path stroke-linejoin="round" stroke-linecap="round" d="M4 11a8 8 0 0 1 15-3l1 1m0-5v5h-5m5 4a8 8 0 0 1-15 3l-1-1m0 5v-5h5"/></svg></button></div><div class="workshop-game-footer"><div class="workshop-game-copy"><h2 id="workshop-game-title"></h2><p class="workshop-game-tags"></p></div></div></div>';
   document.body.append(panel);
   const stage = panel.querySelector('.workshop-game-stage');
   const picture = panel.querySelector('.workshop-game-image');
@@ -118,7 +118,7 @@ export function setupWorkshopDialog({ signal, beforeOpen, live }) {
         { duration:620, easing:'cubic-bezier(.22,1.12,.36,1)', fill:'backwards' }),
       panel.animate([{opacity:0, filter:'blur(6px)'}, {opacity:1, filter:'blur(0)'}],
         { duration:260, easing:'ease-out', fill:'backwards' }),
-      closeButton.animate([{transform:'scale(0)'},{transform:'none'}],{duration:700,delay:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}),
+      panel.querySelector('.workshop-game-top').animate([{transform:'scale(0)'},{transform:'none'}],{duration:700,delay:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}),
       panel.querySelector('.workshop-game-footer').animate([
         { opacity:0, transform:'translateY(102%)' }, { opacity:1, transform:'none' },
       ], { duration:800, delay:420, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards' })];
@@ -140,6 +140,12 @@ export function setupWorkshopDialog({ signal, beforeOpen, live }) {
   });
   on(window, 'resize', () => { if(closing) close({immediate:true}); else stopReveal(); if (panel.open) position(); });
   on(reduced, 'change', () => { if (reduced.matches) { if(closing) close({immediate:true}); else stopReveal(); } });
+  on(panel.querySelector('.workshop-game-refresh'), 'click', () => {
+    const game = games.get(panel.dataset.gameId);
+    if (!game || closing || !panel.open) return;
+    unloadGame();
+    startGame(game);
+  });
   on(fullscreenButton, 'click', async () => {
     if (closing) return;
     stopReveal();
