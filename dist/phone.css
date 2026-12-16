@@ -462,7 +462,7 @@ body.creator-home .home-footer {margin-top:12px}
 #main .mobile-hero-track .u-hero-description {font-size:10px;line-height:12px}
 #main .mobile-hero-track .u-hero-copy .game-card-rating {height:16px}
 #main .mobile-hero-track .u-hero-main-content {gap:8px}
-#main #workshop .c-resource-card .workshop-expand {width:24px;height:24px;bottom:4px;right:4px}
+#main #workshop .c-resource-card .workshop-expand {display:none!important}
 #main #workshop .c-resource-art:after {padding-right:32px}
 #main #daily .daily-info b {font-size:13px;line-height:16px}
 #main #daily .daily-info p {font-size:10px;line-height:12px}
