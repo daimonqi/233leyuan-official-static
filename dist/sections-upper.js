@@ -9,10 +9,10 @@ const arrow = 'de8dd39c-dcc3-4282-b9d8-8665d34c91ce.svg';
 const heading = (title, file = arrow) => `<h2 class="u-heading"><span>${esc(title)}</span>${image(file)}</h2>`;
 
 const heroGames = [
-  { id:2720109, title:'砸墙越狱', tag:'新游', tagType:'new', cover:'fe305af7-1212-469e-897d-893690498b8e.png', icon:'129d554e-9024-4678-b299-2b48a6c5b924.png' },
-  { id:2725410, title:'种个猫', tag:'推荐', tagType:'recommend', cover:'639502d3-b032-478b-94d1-4e485fc6a1f3.png', icon:'f0ed678c-1886-487c-be5c-ff44cb1fff39.png' },
-  { id:2718242, title:'削土豆模拟', tag:'50.7万热度', tagType:'heat', cover:'89f136ba-7b40-4365-b42b-96b976fd0ec5.png', icon:'d499e0db-9e66-41ba-a4b6-06039f3e46e2.png' },
-  { id:2723421, title:'灾难模拟器(玩家汉化)', tag:'50.7万热度', tagType:'heat', cover:'9bfbbd84-c34c-4c92-8ec2-cf91a95b6514.png', icon:'b3930cfc-a20c-42b0-a62e-5f74babbd563.png' }
+  { id:2720109, category:'冒险 · 卡通 · 收集', title:'砸墙越狱', tag:'新游', tagType:'new', cover:'fe305af7-1212-469e-897d-893690498b8e.png', icon:'129d554e-9024-4678-b299-2b48a6c5b924.png' },
+  { id:2725410, category:'卡通 · 休闲益智 · 宠物', title:'种个猫', tag:'推荐', tagType:'recommend', cover:'639502d3-b032-478b-94d1-4e485fc6a1f3.png', icon:'f0ed678c-1886-487c-be5c-ff44cb1fff39.png' },
+  { id:2718242, category:'模拟 · 写实 · 生活模拟', title:'削土豆模拟', tag:'50.7万热度', tagType:'heat', cover:'89f136ba-7b40-4365-b42b-96b976fd0ec5.png', icon:'d499e0db-9e66-41ba-a4b6-06039f3e46e2.png' },
+  { id:2723421, category:'模拟 · 沙盒 · 像素', title:'灾难模拟器(玩家汉化)', tag:'50.7万热度', tagType:'heat', cover:'9bfbbd84-c34c-4c92-8ec2-cf91a95b6514.png', icon:'b3930cfc-a20c-42b0-a62e-5f74babbd563.png' }
 ];
 
 function heroVideo(id, poster) {
@@ -31,7 +31,7 @@ export function renderHero() {
         <button class="u-play-main" type="button" data-preview-action="公路之王养家版" data-game-id="2701583"><span>开始游戏</span><span class="u-play-flare">${image('1ef3f699-2e3d-46e1-81de-e696926132cb.svg')}</span></button>
       </div>
     </article>
-    <div class="u-hero-small-grid">${heroGames.map(game => `<button class="u-hero-small" type="button" data-preview-action="${esc(game.title)}" data-game-id="${game.id}">${image(game.cover,game.title,'u-hero-cover')}${game.id === 2718242 ? heroVideo(game.id,game.cover) : ''}<span class="u-hero-small-shade"></span><span class="game-card-badges">${renderWorkshopBadge(game, game.tag ? `<span class="u-hero-tag u-hero-tag-${game.tagType}">${game.tagType === 'heat' ? `<span class="u-hero-heat-icon">${image('768d5f91-5ea3-406f-b8f5-c5da964dbe70.svg')}</span>` : ''}<span>${game.tag}</span></span>` : '')}</span><span class="u-hero-small-content">${image(game.icon,'','u-small-game-icon')}<span class="u-hero-small-copy"><span class="u-hero-small-title">${esc(game.title)}</span><span class="u-hero-byline">${renderGameRating(game)}<span>作者昵称</span><span>·</span><span>1.2万人玩过</span></span></span></span></button>`).join('')}</div>
+    <div class="u-hero-small-grid">${heroGames.map(game => `<button class="u-hero-small" type="button" data-preview-action="${esc(game.title)}" data-game-id="${game.id}">${image(game.cover,game.title,'u-hero-cover')}${game.id === 2718242 ? heroVideo(game.id,game.cover) : ''}<span class="u-hero-small-shade"></span><span class="game-card-badges">${renderWorkshopBadge(game, game.tag ? `<span class="u-hero-tag u-hero-tag-${game.tagType}">${game.tagType === 'heat' ? `<span class="u-hero-heat-icon">${image('768d5f91-5ea3-406f-b8f5-c5da964dbe70.svg')}</span>` : ''}<span>${game.tag}</span></span>` : '')}</span><span class="u-hero-small-content">${image(game.icon,'','u-small-game-icon')}<span class="u-hero-small-copy"><span class="u-hero-small-title">${esc(game.title)}</span><span class="u-hero-byline">${renderGameRating(game)}<span class="u-hero-category">${esc(game.category)}</span></span></span></span></button>`).join('')}</div>
   </section>`;
 }
 

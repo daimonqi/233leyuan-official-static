@@ -6,7 +6,7 @@ import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
 import { renderNewsFooter } from './home-news.js?v=1214-r25';
 import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1214-arc5';
 import { setupLandingCategories } from './landing-categories.js';
-import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1214-r25';
+import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1216-tags';
 import { renderTheme, renderCreators } from './sections-lower.js?v=arc5-income2';
 import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=arc5';
 import { setupNavigation } from './navigation.js?v=phone1';

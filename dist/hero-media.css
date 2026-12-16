@@ -36,6 +36,5 @@
 .u-hero-small-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:calc(4px * var(--hero-scale))}
 .u-hero-small-title{text-align:left;font-size:calc(15px * var(--hero-scale));line-height:calc(18px * var(--hero-scale));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .u-hero-byline{display:flex;align-items:center;gap:calc(8px * var(--hero-scale));height:calc(18px * var(--hero-scale));font-size:calc(12px * var(--hero-scale));line-height:calc(16px * var(--hero-scale));font-weight:400;color:#fff9;white-space:nowrap}
-.u-hero-byline>span:not(.game-card-rating):first-child,.u-hero-byline>.game-card-rating+span{color:#fffc;font-size:inherit;font-weight:600;max-width:calc(140px * var(--hero-scale));overflow:hidden;text-overflow:ellipsis}
-.u-hero-byline>span:last-child{color:#fffc;font-weight:600}
+.u-hero-category{min-width:0;color:#fffc;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.u-hero-video{display:none;transition:none}}

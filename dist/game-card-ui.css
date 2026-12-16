@@ -14,7 +14,7 @@
 /* Recommendation cards use the compact Figma rating variant (12/16, 18px row). */
 .u-hero .game-card-rating{gap:calc(2px * var(--hero-scale));height:calc(18px * var(--hero-scale));font-size:calc(12px * var(--hero-scale));line-height:calc(16px * var(--hero-scale));font-weight:400;color:#ff4d00;font-synthesis:none}
 .u-hero .game-card-star{width:calc(12px * var(--hero-scale));height:calc(12px * var(--hero-scale))}
-.u-hero .u-hero-copy p,.u-hero .u-hero-byline{align-items:baseline}
+.u-hero .u-hero-copy p,.u-hero .u-hero-byline,.u-hero .game-card-rating{align-items:center}
 .u-hero .game-card-rating>span:last-child{padding:0}
 .u-hero-copy p>.game-card-rating,.u-hero-byline>.game-card-rating{margin-right:0}
 .u-hero-main>.game-card-workshop{border-top-right-radius:12px}
