@@ -1,8 +1,8 @@
 html:has(#creator-income[open]){overflow:hidden}
 #creator-income{margin:auto;width:min(1184px,calc(100vw - 112px));max-width:none;max-height:92dvh;border:0;border-radius:12px;padding:0;background:white;box-shadow:0 2px 4px #0000000f,0 30px 30px #0000001f;color:#212121;overflow:visible}
 #creator-income::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(8px)}
-.income-content{position:relative;height:min(608px,92dvh);display:flex;align-items:center;gap:0;border-radius:inherit}
-.income-hero{width:33.784%;height:100%;object-fit:contain;border-radius:inherit;}
+.income-content{position:relative;height:min(608px,92dvh);display:flex;align-items:center;gap:0;border-radius:inherit;overflow:hidden}
+.income-hero{width:33.784%;height:100%;object-fit:contain}
 .income-close{
   position:absolute;
   left:calc(100% + 10px);
@@ -63,13 +63,11 @@ html:has(#creator-income[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  #creator-income[open]{animation:income-round .58s cubic-bezier(.32,.06,.26,1) backwards,income-scale .62s cubic-bezier(.22,1.12,.36,1) backwards,income-focus .26s ease-out backwards}
  #creator-income[open]::backdrop{animation:workshop-game-backdrop-in .24s ease both}
- #creator-income[open] .income-close{animation:income-close-in .7s .38s cubic-bezier(.22,1,.36,1) backwards}
  #creator-income[open].is-closing{animation:income-out .3s cubic-bezier(.36,0,.66,-.3) both}
  #creator-income[open].is-closing::backdrop{animation:workshop-game-backdrop-out .3s ease both}
  @keyframes income-round{from{border-radius:50%}}
  @keyframes income-scale{from{transform:scale(.7,.55)}}
  @keyframes income-focus{from{opacity:0;filter:blur(6px)}}
- @keyframes income-close-in{from{transform:scale(0)}}
  @keyframes income-out{65%{opacity:1;filter:blur(2px);border-radius:40%}to{transform:scale(.55,.3);opacity:0;filter:blur(8px);border-radius:50%}}
 }
 

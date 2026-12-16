@@ -49,7 +49,6 @@ export function setupIncomeDialog(button) {
   dialog.setAttribute('aria-label','收益榜 · 综合周榜 TOP10');
   dialog.innerHTML = `<div class="income-content">
     <img class="income-hero" src="./assets/workshop-dialog/income-hero.png" alt="收益榜，数据更新时间 2026.10.20 16:00:00">
-    <button class="income-close" type="button" aria-label="关闭收益榜" autofocus></button>
     <div class="income-table">
       <div class="income-label"><span>排名</span><span>游戏</span><span>周收益(元)</span></div>
       <ol tabindex="0" aria-label="游戏周收益排名">${weekly.map(([name,amount],i)=>{
@@ -58,7 +57,8 @@ export function setupIncomeDialog(button) {
           <div><strong>${name}</strong><small><span>周游玩 ${count}</span><span>日均活跃 ${count}</span></small></div>
           <em>${amount}</em></li>`;
       }).join('')}</ol><div class="income-hint" aria-hidden="true">向下滑动查看更多</div>
-    </div></div>`;
+    </div></div>
+    <button class="income-close" type="button" aria-label="关闭收益榜" autofocus></button>`;
   document.body.append(dialog);
   const list = dialog.querySelector('ol');
   function updateHint(){
