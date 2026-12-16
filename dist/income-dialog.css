@@ -83,18 +83,32 @@ html:has(#creator-income[open]){overflow:hidden}
   .income-content {
     display: block;
     height: auto;
-    --hero-height: min(68.533cqw, 300px);
+    --hero-height: min(68.8cqw, 300px);
     background: linear-gradient(#ffb899, #edf2f5) top / 100% var(--hero-height) no-repeat;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
   .income-hero, .income-hint { display: none }
-  .income-content::before {
+  /* Split the 375 × 258 artwork along the diagonal between tiles and trophy. */
+  .income-content::before, .income-content::after {
     content: "";
     display: block;
-    height: var(--hero-height);
-    background: url("./assets/workshop-dialog/income-mobile.png") center / contain no-repeat;
-    /* Exclude the embedded close glyph and let the header gradient show through. */
-    clip-path: polygon(0 0, 68% 0, 68% 20%, 100% 20%, 100% 100%, 0 100%);
+    width: min(100%, 436.0465px);
+    aspect-ratio: 375 / 258;
+    background: url("./assets/workshop-dialog/income-mobile.png") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .income-content::before {
+    margin-inline: auto;
+    mask-image: linear-gradient(120deg, transparent 31%, black 34%),
+                radial-gradient(ellipse 12% 15% at 93% 11%, transparent 45%, black 85%),
+                linear-gradient(90deg, transparent, black 12% 83%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .income-content::after {
+    position: absolute;
+    inset: 0 auto auto 0;
+    mask-image: linear-gradient(120deg, black 29%, transparent 33%);
   }
   .income-close { display: none }
   .income-table { margin: 0 10px; background: transparent; border-color: white }
