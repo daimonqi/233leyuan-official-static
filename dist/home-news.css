@@ -42,7 +42,6 @@
   line-height:16px;
   font-variant-ligatures:none;
 }
-.home-footer::before,
 .home-footer::after {
   content:"";
   position:absolute;
@@ -50,20 +49,9 @@
   z-index:-1;
   pointer-events:none;
 }
-.home-footer::before {
-  transform-origin:center bottom;
-  background:
-    radial-gradient(ellipse 22% 86% at -4% 100%,#ff8b16 0%,#ffb44699 39%,transparent 80%),
-    radial-gradient(ellipse 31% 15% at 82% 105%,#ffae3d,transparent 90%);
-}
-/* Figma 42559:359 — keep the dots round as the glow grows beneath them. */
 .home-footer::after {
   background:url('./assets/workshop-20261202/hub-dot.svg') 0 0 / 16px 16px repeat;
   opacity:.95;
-}
-@media(prefers-reduced-motion:no-preference){
-  .home-footer::before{transition:transform 1.15s cubic-bezier(.22,.7,.25,1),opacity .9s ease-out}
-  .home-footer.glow-pending::before{transform:scaleY(.24);opacity:.18;transition:none}
 }
 .home-footer .home-section{display:grid;gap:20px;padding-top:48px}
 .hf-brand{justify-self:start}

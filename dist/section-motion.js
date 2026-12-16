@@ -2,27 +2,6 @@
 import { waitForMotionReady } from './motion-ready.js';
 let previousCleanup;
 
-function setupFooterGlow(root, signal) {
-  const footer = root.ownerDocument.querySelector('.home-footer');
-  const legal = footer?.querySelector('.hf-legal');
-  if (!legal) return;
-
-  // Reveal near the page end, and rearm only after the whole footer leaves view.
-  footer.classList.add('glow-pending');
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.target === legal && entry.isIntersecting) footer.classList.remove('glow-pending');
-      if (entry.target === footer && !entry.isIntersecting) footer.classList.add('glow-pending');
-    }
-  });
-  observer.observe(footer);
-  observer.observe(legal);
-  signal.addEventListener('abort', () => {
-    observer.disconnect();
-    footer.classList.remove('glow-pending');
-  });
-}
-
 export function setupSectionMotion(root = document.querySelector('#main')) {
   previousCleanup?.();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce), (width < 834px)');
@@ -226,7 +205,6 @@ export function setupSectionMotion(root = document.querySelector('#main')) {
   }
 
   try {
-    setupFooterGlow(root, signal);
     add('.rank-desktop > h2,.rank-board-head');
     add('.rank-tab-bar,.rank-board > .rank-all', 'content');
     add('.landing-copy h1,.c-workshop-heading h2,.c-ai-heading h2,.l-creators-title h2,.c-footer-copy h2', 'characters');
