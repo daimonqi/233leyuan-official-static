@@ -307,6 +307,16 @@ import {workshopCards as creationGames} from './workshop-data.js';
 // Mobile creation shelf and template preview.
 const popularGrid = document.querySelector('#landing-game-grid');
 function syncCreationCard(){
+  popularGrid.querySelector('.phone-games-more')?.remove();
+  if(phone.matches){
+    const source=popularGrid.closest('#popular-categories').querySelector('.landing-games-more');
+    const link=source.cloneNode(true);
+    link.className='phone-games-more';
+    const label=document.createElement('span');
+    label.textContent='\u67e5\u770b\u66f4\u591a';
+    link.firstChild.replaceWith(label);
+    popularGrid.append(link);
+  }
   const card=popularGrid.querySelector('.u-popular-card');
   if(!card)return;
   const existing=card.querySelector('.phone-create-now');

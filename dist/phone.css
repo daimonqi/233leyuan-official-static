@@ -624,17 +624,19 @@ body.creator-home .home-footer:has(.phone-info) {
 /* 43278:66938 */
 #main .recommendation > .u-heading > img {display:none}
 #main .recommendation > .u-heading > .phone-recommend-arrow {display:block;width:12px;height:12px;flex:none}
-#main #landing-game-grid {
-  --creation-size:clamp(9px,var(--phone-card) / 18,13px);
-  --creation-line:calc(var(--creation-size) * 4 / 3);
-  --creation-height:calc(42px + 2 * var(--creation-line));
+#main #landing-game-grid .u-popular-copy h3 {font:600 13px/16px "PingFang SC","Microsoft YaHei",sans-serif;height:16px;margin:0}
+#main #landing-game-grid .u-popular-copy :is(p,.u-workshop-creator span,.phone-create-now) {font:400 10px/12px "PingFang SC","Microsoft YaHei",sans-serif}
+#main #landing-game-grid .u-popular-copy p {height:12px;margin:0}
+#main #landing-game-grid > .phone-games-more {
+  flex:0 0 32px;align-self:stretch;margin-right:8px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;padding:0;background:transparent;
+  color:#757575;font:400 12px/16px "PingFang SC","Microsoft YaHei",sans-serif;
+  text-decoration:none;scroll-snap-align:end;scroll-margin-right:8px;
 }
-#main #landing-game-grid>.u-popular-card {height:calc(var(--phone-card) * 93 / 162 + var(--creation-height))}
-#main #landing-game-grid .u-popular-copy {height:var(--creation-height);padding:8px;gap:2px}
-#main #landing-game-grid .u-popular-copy :is(h3,p,.u-workshop-creator span,.phone-create-now) {
-  font:500 var(--creation-size)/var(--creation-line) "PingFang SC","Microsoft YaHei",sans-serif;
+#main #landing-game-grid > .phone-games-more span {
+  display:block;width:1em;white-space:normal;word-break:break-all;text-align:center;
 }
-#main #landing-game-grid .u-popular-copy :is(h3,p) {height:var(--creation-line);min-height:0;margin:0}
+#main #landing-game-grid > .phone-games-more img {width:16px;height:16px;flex:none}
 #main #landing-game-grid .u-popular-copy:has(.phone-create-now) .u-workshop-creator {display:none}
 #main #landing-game-grid .phone-create-now {display:flex;align-self:flex-start;align-items:center;padding:0 8px;height:16px;margin-top:6px;border-radius:99px;background:#ffffff80;color:#212121;box-shadow:0 1px 5px #0001}
 
