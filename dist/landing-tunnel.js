@@ -131,8 +131,9 @@ function createRenderer(canvas, images) {
   const boundsLoc=uniform(composite,'uBounds'), hoverLoc=uniform(composite,'uHover');
   const lifts=new Map();
   const vertices = new Float32Array(SEGMENTS * 6 * 5);
-  let width = 0, height = 0, cardZoom = 1;
+  let width = 0, height = 0, cardZoom = 1, heightRatio = 1;
   function resize() {
+    heightRatio = parseFloat(getComputedStyle(canvas).getPropertyValue('--landing-height-ratio')) || 1;
     cardZoom = parseFloat(getComputedStyle(canvas).getPropertyValue('--landing-card-zoom')) || 1;
     const rect = canvas.getBoundingClientRect();
     const ratio = Math.min(devicePixelRatio || 1, 1.75);
@@ -180,7 +181,7 @@ function createRenderer(canvas, images) {
       if (appearance.presence === 0) continue;
       gl.uniform1f(locations.presence,appearance.presence);
       gl.uniform1f(locations.reveal,appearance.reveal);
-      const layout = galleryCard(center/PITCH);
+      const layout = galleryCard(center/PITCH, heightRatio);
       const origin = {x:layout.x/100,z:-10};
       const w=layout.width/100, h=layout.height/100;
       // Match the projected straight edges, including the varying height at each end.

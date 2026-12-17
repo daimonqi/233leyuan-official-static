@@ -28,11 +28,17 @@ export function setupLandingMotion() {
     const width=viewport.clientWidth;
     const scale=Math.max(.43,width/1920);
     viewport.style.setProperty('--arc-scale',String(scale));
-    // Keep the same focal scale for the CSS fallback and the live WebGL strip.
-    // Crop the outer angles on narrow screens, leaving three full covers at the original reference width.
-    if (matchMedia('(width >= 834px)').matches) {
-      viewport.style.setProperty('--landing-card-zoom',String((.8 + width / 9600) / scale));
-    } else viewport.style.removeProperty('--landing-card-zoom');
+    const desktop = matchMedia('(width >= 834px)').matches;
+    const compact = matchMedia('(width < 1440px)').matches;
+    const unit = compact ? 18.17 + innerWidth * .00246 : Math.min(19.2, Math.max(15, innerWidth / 100));
+    const coverHeight = compact ? unit * 6.6 : Math.min(132.48, Math.max(103.6, innerWidth * .069));
+    if (desktop) {
+      viewport.style.setProperty('--landing-card-zoom', String(unit / 19.2 / scale));
+      viewport.style.setProperty('--landing-height-ratio', String(coverHeight / (unit * 6.9)));
+    } else {
+      viewport.style.removeProperty('--landing-card-zoom');
+      viewport.style.removeProperty('--landing-height-ratio');
+    }
   };
   const observer=new ResizeObserver(resize); observer.observe(viewport); resize();
   const stopTunnel=setupTunnel(viewport);

@@ -1,15 +1,15 @@
 // Flat covers at 1920 design width, spaced 8px apart.
 export const landingGalleryGeometry = Object.freeze({width:354.45594618055556,pitch:369,radius:20});
-const frames = [[0,275],[288,285],[585.5,294],[945,409]];
-export function galleryCard(slot) {
-  const p = Math.abs(slot), i = Math.min(2,Math.floor(p));
-  const t = Math.min(1,p-i);
-  const [x,width] = frames[i].map((v,k)=>v+(frames[i+1][k]-v)*t);
-  const cx = Math.sign(slot)*(x+Math.max(0,p-3)*417);
-  // Sample only the two edges. Each cover is a single perspective plane.
-  const edge = dx => 150 + 200 * Math.pow(Math.min(1.2,Math.abs(cx+dx)/960),2);
-  const left=edge(-width/2), right=edge(width/2);
-  return {x:cx,width,height:(left+right)/2,left,right};
+// Project the two card edges using the test site's desktop dimensions.
+function edgeX(slot) {
+  const d = Math.abs(slot), outer = Math.max(0, d - 2.55);
+  return slot * (.124 + .0012 * d * d + .03 * outer * outer / Math.max(1, d));
+}
+export function galleryCard(slot, heightRatio = 1) {
+  const a = edgeX(slot - .48), b = edgeX(slot + .48);
+  const edgeHeight = x => 132.48 * heightRatio * (1 + 7.88 * x * x * (.55 + .9 * Math.abs(x)));
+  const left = edgeHeight(a), right = edgeHeight(b);
+  return {x:960*(a+b), width:1920*(b-a), height:(left+right)/2, left, right};
 }
 export const landingGames = [
   {

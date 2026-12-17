@@ -62,7 +62,7 @@
     height:auto;
     margin-bottom:-50px;
   }
-  .landing .landing-stage { transform:translate(-50%,-50%) scale(calc(var(--arc-scale) * var(--landing-card-zoom,1))); }
+  .landing .landing-stage { transform:translate(-50%,-50%) scale(calc(var(--arc-scale) * var(--landing-card-zoom,1))) scaleY(var(--landing-height-ratio,1)); }
   .landing .landing-tools { flex:none; }
   .creator-home .landing .landing-search-actions {
     width:calc(min(348px, var(--dock-search)) + 12px + var(--intro-action));
