@@ -352,7 +352,7 @@ body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-
 #main #daily .daily-dates .daily-trailer svg {width:16px;height:16px}
 
 .phone-gallery {cursor:grab;user-select:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
-.phone-gallery img {pointer-events:none;-webkit-user-drag:none;scroll-snap-stop:always}
+.phone-gallery img {pointer-events:none;-webkit-user-drag:none}
 .phone-gallery.dragging {cursor:grabbing;scroll-snap-type:none}
 .phone-dots.paused .active:before {animation-play-state:paused}
 
@@ -602,27 +602,34 @@ body.creator-home.header-search-docked .site-header .header-downloads button[dat
 body.creator-home .site-header .header-download-label {font-weight:400}
 
 
-/* 43278:77069 — the artwork scrolls with the document. */
-body.creator-home #main {padding-top:144px;background:url(./assets/header/phone-rays.jpg) center -54px / 100% 599px no-repeat}
-body.creator-home #main .landing {background:transparent;border-radius:0;padding-top:24px}
+/* Mobile header v2 */
+body.creator-home #main {padding-top:148px;background:white}
+body.creator-home #main .landing {background:transparent;border-radius:0;padding:0}
+body.creator-home .site-header .brand-area {gap:0;min-width:0;display:flex;align-items:center}
+.site-header #landing-title {
+  display:flex;align-items:center;gap:6px;white-space:nowrap;margin:0;padding:0;
+  font:700 clamp(13px,4.44vw,16px)/18px 'Alimama ShuHeiTi','PingFang SC',sans-serif;letter-spacing:0;color:#212121;
+}
+.site-header #landing-title::before {content:"";width:1px;transform:scaleX(.5);height:12px;background:#757575;margin:0 2px 0 8px}
+.site-header #landing-title span {transform:skewX(-7deg)}
 body.creator-home:not(.mobile-search-open) .site-header {
-  background:transparent;isolation:isolate;backdrop-filter:none;-webkit-backdrop-filter:none;
-  box-shadow:none;
+  isolation:isolate;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+  background:linear-gradient(#fdd6ce,#fce0da 42%,#fce9e5 76%,white);
 }
 body.creator-home:not(.mobile-search-open) .site-header::before {
   content:"";position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;
-  background:linear-gradient(#fff 44px,rgba(255,255,255,.96) 44px);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:inset 0 -1px rgba(33,33,33,.06);
-  opacity:0;transition:opacity 320ms ease-in-out;
+  background:white;opacity:var(--phone-white,0);transition:opacity 100ms linear;
 }
-body.creator-home.header-scrolled:not(.mobile-search-open) .site-header::before {opacity:1}
-body.creator-home .site-header .search-box {transition:background-color 320ms ease-in-out}
-body.creator-home:not(.header-scrolled) .site-header .search-box {background:white}
-@media(prefers-reduced-motion:reduce) {
-  body.creator-home:not(.mobile-search-open) .site-header::before,
-  body.creator-home .site-header .search-box {transition:none}
-}
+body.creator-home:not(.mobile-search-open) .site-header .header-search-dock .search-box {background:color-mix(in srgb,#f8f8f8 calc(var(--phone-white,0)*100%),white);transition:none}
+@media(prefers-reduced-motion:reduce){body.creator-home:not(.mobile-search-open) .site-header::before {transition:none}}
+#main .phone-gallery {margin-top:0}
+#main .landing-copy {height:42px;display:flex;align-items:center;justify-content:center}
+#main .landing-community {height:42px;margin:0;gap:8px;font-weight:400;white-space:nowrap;background:radial-gradient(ellipse at 50% 50%,#ff8c3d33,transparent 70%)}
+#main .landing-avatars img {width:28px;height:28px;border:2px solid white;box-shadow:0 3px 8px #9d46232b}
+@font-face {font-family:PhoneCount;src:url('./assets/fonts/oswald-semibold.ttf') format('truetype');font-weight:600;font-display:swap}
+#main .landing-community-count strong {font:600 18px/24px PhoneCount,sans-serif;color:#ff4d00;letter-spacing:0}
+#main .landing-community {width:calc(100vw - 24px);justify-content:center;padding-right:23px}
+#main .landing+.home-section {margin-top:12px}
 body.creator-home .site-header .header-downloads button[data-download-platform=app] {
   display:flex;align-items:center;justify-content:center;gap:0;
 }

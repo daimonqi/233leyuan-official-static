@@ -89,6 +89,11 @@ import { landingGames } from './landing-gallery.js?v=1214-arc5';
 const phone = matchMedia('(width < 834px)');
 const title = document.querySelector('#landing-title');
 const desktopTitle = title.innerHTML;
+const landingCopy = title.parentElement;
+const brandRow = document.querySelector('.site-header .brand-area');
+function updatePhoneTint(){
+  header.style.setProperty('--phone-white', Math.max(0, Math.min(1, window.scrollY / 132)));
+}
 const header = document.querySelector('.site-header');
 const tabs = document.createElement('nav');
 tabs.className = 'phone-tabs';
@@ -160,11 +165,14 @@ function applyPhone(){
   mobileData();
   if(phone.matches){
     header.append(tabs);
-    title.textContent='玩你所想 创你所玩';
+    title.innerHTML='<span>玩你所想</span><span>创你所玩</span>';
+    brandRow.append(title);
+    updatePhoneTint();
+    window.addEventListener('scroll',updatePhoneTint,{passive:true});
     if(download) download.textContent='下载APP';
     document.body.append(appLink);
     document.querySelector('.c-workshop-heading').append(rankEntry);
-    document.querySelector('.landing-copy').after(gallery,dots);
+    landingCopy.before(gallery,dots);
     if(!gallery.childElementCount){
       // Adjacent copies keep both neighbours visible through a wrap.
       for(const copy of [-1,0,1]) for(const game of landingGames){
@@ -183,6 +191,9 @@ function applyPhone(){
   }else if(tabs.isConnected){
     clearTimeout(countdown);
     tabs.remove(); gallery.remove(); dots.remove();
+    window.removeEventListener('scroll',updatePhoneTint);
+    header.style.removeProperty('--phone-white');
+    landingCopy.prepend(title);
     title.innerHTML=desktopTitle;
     appLink.remove();
     rankHome.append(rankEntry);
