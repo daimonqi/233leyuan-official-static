@@ -33,7 +33,7 @@ if (bones && !location.hash && !scrollY && !matchMedia('(prefers-reduced-motion:
   setTimeout(finish, 1100);
 }
 main.innerHTML = renderLanding() + section(`<div class="landing-directory" data-node-id="41373:9609">${renderLandingCategories()}${renderPopularCategories()}</div>`) +
-  `<div class="c-creation-hub" data-node-id="41927:33563">${renderCreators()}${renderWorkshop()}</div>` + section(`<div class="recommendation" data-node-id="41254:9274"><h2 class="u-heading"><span>为你推荐</span><img src="./assets/de8dd39c-dcc3-4282-b9d8-8665d34c91ce.svg" alt=""></h2>${renderHero()}</div>`) +
+  `<div class="c-creation-hub" data-node-id="41927:33563">${renderCreators()}${renderWorkshop()}</div>` + section(`<div class="recommendation" data-node-id="41254:9274"><h2 class="u-heading"><span>为你推荐</span><img src="./assets/de8dd39c-dcc3-4282-b9d8-8665d34c91ce.svg" alt=""><svg class="phone-recommend-arrow" aria-hidden="true" display="none" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.3333 1.83337L8.5 6.00002L4.3333 10.1667" stroke="#212121" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>${renderHero()}</div>`) +
   renderDaily() + section(renderTheme('friends')) + renderPosts() + section(renderDiscovery()) +
   section(renderTheme('story')) + section(renderRanks()) + section(renderTheme('brain')) +
   section(renderTheme('create')) + section(renderTheme('relax')) + renderNewsFooter();
