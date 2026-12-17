@@ -519,12 +519,14 @@ body.creator-home #sidebar #main-nav {
 }
 body.creator-home #sidebar #main-nav .nav-item {
   flex:0 0 36px;width:36px;height:44px;flex-direction:column;gap:0;padding:0;
+  border-radius:0;overflow:visible;
 }
 body.creator-home #sidebar #main-nav .nav-item .icon-slot {
   display:grid;place-items:center;flex:none;width:36px;height:36px;box-sizing:border-box;padding:0 4px 4px;
 }
 body.creator-home #sidebar #main-nav .nav-item .nav-label {
-  display:block!important;flex:none;width:36px;height:12px;margin:-4px 0 0;
+  display:block!important;flex:none;width:max-content;min-width:36px;max-width:none;height:12px;margin:-4px 0 0;
+  overflow:visible;border-radius:0;clip-path:none;text-overflow:clip;
   font:400 10px/12px "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;
   color:#212121;text-align:center;white-space:nowrap;opacity:1;transform:none;
 }
@@ -696,4 +698,23 @@ body.creator-home .home-footer:has(.phone-info) {
 }
 #main #rankings :is(.rank-tabs,.rank-line) {
   margin-inline:-11px;padding-inline:11px;scroll-padding-inline:11px;
+}
+
+/* Animate separately from the horizontal centering transform. */
+body.creator-home.sidebar-ready :is(.navigation-rail,.phone-open) {
+  transition:translate 310ms cubic-bezier(.22,.75,.22,1);
+}
+body.creator-home.sidebar-ready.phone-nav-away :is(.navigation-rail,.phone-open) {
+  transition:translate 260ms cubic-bezier(.32,0,.52,1);
+}
+body.creator-home.sidebar-ready.phone-nav-away .navigation-rail {
+  translate:0 calc(132px + env(safe-area-inset-bottom,0px));
+  pointer-events:none;
+}
+body.creator-home.sidebar-ready.phone-nav-away .phone-open {
+  /* Keep 12px above the device safe area, starting from 92px. */
+  translate:0 80px;
+}
+@media (prefers-reduced-motion:reduce) {
+  body.creator-home.sidebar-ready :is(.navigation-rail,.phone-open) {transition:none!important}
 }

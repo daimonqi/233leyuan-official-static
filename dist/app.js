@@ -430,3 +430,58 @@ function installTemplateCarousel(){
   document.addEventListener('visibilitychange',sync);
 }
 installTemplateCarousel();
+
+// Keep the two floating controls together while browsing the mobile feed.
+function installPhoneNavMotion() {
+  const rail = document.querySelector('.navigation-rail');
+  if (!rail) return;
+  const body = document.body;
+  const controls = [rail, appLink];
+  let anchor = 0;
+  let hidden = false;
+  let idleTimer;
+  function showNav(hide) {
+    if (!hide) clearTimeout(idleTimer);
+    if (hidden === hide) return;
+    hidden = hide;
+    body.classList.toggle('phone-nav-away', hide);
+    rail.inert = hide;
+  }
+  function scrollNav() {
+    const y = Math.max(0, window.scrollY);
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    if (y <= 64 || y >= end - 2 || body.matches('.mobile-search-open,:has(dialog[open])') ||
+        controls.some(el => el.matches(':focus-visible') || el.querySelector(':focus-visible'))) {
+      anchor = y;
+      showNav(false);
+      return;
+    }
+    if (hidden) anchor = Math.max(anchor, y);
+    else anchor = Math.min(anchor, y);
+    if ((!hidden && y - anchor >= 32) || (hidden && anchor - y >= 12)) {
+      showNav(!hidden);
+      anchor = y;
+    }
+    if (hidden) {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(reveal, 600);
+    }
+  }
+  function reveal() {
+    anchor = Math.max(0, window.scrollY);
+    showNav(false);
+  }
+  function keyboard(event) {
+    if (event.key === 'Tab') reveal();
+  }
+  function sync() {
+    reveal();
+    const listen = phone.matches ? 'addEventListener' : 'removeEventListener';
+    window[listen]('scroll', scrollNav, {passive:true});
+    window[listen]('keydown', keyboard);
+    window[listen]('pageshow', reveal);
+  }
+  phone.addEventListener('change', sync);
+  sync();
+}
+installPhoneNavMotion();
