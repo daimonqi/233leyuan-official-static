@@ -114,7 +114,7 @@ html:has(#creator-income[open]){overflow:hidden}
     mask-image: linear-gradient(120deg, black 29%, transparent 33%);
   }
   .income-close { inset: auto 12px calc(100% + 12px) auto; }
-  .income-table { margin: 0 10px; background: transparent; border-color: white }
+  .income-table { margin: 0 10px }
   .income-label { min-height: 36px; padding: 0 10px; grid-template-columns: 24px 1fr auto; gap: 10px; font-size: 12px }
   #creator-income ol { overflow: visible }
   #creator-income li {
@@ -123,7 +123,7 @@ html:has(#creator-income[open]){overflow:hidden}
     height: auto;
     gap: 10px;
     padding: 12px 10px;
-    background: #fffc;
+    background: transparent;
     border-radius: 0;
   }
   #creator-income li img { width: 36px; height: 36px }

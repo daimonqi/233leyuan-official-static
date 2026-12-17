@@ -39,6 +39,8 @@ main.innerHTML = renderLanding() + section(`<div class="landing-directory" data-
   section(renderTheme('create')) + section(renderTheme('relax')) + renderNewsFooter();
 setupDaily();
 setupRanks();
+const headingArrow = document.querySelector('.recommendation .phone-recommend-arrow');
+if (headingArrow) document.querySelector('#rankings h2 .u-heading')?.append(headingArrow.cloneNode(true));
 const backTop = document.querySelector('.home-back-top');
 function updateBackTop() {
   const hidden = window.scrollY < window.innerHeight;

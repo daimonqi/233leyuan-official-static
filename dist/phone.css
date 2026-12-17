@@ -655,7 +655,10 @@ body.creator-home .home-footer:has(.phone-info) {
 .phone-info .phone-contact span {display:block}
 
 /* 43278:66938 */
+#main #rankings h2 .u-heading {display:flex;align-items:center;gap:4px}
+#main #rankings h2 .u-heading > img,
 #main .recommendation > .u-heading > img {display:none}
+#main #rankings h2 .u-heading > .phone-recommend-arrow,
 #main .recommendation > .u-heading > .phone-recommend-arrow {display:block;width:12px;height:12px;flex:none}
 #main #landing-game-grid .u-popular-copy h3 {font:600 13px/16px "PingFang SC","Microsoft YaHei",sans-serif;height:16px;margin:0}
 #main #landing-game-grid .u-popular-copy :is(p,.u-workshop-creator span,.phone-create-now) {font:400 10px/12px "PingFang SC","Microsoft YaHei",sans-serif}
