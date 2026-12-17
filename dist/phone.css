@@ -28,7 +28,9 @@ body.creator-home #main {padding-top:142px;margin-top:0}
 .phone-dots .active {background:#111;width:24px}
 #main .landing-directory,#main #creators,#main #workshop {gap:12px;padding:0}
 #main .category-entry,#main .rank-tabs>* {height:24px;min-height:0;padding:0 12px;border-radius:18px;font-size:12px}
-#main :is(.landing-category-track,.landing-category-directory,.landing-category-window){height:24px;min-height:0;gap:8px}
+#main :is(.landing-category-track,.landing-category-directory,.landing-category-window){height:24px;min-height:0}
+#main :is(.landing-category-track,.landing-category-directory,.landing-category-window),
+#main #rankings .rank-tabs {gap:8px}
 #main :is(#landing-game-grid,.l-creator-follow-grid,.hn-grid){display:flex;grid-template-rows:none;gap:8px;overflow:auto;scrollbar-width:none;width:calc(100% + 12px);padding:0;scroll-snap-type:x proximity}
 #main #landing-game-grid>.u-popular-card {display:flex;flex-direction:column;align-items:stretch;gap:0;width:162px;flex:0 0 162px;height:163px;padding:0;scroll-snap-align:start;border-radius:12px;overflow:hidden}
 #landing-game-grid .u-popular-card .u-popular-cover {width:100%;max-width:none;height:93px;aspect-ratio:auto;border-radius:0;object-fit:cover}
@@ -160,7 +162,16 @@ body.creator-home .sidebar #main-nav .nav-item[aria-label="为你推荐"] {order
 #main .post-track {padding:0;gap:12px}
 #main .post-track>a {height:106px;margin:0}
 #main .post-track h3 {font-size:13px;line-height:18px}
-#main .rank-row .rank-number {left:-3px;top:-2px;font-size:21px;line-height:24px;width:40px;height:36px}
+#main #rankings .rank-row .rank-picture {overflow:visible;aspect-ratio:127/72;height:auto;border-radius:12px}
+#main #rankings .rank-picture > img {border-radius:inherit}
+#main #rankings .rank-number {left:-7.25px;top:-6.25px;width:37px;height:36px;background-size:100% 100%}
+#main #rankings .rank-row:nth-of-type(1) .rank-number {width:94px;height:87px;left:-3.685px;top:-2.021px}
+#main #rankings .rank-row:nth-of-type(5) .rank-number {left:-7px;top:-7px}
+#main #rankings .rank-row:nth-of-type(1) .rank-number {background-image:url("./assets/home-ranks/mobile-01.svg")}
+#main #rankings .rank-row:nth-of-type(2) .rank-number {background-image:url("./assets/home-ranks/mobile-02.svg")}
+#main #rankings .rank-row:nth-of-type(3) .rank-number {background-image:url("./assets/home-ranks/mobile-03.svg")}
+#main #rankings .rank-row:nth-of-type(4) .rank-number {background-image:url("./assets/home-ranks/mobile-04.svg")}
+#main #rankings .rank-row:nth-of-type(5) .rank-number {background-image:url("./assets/home-ranks/mobile-05.svg")}
 #main .rank-board {border:0;box-shadow:none;background:white}
 #main .rank-row-copy .rank-metrics {font-size:11px}
 #main .hn-grid .hn-card {display:grid;grid-template-rows:82px 36px 14px 14px;gap:5px;align-content:start;min-width:0}
@@ -361,11 +372,13 @@ body.creator-home .site-header::before {content:none}
   margin:0;padding:0;mask:none;overflow:auto hidden;
 }
 #main .landing-directory .landing-category-track .category-entry,
+#main #rankings .rank-tabs > *,
 #main .landing-directory .landing-category-more {
   flex:none;width:auto;min-width:0;padding:0 8px;gap:2px;
   font-size:12px;font-weight:400;line-height:16px;color:#757575;
   background:white;border:1px solid #e0e0e0;border-radius:24px;
 }
+#main #rankings .rank-tabs > [aria-pressed=true],
 #main .landing-directory .landing-category-track .category-entry[aria-selected=true] {
   color:#ff4d00;font-weight:700;background:#fff8f6;border-color:#ff4d00;
 }
@@ -439,6 +452,7 @@ body.creator-home #main {padding-top:142px}
 #main #creators {gap:0}
 #main #creators-title {height:18px}
 #main #workshop .c-workshop-heading {gap:4px}
+#main #workshop #c-workshop-title {font-family:inherit}
 #main :is(.u-popular-copy,.c-resource-card .c-resource-caption) {
   display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:8px;height:70px;flex:none;
 }
@@ -499,7 +513,7 @@ body.creator-home .home-footer {margin-top:12px}
 #main #discovery .u-discovery-stats {bottom:4px;left:8px;right:8px}
 #main #discovery .u-stat-group img {width:12px;height:12px}
 #main #discovery .game-card-title-row h3 {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0;line-height:16px}
-#main #rankings .rank-tabs>* {font-size:12px;line-height:16px;font-weight:400;padding-inline:8px}
+
 #main #rankings .rank-popularity {font-weight:600}
 #main #rankings .rank-number {font-weight:700;letter-spacing:0}
 #main #landing-game-grid .u-popular-copy .u-workshop-creator,#main #workshop .c-resource-caption .c-resource-byline {margin-top:6px}
