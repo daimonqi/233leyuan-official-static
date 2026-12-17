@@ -611,7 +611,7 @@ body.creator-home .site-header .brand-area {gap:0;min-width:0;display:flex;align
   font:700 clamp(13px,4.44vw,16px)/18px 'Alimama ShuHeiTi','PingFang SC',sans-serif;letter-spacing:0;color:#212121;
 }
 .site-header #landing-title::before {content:"";width:1px;transform:scaleX(.5);height:12px;background:#757575;margin:0 2px 0 8px}
-.site-header #landing-title span {transform:skewX(-7deg)}
+.site-header #landing-title span {transform:translateY(1px) skewX(-7deg)}
 body.creator-home:not(.mobile-search-open) .site-header {
   isolation:isolate;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
   background:linear-gradient(#fdd6ce,#fce0da 42%,#fce9e5 76%,white);
