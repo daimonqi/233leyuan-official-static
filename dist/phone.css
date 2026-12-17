@@ -266,6 +266,8 @@ body.creator-home {
   --phone-slide: min(84vw,460px);
   --phone-edge: calc((100vw + var(--phone-slide)) / 2);
   --phone-cols:2;
+  --game-column:calc(var(--phone-card) + .33333px);
+  --game-column-gap:8px;
   --phone-card:round(down,min(44vw - 3px, (var(--phone-edge) - 4px) / var(--phone-cols) - 8px),1px);
 }
 @media(width >= 480px){#main .hn-grid {--phone-card:round(down,calc((var(--phone-edge) - 4px) / 3 - 8px),1px)}}
@@ -308,7 +310,7 @@ body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-
 .phone-dots .active {background:#ddd;overflow:hidden}
 .phone-dots .active:before {content:"";display:block;height:100%;background:#111;border-radius:4px;transform-origin:left;animation:phone-countdown var(--duration) linear forwards}
 @keyframes phone-countdown {from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#main .home-posts .post-track>a {width:calc(var(--phone-edge) - 12px);flex:0 0 calc(var(--phone-edge) - 12px);gap:16px;padding:12px}
+#main .home-posts .post-track>a {box-sizing:border-box;width:calc(2 * var(--game-column) + var(--game-column-gap));flex:0 0 auto;gap:16px;padding:12px}
 #main .home-posts .post-track a>img {width:112px;height:80px;object-fit:cover}
 #main .home-posts .post-track h3 {font-size:13px;line-height:16px;min-height:32px}
 #main .home-posts .post-track :is(span,time) {font-size:10px;line-height:12px;margin-top:4px}
@@ -567,7 +569,7 @@ body.creator-home #sidebar #main-nav .nav-item[aria-current="page"] .nav-label {
 #main :is(#friends,#discovery) .home-shelf {overflow:visible;width:100%;min-width:0}
 #main :is(#friends-game-grid,#works-grid) {
   display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);
-  grid-auto-flow:column;grid-auto-columns:var(--phone-card);gap:12px 8px;
+  grid-auto-flow:column;grid-auto-columns:var(--game-column);gap:12px var(--game-column-gap);
   width:calc(100% + 24px);max-width:none;margin-inline:-12px;padding-inline:12px;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
   scroll-padding-inline:12px;scroll-snap-type:x proximity;touch-action:auto;user-select:none;
@@ -598,7 +600,7 @@ body.creator-home .phone-open:before {width:54.612px;height:11.5px}
 body.creator-home .phone-open:after {content:"";width:36px;height:16px;margin-left:2px;background:url("./assets/header/mobile-open.svg") center no-repeat}
 body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {height:28px!important;min-height:0!important}
 body.creator-home .site-header .header-download-label {font-weight:400}
-#main :is(#friends-game-grid,#works-grid) {grid-auto-columns:calc(var(--phone-card) + .33333px)}
+
 
 /* 43278:77069 — the artwork scrolls with the document. */
 body.creator-home #main {padding-top:144px;background:url(./assets/header/phone-rays.jpg) center -54px / 100% 599px no-repeat}
