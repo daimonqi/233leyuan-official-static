@@ -130,15 +130,19 @@
   .rank-edge-next,.rank-tabs-next { right:0; }
   .rank-metrics { flex-wrap:wrap;gap:4px; }
 }
+/* Figma 42039:74360: numeral overhang is part of the artwork. */
+.rank-desktop .rank-row .rank-picture { overflow:visible; }
 .rank-row .rank-number {
-  position:absolute;top:0;left:0;width:58px;height:52px;
-  padding-left:4px;color:white;letter-spacing:-2px;
-  font:italic 900 32px/34px Arial,sans-serif;
-  text-shadow:0 2px 6px #0003;pointer-events:none;
+  position:absolute;left:-7px;top:-4px;width:98px;height:89px;
+  pointer-events:none;
+  color:transparent;background:var(--place-art) no-repeat 0 0 / contain;
 }
-.rank-row:nth-child(-n+4) .rank-number {
-  background:linear-gradient(135deg,#ff4d00,#ff9700 46%,transparent 47%);
-}
+.rank-row:nth-of-type(1) { --place-art:url("./assets/home-ranks/place-1.svg?v=2"); }
+.rank-row:nth-of-type(2) { --place-art:url("./assets/home-ranks/place-2.svg?v=2"); }
+.rank-row:nth-of-type(3) { --place-art:url("./assets/home-ranks/place-3.svg?v=2"); }
+.rank-row:nth-of-type(4) { --place-art:url("./assets/home-ranks/place-4.svg?v=2"); }
+.rank-row:nth-of-type(5) { --place-art:url("./assets/home-ranks/place-5.svg?v=2"); }
+.rank-row .rank-recommended { border-top-right-radius:inherit; }
 .rank-board { cursor:pointer; }
 .rank-board .rank-board-head { width:100%;text-align:left;color:inherit;background:transparent;border:0; }
 .rank-board-head:focus-visible { outline:2px solid #ff4d00; }

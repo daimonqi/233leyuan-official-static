@@ -147,13 +147,20 @@ body.creator-home .sidebar #main-nav .nav-item[aria-label="为你推荐"] {order
 #main .home-daily:before {display:none}
 #main .l-game-meta .l-game-creator {order:2}
 #main .l-game-card {min-height:calc((100vw - 32px)*.28125 + 72px)}
-#main .home-posts {padding:0 12px;background:#fafafa}
+/* 43278:67774 — share the game shelves' start and trailing guide. */
+#main #player-posts {width:100%;margin:32px 0 0;padding:0;background:linear-gradient(#fafafa,#fff)}
+#main #player-posts > .home-section {width:calc(100% - 24px);margin:0 auto;padding:0}
+#main #player-posts #posts-heading {line-height:18px;justify-content:flex-start}
+#main #player-posts .post-track {gap:8px}
+#main #player-posts .post-track>a>div {min-width:0;flex:1}
+#main #player-posts .post-track span {gap:4px;height:16px;white-space:nowrap;overflow:hidden}
+#main #player-posts .post-track a>img {flex:none;border-radius:12px}
 #main #posts-heading {height:40px;display:flex;align-items:center}
 #main .home-posts .post-shell {margin:0}
 #main .post-track {padding:0;gap:12px}
 #main .post-track>a {height:106px;margin:0}
 #main .post-track h3 {font-size:13px;line-height:18px}
-#main .rank-row .rank-number {font-size:21px;line-height:24px;width:40px;height:36px}
+#main .rank-row .rank-number {left:-3px;top:-2px;font-size:21px;line-height:24px;width:40px;height:36px}
 #main .rank-board {border:0;box-shadow:none;background:white}
 #main .rank-row-copy .rank-metrics {font-size:11px}
 #main .hn-grid .hn-card {display:grid;grid-template-rows:82px 36px 14px 14px;gap:5px;align-content:start;min-width:0}
@@ -206,9 +213,17 @@ html:has(body.creator-home) {scroll-behavior:auto}
   #main .c-footer-actions a {width:112px}
   #main #workshop .l-creator-leaderboard-rank {padding:0 4px}
 }
-.site-header .header-search-dock .search-box .search-submit {order:-1;width:20px;height:20px}
-body.creator-home.header-search-docked .site-header .search-box {padding:0 10px;gap:6px}
-body.creator-home.header-search-docked .site-header .search-box input {padding:0;font-size:14px}
+/* Figma 43278:83045 — mobile header only */
+body.creator-home .site-header .header-search-dock .search-box .search-submit {
+  order:-1;flex:0 0 24px;width:24px;height:24px;padding:0;background:transparent;opacity:1;
+}
+body.creator-home .site-header .header-search-dock .search-box .search-submit img {display:none}
+body.creator-home .site-header .header-search-dock .search-box .search-submit::before {
+  content:"";display:block;width:24px;height:24px;flex:none;
+  background:url("./assets/header/phone-search.svg") center/24px 24px no-repeat;
+}
+body.creator-home .site-header .header-search-dock .search-box {padding:0 10px 0 8px;gap:2px}
+body.creator-home .site-header .header-search-dock .search-box input {padding:0;font-size:14px;line-height:20px}
 body.creator-home.header-search-docked .site-header .header-create-dock .landing-create {width:80px;gap:2px}
 body.creator-home.header-search-docked .site-header .landing-create img {width:14px;height:14px}
 #main #creators .l-leaderboard-card[data-creator-source="42822:116990"] {--works:url('./assets/header/phone-cat.png')}
@@ -282,7 +297,7 @@ body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-
 .phone-dots .active {background:#ddd;overflow:hidden}
 .phone-dots .active:before {content:"";display:block;height:100%;background:#111;border-radius:4px;transform-origin:left;animation:phone-countdown var(--duration) linear forwards}
 @keyframes phone-countdown {from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#main .home-posts .post-track>a {width:calc(100vw - 47px);flex:0 0 calc(100vw - 47px);gap:16px;padding:12px}
+#main .home-posts .post-track>a {width:calc(var(--phone-edge) - 12px);flex:0 0 calc(var(--phone-edge) - 12px);gap:16px;padding:12px}
 #main .home-posts .post-track a>img {width:112px;height:80px;object-fit:cover}
 #main .home-posts .post-track h3 {font-size:13px;line-height:16px;min-height:32px}
 #main .home-posts .post-track :is(span,time) {font-size:10px;line-height:12px;margin-top:4px}
