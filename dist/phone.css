@@ -614,12 +614,21 @@ body.creator-home .home-footer:has(.phone-info) {
 .phone-info .phone-contact span {display:block}
 
 /* 43278:66938 */
-#main #landing-game-grid>.u-popular-card {height:calc(var(--phone-card) * 93 / 162 + 66px)}
-#main #landing-game-grid .u-popular-copy {height:66px;padding:8px;gap:2px}
-#main #landing-game-grid .u-popular-copy :is(h3,p,.u-workshop-creator span,.phone-create-now) {
-  font:500 9px/12px "PingFang SC","Microsoft YaHei",sans-serif;
+#main .recommendation > .u-heading > img {
+  content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.3333 1.83337L8.5 6.00002L4.3333 10.1667' fill='none' stroke='%23212121' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  width:12px;height:12px;flex:none;
 }
-#main #landing-game-grid .u-popular-copy :is(h3,p) {height:12px;min-height:0;margin:0}
+#main #landing-game-grid {
+  --creation-size:clamp(9px,var(--phone-card) / 18,13px);
+  --creation-line:calc(var(--creation-size) * 4 / 3);
+  --creation-height:calc(42px + 2 * var(--creation-line));
+}
+#main #landing-game-grid>.u-popular-card {height:calc(var(--phone-card) * 93 / 162 + var(--creation-height))}
+#main #landing-game-grid .u-popular-copy {height:var(--creation-height);padding:8px;gap:2px}
+#main #landing-game-grid .u-popular-copy :is(h3,p,.u-workshop-creator span,.phone-create-now) {
+  font:500 var(--creation-size)/var(--creation-line) "PingFang SC","Microsoft YaHei",sans-serif;
+}
+#main #landing-game-grid .u-popular-copy :is(h3,p) {height:var(--creation-line);min-height:0;margin:0}
 #main #landing-game-grid .u-popular-copy:has(.phone-create-now) .u-workshop-creator {display:none}
 #main #landing-game-grid .phone-create-now {display:flex;align-self:flex-start;align-items:center;padding:0 8px;height:16px;margin-top:6px;border-radius:99px;background:#ffffff80;color:#212121;box-shadow:0 1px 5px #0001}
 
