@@ -108,3 +108,6 @@
   .l-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .l-category-card{padding-inline:14px}
 }
+
+#friends-game-grid :is(.l-game-creator,.l-meta-separator){display:none}
+#friends-game-grid .l-game-meta{min-height:0;height:auto}

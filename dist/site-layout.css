@@ -157,9 +157,9 @@ body.creator-home{--landing-height:612px}
   transition:scale .6s var(--header-button-bounce),color .08s ease-out,background-color .18s ease-out,box-shadow .18s ease-out;
 }
 @media (hover:hover) and (pointer:fine){
-  .creator-home .site-header :is(.header-downloads button,.user-entry,.header-create-dock .landing-create):hover{scale:1.04}
+  .creator-home .site-header :is(.user-entry,.header-create-dock .landing-create):hover{scale:1.04}
 }
-.creator-home .site-header :is(.header-downloads button,.user-entry,.header-create-dock .landing-create):focus-visible{scale:1.04}
+.creator-home .site-header :is(.user-entry,.header-create-dock .landing-create):focus-visible{scale:1.04}
 .creator-home .site-header :is(.header-downloads button,.user-entry,.header-create-dock .landing-create):active{
   scale:.96;
   transform:none;
@@ -226,4 +226,9 @@ body.creator-home{--landing-height:612px}
   .creator-home #main-nav {
     grid-template-rows: repeat(3, 47px 46px 47px) 36px;
   }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .creator-home .site-header .header-downloads button > span{transition:translate .6s var(--header-button-bounce)}
+  .creator-home .site-header .header-downloads button:hover > span{translate:0 -1px}
 }

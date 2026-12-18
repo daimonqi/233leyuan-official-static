@@ -22,10 +22,6 @@
     gap:16px;
     width:calc(min(348px, var(--dock-search)) + 16px + var(--intro-action));
   }
-  .creator-home .landing .search-box,.creator-home .leyuan-search-panel.is-centered .search-box {
-    padding-inline:18px 10px;
-    --search-stroke:conic-gradient(from 90deg,#ffc05b,#ff4d00 14% 58%,#ffc05b 72%,#ff918e 86%,#ff9968 94%,#ffc05b);
-  }
   .creator-home .landing .search-box input::placeholder { color:var(--text-secondary); }
 
   .creator-home .landing-directory .u-popular-card,
@@ -66,8 +62,6 @@
   .creator-home .c-footer-template a { background:var(--home-action); }
 }
 @media (width >= 1440px) {
-  .creator-home .site-header .header-downloads.download-actions button { height:40px;padding-inline:12px; }
-  .creator-home .site-header .header-downloads button[data-download-platform="pc"] { gap:8px; }
   .creator-home .l-leaderboard-works img:only-child { width:48px;height:48px; }
   .creator-home .l-leaderboard-works img:not(:only-child),.creator-home .l-leaderboard-works[data-covers="4"]::after { width:38px;height:38px; }
   .creator-home .landing-category-directory .landing-category-create { width:90px;min-width:90px;padding-inline:10px; }
@@ -201,7 +195,7 @@
 .creator-home .creator-group-edge:disabled { visibility:hidden;pointer-events:none; }
 
 /* Desktop header and primary actions */
-.creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{height:36px;gap:2px}
+.creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{height:36px;padding:0 8px;gap:2px;font-size:14px;line-height:20px}
 @media (834px <= width < 1280px){
  .creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{width:36px;padding:0;gap:0}
 }
@@ -222,7 +216,7 @@
 }
 
 @media (834px <= width < 1280px){
- body.creator-home .site-header .header-actions .header-downloads.download-actions{display:flex;gap:4px}
+ body.creator-home .site-header .header-actions .header-downloads.download-actions{display:flex;gap:8px}
  body.creator-home .site-header .header-actions .header-downloads.download-actions button[data-download-platform]{display:flex;align-items:center;justify-content:center;border-radius:50%;min-width:36px}
  body.creator-home .site-header .header-download-label{display:none}
 }

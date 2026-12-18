@@ -421,16 +421,14 @@ body.creator-home .site-header::before {content:none}
 #main #friends .l-game-picture {aspect-ratio:172/96;border-radius:12px;border:0;height:auto}
 #main #friends .l-game-category {height:100%;padding:0 8px 4px;align-items:flex-end;font-size:11px;line-height:16px;font-weight:400;background:linear-gradient(transparent 55%,rgba(0,0,0,.72))}
 #main #friends .l-game-category-label {font:inherit;background:none;padding:0;border-radius:0}
-#main #friends .l-game-copy {height:56px;gap:2px}
+#main #friends .l-game-copy {height:auto;gap:2px}
 #main #friends .game-card-title-row {height:18px;gap:8px}
 #main #friends .game-card-title-row h3 {font-size:13px;line-height:18px;white-space:nowrap;display:block}
 #main #friends .game-card-rating {font-size:12px;line-height:16px}
-#main #friends .l-game-meta {display:flex;flex-flow:column nowrap;align-items:flex-start;justify-content:flex-start;gap:8px;height:36px;min-height:0}
-#main #friends .l-game-meta p,#main #friends .l-game-creator span {margin:0;line-height:12px;font-size:10px;font-weight:400;color:#757575}
-#main #friends .l-game-meta p {order:0;flex:0 0 12px;width:100%}
+#main #friends .l-game-meta {height:auto;min-height:0}
+#main #friends .l-game-meta p {margin:0;line-height:12px;font-size:10px;font-weight:400;color:#757575}
+#main #friends .l-game-meta p {flex:1;width:100%}
 #main #friends .l-meta-separator {display:none}
-#main #friends .l-game-creator {display:flex;align-items:center;gap:4px;flex:0 0 16px;height:16px;min-height:0}
-#main #friends .l-game-creator img {width:16px;height:16px}
 
 
 
@@ -626,9 +624,13 @@ body.creator-home:not(.mobile-search-open) .site-header .header-search-dock .sea
 #main .landing-copy {height:42px;display:flex;align-items:center;justify-content:center}
 #main .landing-community {height:42px;margin:0;gap:8px;font-weight:400;white-space:nowrap;background:radial-gradient(ellipse at 50% 50%,#ff8c3d33,transparent 70%)}
 #main .landing-avatars img {width:28px;height:28px;border:2px solid white;box-shadow:0 3px 8px #9d46232b}
-@font-face {font-family:PhoneCount;src:url('https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1y9ogUE.ttf') format('truetype');font-weight:600;font-display:swap}
-#main .landing-community-count strong {font:600 18px/24px PhoneCount,sans-serif;color:#ff4d00;letter-spacing:0}
-#main .landing-community {width:calc(100vw - 24px);justify-content:center;padding-right:23px}
+@font-face {font-family:PhoneCount;src:url('https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/inter-latin-900-normal.woff2') format('woff2');font-weight:900;font-display:swap}
+#main .landing-community-count strong {font:900 clamp(15px,5.07vw,19px)/24px PhoneCount,sans-serif;font-variant-numeric:normal;color:#ff4d00;letter-spacing:0}
+#main .landing-community {width:calc(100vw - 24px);justify-content:center;gap:clamp(4px,calc(8vw - 21px),8px)}
+#main .landing-community::before,#main .landing-community::after {
+  content:"";flex:0 0 15px;height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 18'%3E%3Cpath fill='%23ffba16' d='M9 0Q9 6 15 7Q9 8 9 14Q8 8 3 7Q8 6 9 0M3 11L4 14L6 15L4 16L3 18L2 16L0 15L2 14Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
 #main .landing+.home-section {margin-top:12px}
 body.creator-home .site-header .header-downloads button[data-download-platform=app] {
   display:flex;align-items:center;justify-content:center;gap:0;
