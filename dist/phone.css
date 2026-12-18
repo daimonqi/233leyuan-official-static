@@ -247,7 +247,7 @@ body.creator-home.header-search-docked .site-header .landing-create img {width:1
 body.creator-home .sidebar #main-nav .nav-item[aria-label="为你推荐"] .icon-slot {background:url('./assets/header/phone-more.png') center 2px/28px no-repeat}
 body.creator-home .sidebar #main-nav .nav-item[aria-label="为你推荐"] .icon-slot>* {display:none}
 .phone-open {display:flex;align-items:center;justify-content:center;gap:2px}
-.phone-open:before {content:'';width:55px;height:12px;background:url('./assets/header/phone-wordmark.png') center/contain no-repeat}
+
 #main .rank-desktop {gap:8px}
 #main .rank-row-copy {height:72px}
 #main .home-news h2 {height:40px;margin:0;display:flex;align-items:center}
@@ -300,7 +300,7 @@ body.creator-home.header-search-docked .site-header .header-create-dock .landing
 #main #workshop .l-creator-leaderboard-rank > *,
 .site-header .header-create-dock .landing-create > * {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
 body.creator-home .phone-open {
-  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom,0px));
   z-index:30;margin:0;background:var(--home-brand);color:white;font-weight:600;line-height:16px;padding:0 12px;cursor:pointer;
 }
 body.mobile-search-open .phone-open,body:has(dialog[open]) .phone-open {display:none}
@@ -587,7 +587,7 @@ body.creator-home #sidebar #main-nav .nav-item[aria-current="page"] .nav-label {
 #main #workshop .l-creator-leaderboard-rank span {position:static;clip-path:none;width:auto;height:auto;line-height:16px;color:white}
 body.creator-home .site-header .brand {width:78px;height:40px;background:url(./assets/header/mobile-brand.svg) center/78px auto no-repeat}
 body.creator-home .site-header .brand img {display:none}
-body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {width:72px}
+body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {width:79px}
 body.creator-home.header-search-docked .site-header .header-create-dock .landing-create {
   width:58px;height:32px;min-width:58px;display:flex;align-items:center;justify-content:center;
   background:white;border:1px solid #ddd;gap:4px;font-size:0;
@@ -596,9 +596,9 @@ body.creator-home .site-header .header-create-dock .landing-create:before {conte
 body.creator-home .site-header .header-create-dock .landing-create:after {content:'创作';font:600 12px/16px "PingFang SC",sans-serif;color:#212121}
 body.creator-home .phone-open {width:117px;white-space:nowrap}
 .phone-dots .active {width:36px}
-body.creator-home .phone-open {width:116.612px;font-size:0;gap:0;padding:0}
-body.creator-home .phone-open:before {width:54.612px;height:11.5px}
-body.creator-home .phone-open:after {content:"";width:36px;height:16px;margin-left:2px;background:url("./assets/header/mobile-open.svg") center no-repeat}
+body.creator-home .phone-open {width:146px;height:36px;font-size:0;gap:0;padding:0;background:transparent url(./assets/header/phone-open-3x.png) center/contain no-repeat}
+
+
 body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {height:28px!important;min-height:0!important}
 body.creator-home .site-header .header-download-label {font-weight:400}
 
@@ -636,11 +636,10 @@ body.creator-home:not(.mobile-search-open) .site-header .header-search-dock .sea
 }
 #main .landing+.home-section {margin-top:12px}
 body.creator-home .site-header .header-downloads button[data-download-platform=app] {
-  display:flex;align-items:center;justify-content:center;gap:0;
+  display:flex;align-items:center;justify-content:center;gap:0;width:79px;background:#ff7210;
 }
 body.creator-home .site-header [data-download-platform=app] .header-download-label {
-  display:block;width:48px;height:16px;overflow:hidden;text-indent:-999px;
-  background:url(./assets/header/mobile-download-label.svg) center no-repeat;
+  display:block;width:auto;height:16px;font:600 11px/16px "PingFang SC",sans-serif;white-space:nowrap;color:#fff;
 }
 /* 43912:85171 */
 body.creator-home .home-footer:has(.phone-info) {
@@ -758,8 +757,8 @@ body.creator-home.sidebar-ready.phone-nav-away .navigation-rail {
   pointer-events:none;
 }
 body.creator-home.sidebar-ready.phone-nav-away .phone-open {
-  /* Keep 12px above the device safe area, starting from 92px. */
-  translate:0 80px;
+  /* Keep 12px above the device safe area, starting from 98px. */
+  translate:0 86px;
 }
 @media (prefers-reduced-motion:reduce) {
   body.creator-home.sidebar-ready :is(.navigation-rail,.phone-open) {transition:none!important}

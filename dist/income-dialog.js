@@ -42,12 +42,64 @@ const weekly = [
   ]
 ];
 
+function setupSheet(dialog) {
+  const mobile = matchMedia('(width < 834px)');
+  const content = dialog.querySelector('.income-content');
+  let drag;
+  function settle(expanded) {
+    drag = null;
+    dialog.classList.toggle('is-expanded', expanded);
+    dialog.classList.remove('is-dragging');
+    dialog.style.removeProperty('--drag-height');
+    if (!expanded) content.scrollTop = 0;
+  }
+  content.addEventListener('pointerdown', e => {
+    if (!mobile.matches || !e.isPrimary || e.button !== 0 || content.scrollTop > 0) return;
+    const expanded = dialog.classList.contains('is-expanded');
+    if (expanded && e.pointerType !== 'mouse' && !e.target.closest('.income-drag-zone')) return;
+    const max = parseFloat(getComputedStyle(dialog).maxHeight);
+    drag = {id:e.pointerId, y:e.clientY, start:dialog.offsetHeight, max,
+      min:Math.min(max, window.innerHeight * .75), expanded};
+    content.setPointerCapture(e.pointerId);
+  });
+  content.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    const dy = drag.y - e.clientY;
+    if (Math.abs(dy) < 3 && !drag.moved) return;
+    drag.moved = true;
+    dialog.classList.add('is-dragging');
+    const height = Math.max(drag.min, Math.min(drag.max, drag.start + dy));
+    dialog.style.setProperty('--drag-height', height + 'px');
+  });
+  content.addEventListener('pointerup', e => {
+    if (drag?.id !== e.pointerId) return;
+    const dy = drag.y - e.clientY;
+    const threshold = Math.min(32, (drag.max - drag.min) / 3);
+    settle(Math.abs(dy) > threshold ? dy > 0 : drag.expanded);
+  });
+  content.addEventListener('lostpointercapture', e => {
+    if (drag?.id === e.pointerId) settle(drag.expanded);
+  });
+  content.addEventListener('wheel', e => {
+    if (!mobile.matches || dialog.classList.contains('is-expanded') || e.deltaY <= 0 || e.ctrlKey) return;
+    e.preventDefault();
+    settle(true);
+  }, {passive:false});
+  dialog.addEventListener('keydown', e => {
+    if (mobile.matches && ['ArrowDown','PageDown','End',' '].includes(e.key) && e.target.tagName !== 'BUTTON') settle(true);
+  });
+  const reset = () => settle(false);
+  mobile.addEventListener('change', reset);
+  dialog.addEventListener('close', reset);
+  return () => mobile.removeEventListener('change', reset);
+}
+
 export function setupIncomeDialog(button) {
   if (!button) return () => {};
   const dialog = document.createElement('dialog');
   dialog.id = 'creator-income';
   dialog.setAttribute('aria-label','收益榜 · 综合周榜 TOP10');
-  dialog.innerHTML = `<div class="income-content">
+  dialog.innerHTML = `<div class="income-content"><div class="income-drag-zone" aria-hidden="true"></div>
     <img class="income-hero" src="./assets/workshop-dialog/income-hero.png" alt="收益榜，数据更新时间 2026.10.20 16:00:00">
     <div class="income-table">
       <div class="income-label"><span>排名</span><span>游戏</span><span>周收益(元)</span></div>
@@ -58,8 +110,9 @@ export function setupIncomeDialog(button) {
           <em>${amount}</em></li>`;
       }).join('')}</ol><div class="income-hint" aria-hidden="true">向下滑动查看更多</div>
     </div></div>
-    <button class="income-close" type="button" aria-label="关闭收益榜" autofocus></button>`;
+    <button class="income-close" type="button" aria-label="关闭收益榜" autofocus><span></span></button>`;
   document.body.append(dialog);
+  const disposeSheet = setupSheet(dialog);
   const list = dialog.querySelector('ol');
   function updateHint(){
     list.nextElementSibling.hidden = list.scrollTop > 0 || list.scrollHeight <= list.clientHeight;
@@ -89,6 +142,6 @@ export function setupIncomeDialog(button) {
   return ()=>{
     button.removeEventListener('click',open);
     dialog.close();
-    observer.disconnect(); dialog.remove();
+    disposeSheet(); observer.disconnect(); dialog.remove();
   };
 }

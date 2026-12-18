@@ -4,6 +4,7 @@ html:has(#creator-income[open]){overflow:hidden}
 .income-content{position:relative;height:min(608px,92dvh);display:flex;align-items:center;gap:0;border-radius:inherit;overflow:hidden}
 .income-hero{align-self:flex-start;flex:none;width:calc(100% * 400 / 1184);height:auto;max-height:100%;object-fit:contain;object-position:center top}
 @media (width >= 834px){
+ .income-drag-zone {display:none}
  #creator-income{width:min(1184px,100vw - 112px,92dvh * 1184 / 608)}
  .income-content{width:100%;height:auto;aspect-ratio:1184 / 608;min-height:0}
  .income-table{min-height:0}
@@ -70,7 +71,10 @@ html:has(#creator-income[open]){overflow:hidden}
   #creator-income {
     margin: auto auto 0;
     width: 100%;
-    height: min(664px, 82dvh, 100dvh - 64px - env(safe-area-inset-top, 0px));
+    --sheet-limit: calc(100dvh - max(52px, env(safe-area-inset-top, 0px)));
+    max-height: var(--sheet-limit);
+    height: var(--drag-height, 75dvh);
+    transition: height .26s cubic-bezier(.22,1,.36,1);
     background: #edf2f5;
     border-radius: 18px 18px 0 0;
     overflow: visible;
@@ -86,24 +90,25 @@ html:has(#creator-income[open]){overflow:hidden}
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    --hero-height: min(68.8cqw, 300px);
+    --hero-height: min(68.66667cqw, 300px);
     background: linear-gradient(#ffb899, #edf2f5) top / 100% var(--hero-height) no-repeat local;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
   .income-hero, .income-hint { display: none }
-  /* Split the 375 × 258 artwork along the diagonal between tiles and trophy. */
+  /* Split the 750 × 515 artwork along the diagonal between tiles and trophy. */
   .income-content::before, .income-content::after {
     content: "";
     display: block;
-    width: min(100%, 436.0465px);
-    aspect-ratio: 375 / 258;
-    background: url("./assets/workshop-dialog/income-mobile.png") center / 100% 100% no-repeat;
+    width: min(100%, 436.8932px);
+    aspect-ratio: 750 / 515;
+    /* Exclude the grey final pixel row and its resampling fringe. */
+    clip-path: inset(0 0 2px);
+    background: url("./assets/workshop-dialog/income-sheet-2x.png") center / 100% 100% no-repeat;
     pointer-events: none;
   }
   .income-content::before {
     margin-inline: auto;
     mask-image: linear-gradient(120deg, transparent 31%, black 34%),
-                radial-gradient(ellipse 12% 15% at 93% 11%, transparent 45%, black 85%),
                 linear-gradient(90deg, transparent, black 12% 83%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
@@ -113,7 +118,19 @@ html:has(#creator-income[open]){overflow:hidden}
     inset: 0 auto auto 0;
     mask-image: linear-gradient(120deg, black 29%, transparent 33%);
   }
-  .income-close { inset: auto 12px calc(100% + 12px) auto; }
+  #creator-income.is-expanded { height: var(--drag-height, var(--sheet-limit)) }
+  #creator-income.is-dragging { transition:none; user-select:none }
+  #creator-income:not(.is-expanded) .income-content { touch-action:pan-x pinch-zoom; overflow:hidden }
+  .income-drag-zone { position:absolute; inset:0 0 auto; height:var(--hero-height); touch-action:pan-x pinch-zoom; cursor:grab; z-index:1 }
+  #creator-income.is-dragging .income-drag-zone { cursor:grabbing }
+  #creator-income .income-close {
+    inset:12px 12px auto auto; width:28px; height:28px; z-index:2;
+    background:rgba(255,255,255,.8); box-shadow:0 2px 10px #0001;
+  }
+  .income-close:before,.income-close:after { left:8px; top:13.3px; width:12px; height:1.4px; border-radius:1px }
+  .income-close span { position:absolute; inset:-8px; border-radius:50% }
+  #creator-income li:hover img { translate:none; box-shadow:none }
+  @media (prefers-reduced-motion: reduce) { #creator-income { transition:none } }
   .income-table { margin: 0 10px }
   .income-label { min-height: 36px; padding: 0 10px; grid-template-columns: 24px 1fr auto; gap: 10px; font-size: 12px }
   #creator-income ol { overflow: visible }

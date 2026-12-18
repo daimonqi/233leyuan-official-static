@@ -1,4 +1,4 @@
-import { setupIncomeDialog } from './income-dialog.js?v=4';
+import { setupIncomeDialog } from './income-dialog.js?v=sheet1';
 const SPEED = 24;
 const DRAG_THRESHOLD = 5;
 const modulo = (value, length) => ((value % length) + length) % length;

@@ -16,7 +16,7 @@ import { setupInteractions } from './interactions.js?v=arc3';
 import { setupSectionMotion } from './section-motion.js?v=phone2';
 import { setupPageScrollbar } from './page-scrollbar.js';
 import { setupGameGridMotion } from './game-grid-motion.js?v=phone2';
-import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30-income4';
+import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30-sheet1';
 
 const section = content => `<div class="home-section">${content}</div>`;
 const main = document.querySelector('#main');
@@ -167,7 +167,7 @@ function applyPhone(){
     brandRow.append(title);
     updatePhoneTint();
     window.addEventListener('scroll',updatePhoneTint,{passive:true});
-    if(download) download.textContent='下载APP';
+    if(download) download.textContent='下载 App';
     document.body.append(appLink);
     document.querySelector('.c-workshop-heading').append(rankEntry);
     landingCopy.before(gallery,dots);
