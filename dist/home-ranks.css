@@ -57,7 +57,7 @@
 .rank-tab-bar:has(.rank-tabs-prev:not(:disabled)) .rank-tabs { --rank-tab-start: transparent; }
 .rank-tab-bar:has(.rank-tabs-next:not(:disabled)) .rank-tabs { --rank-tab-end: transparent; }
 .rank-tabs [aria-pressed="true"] {
-  color: #ff4d00;
+  color: var(--home-brand);
   border-color: currentColor;
   background: #fff8f6;
 }
@@ -353,7 +353,7 @@
   #rank-panel .rank-picture:hover { transform: none; }
 }
 .rank-badge { position: absolute; left: -25px; top: -40px; overflow: visible; pointer-events: none; }
-.rank-score { display: flex; align-items: center; color: #ff7210; }
+.rank-score { display: flex; align-items: center; color: var(--home-brand); }
 .rank-stars { display: inline-flex; align-items: center; gap: 8px; }
 .rank-stars img { width: 14.667px; height: 14.667px; object-fit: contain; }
 .rank-score-value { font: 400 16px/22px 'TBMCYXT', sans-serif; }

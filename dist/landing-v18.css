@@ -9,7 +9,7 @@
 .landing-copy{margin-bottom:-50px}
 .landing-community{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;height:28px;color:#212121;font-size:18px;line-height:24px}
 .landing-community-count{display:flex;align-items:center;gap:4px}
-.landing-community strong{font-weight:600;color:#212121}
+.landing-community strong{font-weight:600;color:var(--home-brand)}
 .landing-community-count strong{display:inline-flex;align-items:center;font-variant-numeric:tabular-nums}
 .landing-number-reels{display:inline-flex;align-items:center;height:var(--number-row-height,24px)}
 .landing-number-digit{display:block;width:1ch;height:var(--number-row-height,24px);overflow:hidden;flex:none}

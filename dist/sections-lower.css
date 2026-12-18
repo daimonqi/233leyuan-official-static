@@ -18,6 +18,7 @@
 .l-game-meta{display:flex;align-items:center;gap:4px;min-width:0;min-height:24px;overflow:hidden;color:#757575;font-size:var(--home-meta);font-weight:400;line-height:16px}
 .l-game-creator{display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto}
 .l-game-creator>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#friends-game-grid .l-game-avatar{width:16px;height:16px}
 .l-game-avatar{display:block;width:24px;height:24px;flex:none;object-fit:cover;border-radius:50%}
 .l-meta-separator{flex:none}
 .l-game-meta>p{flex:none;max-width:100%}
@@ -108,6 +109,3 @@
   .l-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .l-category-card{padding-inline:14px}
 }
-
-#friends-game-grid :is(.l-game-creator,.l-meta-separator){display:none}
-#friends-game-grid .l-game-meta{min-height:0;height:auto}

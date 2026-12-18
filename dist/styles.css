@@ -1,4 +1,4 @@
-:root{--sidebar-width:240px;--header-brand-width:240px;--header-height:64px;--header-gap:64px;--text-primary:#212121;--text-secondary:#757575;--text-tertiary:#bdbdbd;--brand-primary:#ff5c00;--surface:#fff;--surface-low:#f5f5f5;--chrome-bg:#fff;--separator:#eee;--separator-strong:#e0e0e0;--section-gap:56px;--card-gap:24px}
+:root{--home-brand:#ff7210;--sidebar-width:240px;--header-brand-width:240px;--header-height:64px;--header-gap:64px;--text-primary:#212121;--text-secondary:#757575;--text-tertiary:#bdbdbd;--brand-primary:#ff5c00;--surface:#fff;--surface-low:#f5f5f5;--chrome-bg:#fff;--separator:#eee;--separator-strong:#e0e0e0;--section-gap:56px;--card-gap:24px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--surface);color:var(--text-primary);font-family:'PingFang SC',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}

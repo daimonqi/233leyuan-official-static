@@ -1,6 +1,6 @@
 .game-card-title-row{display:flex;align-items:center;gap:8px;min-width:0;min-height:18px;width:100%}
 .game-card-title-row>h3{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.game-card-rating{display:inline-flex;align-items:baseline;gap:2px;flex:none;height:18px;color:#ff4d00;font-family:TBMCYXT,sans-serif;font-size:12px;font-weight:400;line-height:16px;white-space:nowrap;font-synthesis:none}
+.game-card-rating{display:inline-flex;align-items:baseline;gap:2px;flex:none;height:18px;color:var(--home-brand);font-family:TBMCYXT,sans-serif;font-size:12px;font-weight:400;line-height:16px;white-space:nowrap;font-synthesis:none}
 .game-card-rating>.game-card-star{align-self:center}
 .game-card-star{display:block;flex:none;width:12px;height:12px;background:currentColor;mask:url('./assets/5784a42c-70f3-410d-be57-02e463795024.svg') center/contain no-repeat}
 .game-card-workshop{position:absolute;top:0;right:0;z-index:2;display:flex;align-items:center;gap:2px;box-sizing:border-box;width:76px;height:24px;padding:4px 8px 4px 4px;border-radius:0 0 0 8px;background:#ff4d00 url('./assets/category-tabs/workshop-badge-background.svg') center/100% 100% no-repeat;color:#fff;font-family:'PingFang SC',sans-serif;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;pointer-events:none}
@@ -12,7 +12,7 @@
 .u-discovery-card .game-card-title-row{margin-top:4px}
 .u-discovery-card .game-card-title-row>h3{margin:0}
 /* Recommendation cards use the compact Figma rating variant (12/16, 18px row). */
-.u-hero .game-card-rating{gap:calc(2px * var(--hero-scale));height:calc(18px * var(--hero-scale));font-size:calc(12px * var(--hero-scale));line-height:calc(16px * var(--hero-scale));font-weight:400;color:#ff4d00;font-synthesis:none}
+.u-hero .game-card-rating{gap:calc(2px * var(--hero-scale));height:calc(18px * var(--hero-scale));font-size:calc(12px * var(--hero-scale));line-height:calc(16px * var(--hero-scale));font-weight:400;color:var(--home-brand);font-synthesis:none}
 .u-hero .game-card-star{width:calc(12px * var(--hero-scale));height:calc(12px * var(--hero-scale))}
 .u-hero .u-hero-copy p,.u-hero .u-hero-byline,.u-hero .game-card-rating{align-items:center}
 .u-hero .game-card-rating>span:last-child{padding:0}

@@ -8,7 +8,7 @@ body.creator-home .site-header .search-box {width:100%;height:32px;min-height:0;
 body.creator-home .header-create-dock .landing-create {height:28px;width:80px;padding:0;gap:2px;border:1px solid #ddd;color:#111;background:white;font-size:12px;border-radius:16px}
 .header-create-dock img {width:14px;filter:brightness(0)}
 body.creator-home .header-user-actions,.site-header .download-icon {display:none}
-body.creator-home .header-downloads button[data-download-platform=app] {height:28px;width:84px;background:#ff5000;color:white;border-radius:20px;padding:0;font-size:12px}
+body.creator-home .header-downloads button[data-download-platform=app] {height:28px;width:84px;background:var(--home-brand);color:white;border-radius:20px;padding:0;font-size:12px}
 .phone-tabs {display:flex;grid-column:1/-1;overflow:auto;gap:20px;scrollbar-width:none}
 .phone-tabs a {display:flex;align-items:center;color:#212121;text-decoration:none;white-space:nowrap;flex:none;height:44px;font:inherit;font-size:16px;padding:0;background:none;border:0;position:relative}
 .phone-tabs .active {font-weight:bold}
@@ -124,7 +124,7 @@ body.creator-home.header-search-docked .header-create-dock .landing-create {heig
 .home-footer :is(.hf-details,.hf-details *,.hf-legal,.hf-legal *) {font-size:10px;line-height:16px}
 .home-footer .hf-official {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .home-footer .hf-official a {font-size:11px}
-.phone-open {display:block;margin:16px auto 0;width:105px;height:28px;background:#ff5000;color:white;border:0;border-radius:20px;font-size:12px}
+.phone-open {display:block;margin:16px auto 0;width:105px;height:28px;background:var(--home-brand);color:white;border:0;border-radius:20px;font-size:12px}
 body.creator-home .navigation-rail,body.creator-home.sidebar-collapsed .navigation-rail {width:calc(100% - 40px);max-width:none;height:56px}
 body.creator-home .sidebar #main-nav .nav-item:not([aria-label="首页"],[aria-label="在线玩"],[aria-label="找游戏"],[aria-label="为你推荐"]){display:none}
 body.creator-home .sidebar #main-nav .nav-item[aria-label="为你推荐"] {order:4}
@@ -301,7 +301,7 @@ body.creator-home.header-search-docked .site-header .header-create-dock .landing
 .site-header .header-create-dock .landing-create > * {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
 body.creator-home .phone-open {
   position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));
-  z-index:30;margin:0;background:#ff4d00;color:white;font-weight:600;line-height:16px;padding:0 12px;cursor:pointer;
+  z-index:30;margin:0;background:var(--home-brand);color:white;font-weight:600;line-height:16px;padding:0 12px;cursor:pointer;
 }
 body.mobile-search-open .phone-open,body:has(dialog[open]) .phone-open {display:none}
 body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
@@ -382,7 +382,7 @@ body.creator-home .site-header::before {content:none}
 }
 #main #rankings .rank-tabs > [aria-pressed=true],
 #main .landing-directory .landing-category-track .category-entry[aria-selected=true] {
-  color:#ff4d00;font-weight:700;background:#fff8f6;border-color:#ff4d00;
+  color:var(--home-brand);font-weight:700;background:#fff8f6;border-color:currentColor;
 }
 #main .landing-directory .landing-category-create .landing-category-icon {
   width:25px;height:10px;flex:none;mask:url('./assets/header/phone-233.svg') center/contain no-repeat;background:currentColor;
@@ -425,9 +425,11 @@ body.creator-home .site-header::before {content:none}
 #main #friends .game-card-title-row {height:18px;gap:8px}
 #main #friends .game-card-title-row h3 {font-size:13px;line-height:18px;white-space:nowrap;display:block}
 #main #friends .game-card-rating {font-size:12px;line-height:16px}
-#main #friends .l-game-meta {height:auto;min-height:0}
+#main #friends .l-game-meta {height:auto;min-height:16px;flex-flow:row nowrap;align-items:center;gap:4px}
+#main #friends .l-game-creator {order:0;width:16px;flex:none}
+#main #friends .l-game-creator>span {display:none}
 #main #friends .l-game-meta p {margin:0;line-height:12px;font-size:10px;font-weight:400;color:#757575}
-#main #friends .l-game-meta p {flex:1;width:100%}
+#main #friends .l-game-meta p {flex:1;min-width:0;width:auto;white-space:normal;overflow-wrap:anywhere}
 #main #friends .l-meta-separator {display:none}
 
 
@@ -577,9 +579,10 @@ body.creator-home #sidebar #main-nav .nav-item[aria-current="page"] .nav-label {
 #main #friends .l-more-row,#main #friends .theme-description,#main #discovery .u-heading img {display:none!important}
 #main #friends .l-game-picture {aspect-ratio:162.333/97}
 #main #discovery .u-discovery-cover {aspect-ratio:16/9}
-#main #friends .l-game-grid .l-game-card,#main #discovery .u-discovery-card {padding:0 0 8px}
+#main #friends .l-game-grid .l-game-card {padding:0 0 4px}
+#main #discovery .u-discovery-card {padding:0 0 8px}
 #main #workshop .c-resource-art:after {content:none}
-#main #workshop .l-creator-leaderboard-rank {width:70px;background:#ff4d00;color:white;justify-content:center;font-size:12px;font-weight:400}
+#main #workshop .l-creator-leaderboard-rank {width:70px;background:var(--home-brand);color:white;justify-content:center;font-size:12px;font-weight:400}
 #main #workshop .l-creator-leaderboard-rank:before {content:'';width:16px;height:16px;background:url(./assets/header/mobile-rank.svg) center/contain no-repeat}
 #main #workshop .l-creator-leaderboard-rank span {position:static;clip-path:none;width:auto;height:auto;line-height:16px;color:white}
 body.creator-home .site-header .brand {width:78px;height:40px;background:url(./assets/header/mobile-brand.svg) center/78px auto no-repeat}
@@ -625,7 +628,7 @@ body.creator-home:not(.mobile-search-open) .site-header .header-search-dock .sea
 #main .landing-community {height:42px;margin:0;gap:8px;font-weight:400;white-space:nowrap;background:radial-gradient(ellipse at 50% 50%,#ff8c3d33,transparent 70%)}
 #main .landing-avatars img {width:28px;height:28px;border:2px solid white;box-shadow:0 3px 8px #9d46232b}
 @font-face {font-family:PhoneCount;src:url('https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/inter-latin-900-normal.woff2') format('woff2');font-weight:900;font-display:swap}
-#main .landing-community-count strong {font:900 clamp(15px,5.07vw,19px)/24px PhoneCount,sans-serif;font-variant-numeric:normal;color:#ff4d00;letter-spacing:0}
+#main .landing-community-count strong {font:900 clamp(15px,5.07vw,19px)/24px PhoneCount,sans-serif;font-variant-numeric:normal;color:var(--home-brand);letter-spacing:0}
 #main .landing-community {width:calc(100vw - 24px);justify-content:center;gap:clamp(4px,calc(8vw - 21px),8px)}
 #main .landing-community::before,#main .landing-community::after {
   content:"";flex:0 0 15px;height:18px;

@@ -1,6 +1,6 @@
 /* The paint gutters preserve hover shadows without changing row height. */
 .creator-home .landing-categories.landing-category-directory {
-  --category-selected-border:#ff4d00;--category-selected-ink:#ff4d00;--category-selected-bg:#fff8f6;
+  --category-selected-border:var(--home-brand);--category-selected-ink:var(--home-brand);--category-selected-bg:#fff8f6;
   position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
   width:100%;max-width:1552px;min-width:0;height:42px;gap:8px;
 }
