@@ -347,7 +347,7 @@ body.creator-home .home-footer {padding-bottom:calc(140px + env(safe-area-inset-
 }
 #main #daily .daily-date-track button {flex:0 0 calc(var(--step) - 4px)}
 
-#main #daily .daily-date-track button[aria-current=date] {background:#ff4d00;color:white;font-weight:600}
+#main #daily .daily-date-track button[aria-current=date] {background:var(--home-brand);color:white;font-weight:600}
 
 #main #daily .daily-dates .daily-trailer svg {width:16px;height:16px}
 

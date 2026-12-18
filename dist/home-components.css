@@ -52,7 +52,7 @@
   .creator-home .c-workshop .c-resource-card { background-color:#f5f5f5; }
   .creator-home .c-resource-create { background:#ffffff4d;color:#090909;font-size:14px; }
   .creator-home .daily-dates,.creator-home .hn-more { background:#ffffff4d;backdrop-filter:blur(16px); }
-  .creator-home .daily-dates button[aria-current="date"] { background:var(--home-action); }
+  .creator-home .daily-dates button[aria-current="date"] { background:var(--home-brand); }
   .creator-home .daily-item { border:1px solid #eee; }
   .creator-home .daily-info b { color:#212121; }
   .creator-home .home-news .hn-more { font-size:14px;font-weight:500; }

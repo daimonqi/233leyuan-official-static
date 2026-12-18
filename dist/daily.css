@@ -346,7 +346,7 @@
   color: var(--text-primary);
 }
 .daily-dates :is(a,button):hover { background: var(--surface-low); }
-.daily-dates button[aria-current="date"] { background: linear-gradient(115deg,#ff4d00 55%,#ff9500); color: white; font-weight:600; }
+.daily-dates button[aria-current="date"] { background: var(--home-brand); color: white; font-weight:600; }
 .daily-dates [data-shift] svg { transform: translateX(-1px); }
 .daily-dates [data-shift="-1"] { transform: rotate(180deg); }
 .home-daily > .daily-toast {
