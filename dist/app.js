@@ -1,4 +1,3 @@
-import { initDiscoveryLayout } from './home-discovery-v25.js';
 import { initHeaderLayout } from './home-header-v25.js?v=1216c';
 import { renderDaily, setupDaily } from './daily.js?v=1216-calendar-free2';
 import { renderPosts } from './home-posts.js?v=1207b';
@@ -6,7 +5,7 @@ import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
 import { renderNewsFooter } from './home-news.js?v=1216-templates';
 import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1216-hover';
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
-import { renderHero, renderPopularCategories, renderDiscovery } from './sections-upper.js?v=1216-more';
+import { renderHero, renderPopularCategories } from './sections-upper.js?v=1216-more';
 import { renderTheme, renderCreators } from './sections-lower.js?v=1216-desc';
 import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=arc5';
 import { setupNavigation } from './navigation.js?v=1216c';
@@ -34,7 +33,7 @@ if (bones && !location.hash && !scrollY && !matchMedia('(prefers-reduced-motion:
 }
 main.innerHTML = renderLanding() + section(`<div class="landing-directory" data-node-id="41373:9609">${renderLandingCategories()}${renderPopularCategories()}</div>`) +
   `<div class="c-creation-hub" data-node-id="41927:33563">${renderCreators()}${renderWorkshop()}</div>` + section(`<div class="recommendation" data-node-id="41254:9274"><h2 class="u-heading"><span>为你推荐</span><img src="./assets/de8dd39c-dcc3-4282-b9d8-8665d34c91ce.svg" alt=""><svg class="phone-recommend-arrow" aria-hidden="true" display="none" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.3333 1.83337L8.5 6.00002L4.3333 10.1667" stroke="#212121" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>${renderHero()}</div>`) +
-  renderDaily() + section(renderTheme('friends')) + renderPosts() + section(renderDiscovery()) +
+  renderDaily() + section(renderTheme('friends')) + renderPosts() +
   section(renderTheme('story')) + section(renderRanks()) + section(renderTheme('brain')) +
   section(renderTheme('create')) + section(renderTheme('relax')) + renderNewsFooter();
 setupDaily();
@@ -64,7 +63,6 @@ main.querySelectorAll('#creators .l-leaderboard-card').forEach(card=>card.datase
 setupCreatorCarousel(main);
 setupInteractions();
 setupLandingCategories();
-initDiscoveryLayout();
 setupSectionMotion(main);
 setupGameGridMotion(main);
 setupPageScrollbar();
