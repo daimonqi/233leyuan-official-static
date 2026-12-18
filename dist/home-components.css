@@ -205,7 +205,7 @@
 }
 .creator-home .landing .landing-create:is(:hover,:focus-visible){--create-fill:#222}
 .creator-home .recommendation .u-hero .u-play-main{
- border-radius:999px;background:#ff4d00;box-shadow:none;backdrop-filter:none;
+ border-radius:999px;background:var(--home-brand);box-shadow:none;backdrop-filter:none;
 }
 .u-play-main .u-play-flare{display:none}
 .creator-home .landing-directory .landing-games-more{

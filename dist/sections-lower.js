@@ -14,7 +14,7 @@ const coverStyle = game => `style="--l-cover-fit:${game.coverFit || 'cover'};--l
 function gameCard(game, categoryPill = false) {
   const author = game.creator;
   return `<article class="l-game-card${author ? ' l-game-has-creator' : ''}" data-node-id="${esc(game.node)}"${identity(game)}>
-    <div class="l-game-picture">${image(game.cover, 'l-game-cover', game.title, coverStyle(game))}${renderWorkshopBadge(game)}<div class="l-game-category">${categoryPill ? `<span class="l-game-category-label">${esc(game.category)}</span>` : esc(game.category)}</div></div>
+    <div class="l-game-picture">${image(game.cover, 'l-game-cover', game.title, coverStyle(game))}${renderWorkshopBadge(game)}<div class="l-game-category">${categoryPill ? `<span class="l-game-category-label">${String(game.category ?? '').split(' · ').map(tag => '<span class="l-game-tag">' + esc(tag) + '</span>').join(' · ')}</span>` : esc(game.category)}</div></div>
     <div class="l-game-info"><div class="l-game-copy">
       <div class="game-card-title-row"><h3 title="${esc(game.title)}">${esc(game.title)}</h3>${renderGameRating(game)}</div>
       <div class="l-game-meta">${author ? `<span class="l-game-creator">${image(author.avatar, 'l-game-avatar')}<span title="${esc(author.name)}">${esc(author.name)}</span></span><span class="l-meta-separator" aria-hidden="true">·</span>` : ''}<p title="${esc(game.meta)}">${esc(game.meta)}</p></div>

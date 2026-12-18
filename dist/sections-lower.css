@@ -109,3 +109,7 @@
   .l-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .l-category-card{padding-inline:14px}
 }
+
+@media (min-width:834px) and (hover:hover) and (pointer:fine) {
+  #friends-game-grid .l-game-tag:hover {color:var(--home-brand)}
+}
