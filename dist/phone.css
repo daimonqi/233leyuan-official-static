@@ -288,7 +288,7 @@ body.creator-home {
 #main .hn-grid {gap:8px}
 #main .hn-grid .hn-card {grid-template-rows:auto 36px 14px 14px;height:auto}
 #main .hn-grid .hn-card img {width:100%;height:auto;aspect-ratio:16/9}
-body.creator-home.header-search-docked .site-header .header-create-dock {flex:0 0 58px;width:58px;height:32px}
+body.creator-home.header-search-docked .site-header .header-create-dock {flex:0 0 54px;width:54px;height:32px}
 body.creator-home.header-search-docked .site-header .header-create-dock .landing-create {
   display:flex;width:84px;min-width:84px;height:29px;padding:0;border:0;box-shadow:none;
   background:transparent url('./assets/header/phone-create.svg') center/contain no-repeat;
@@ -589,11 +589,17 @@ body.creator-home .site-header .brand {width:78px;height:40px;background:url(./a
 body.creator-home .site-header .brand img {display:none}
 body.creator-home.header-search-docked .site-header .header-downloads button[data-download-platform=app] {width:79px}
 body.creator-home.header-search-docked .site-header .header-create-dock .landing-create {
-  width:58px;height:32px;min-width:58px;display:flex;align-items:center;justify-content:center;
-  background:white;border:1px solid #ddd;gap:4px;font-size:0;
+  position:relative;box-sizing:border-box;width:54px;height:32px;min-width:54px;
+  display:flex;align-items:center;justify-content:center;gap:0;font-size:0;
+  background:rgb(255 255 255 / .9);border:1px solid #e0e0e0;border-radius:44px;
 }
-body.creator-home .site-header .header-create-dock .landing-create:before {content:'';width:12px;height:12px;background:url(./assets/header/mobile-plus.svg) center/contain no-repeat}
-body.creator-home .site-header .header-create-dock .landing-create:after {content:'创作';font:600 12px/16px "PingFang SC",sans-serif;color:#212121}
+body.creator-home .site-header .header-create-dock .landing-create:before {
+  content:'';position:absolute;left:37px;top:4px;width:8px;height:8px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2238%205%208%208%22%3E%3Cpath%20d%3D%22M41.5327%206.22714C41.6962%205.79771%2042.3038%205.79771%2042.4673%206.22714L43.0233%207.68736C43.0741%207.82067%2043.1793%207.92595%2043.3126%207.97671L44.7729%208.53273C45.2023%208.69625%2045.2023%209.30375%2044.7729%209.46727L43.3126%2010.0233C43.1793%2010.0741%2043.0741%2010.1793%2043.0233%2010.3126L42.4673%2011.7729C42.3038%2012.2023%2041.6962%2012.2023%2041.5327%2011.7729L40.9767%2010.3126C40.9259%2010.1793%2040.8207%2010.0741%2040.6874%2010.0233L39.2271%209.46727C38.7977%209.30375%2038.7977%208.69625%2039.2271%208.53273L40.6874%207.97671C40.8207%207.92595%2040.9259%207.82067%2040.9767%207.68736L41.5327%206.22714Z%22%20fill%3D%22%23212121%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+}
+body.creator-home .site-header .header-create-dock .landing-create:after {
+  content:'创作';font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;color:#212121;letter-spacing:0;
+}
 body.creator-home .phone-open {width:117px;white-space:nowrap}
 .phone-dots .active {width:36px}
 body.creator-home .phone-open {width:146px;height:36px;font-size:0;gap:0;padding:0;background:transparent url(./assets/header/phone-open-3x.png) center/contain no-repeat}
