@@ -118,16 +118,20 @@
 
   .creator-home .home-posts { padding-block:24px; }
   .home-posts .post-shell {
-    width:calc(50% + 50cqw - 24px);
-    --shadow-right:24px;
-    --shadow-left:12px;
+    width:100cqw;
+    margin-inline:calc(50% - 50cqw);
+    --shadow-right:0px;
+    --shadow-left:0px;
+    --post-inset:calc((100cqw - var(--home-content-width)) / 2);
     margin-top:var(--home-title-gap);
     display:flow-root;
   }
   .home-posts .post-viewport {
-    scroll-padding-inline:var(--shadow-left) var(--shadow-right);
+    scroll-padding-inline:var(--post-inset) 24px;
   }
-  .home-posts .post-track { gap:var(--home-col-gap); padding-block:24px; }
+  .home-posts .post-track { gap:var(--home-col-gap); padding:24px 24px 24px var(--post-inset); }
+  .home-posts .post-shell .daily-edge[data-step="-1"] { left:calc(var(--post-inset) + 12px); }
+  .home-posts .post-shell .daily-edge[data-step="1"] { right:36px; }
   .home-posts .post-track > a {
     width:min(358px, (var(--home-content-width) + var(--home-col-gap)) / var(--post-cols) - var(--home-col-gap));
     flex-basis:auto;
