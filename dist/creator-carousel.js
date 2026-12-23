@@ -45,6 +45,27 @@ function setup(viewport) {
   const on = (target, type, handler, options = {}) => target.addEventListener(type, handler, { ...options, signal });
   // Posts have a finite first and last page. Only the pointer handling is shared.
   const postEdges = isPosts ? viewport.parentElement.querySelectorAll('.daily-edge') : [];
+  if (isPosts) {
+    const panel = viewport.parentElement;
+    const obstacles = document.querySelectorAll('#main-nav, .sidebar-toggle');
+    function placePrevious() {
+      if (narrow.matches || !panel.matches(':hover, :focus-within')) return;
+      const rect = panel.getBoundingClientRect();
+      const y = rect.top + rect.height / 2;
+      let left = 12;
+      for (const obstacle of obstacles) {
+        const box = obstacle.getBoundingClientRect();
+        if (box.width && box.bottom > y - 24 && box.top < y + 24 && box.left < rect.left + 60)
+          left = Math.max(left, box.right - rect.left + 12);
+      }
+      panel.style.setProperty('--post-prev-left', left + 'px');
+    }
+    on(panel, 'pointerenter', placePrevious);
+    on(panel, 'focusin', placePrevious);
+    on(window, 'scroll', placePrevious, {passive:true});
+    on(window, 'resize', placePrevious);
+    for (const obstacle of obstacles) on(obstacle, 'transitionend', placePrevious);
+  }
   function updatePostEdges() {
     const max = viewport.scrollWidth - viewport.clientWidth;
     for (const edge of postEdges) {
