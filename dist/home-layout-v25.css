@@ -118,25 +118,24 @@
 
   .creator-home .home-posts { padding-block:24px; }
   .home-posts .post-shell {
-    width:100%;
-    --shadow-right:var(--home-peek);
+    width:calc(50% + 50cqw - 24px);
+    --shadow-right:24px;
     --shadow-left:12px;
     margin-top:var(--home-title-gap);
     display:flow-root;
   }
   .home-posts .post-viewport {
     scroll-padding-inline:var(--shadow-left) var(--shadow-right);
-    mask-image:none;
   }
   .home-posts .post-track { gap:var(--home-col-gap); padding-block:24px; }
   .home-posts .post-track > a {
-    width:calc((var(--home-content-width) + var(--home-col-gap)) / var(--post-cols) - var(--home-col-gap));
+    width:min(358px, (var(--home-content-width) + var(--home-col-gap)) / var(--post-cols) - var(--home-col-gap));
     flex-basis:auto;
     gap:12px;
     padding:16px clamp(14px, 1.25vw, 24px);
   }
   .home-posts .post-track > a > div { min-width:0; }
-  .home-posts .post-track a > img { width:min(38%,112px); height:auto; aspect-ratio:16/9; flex:none; }
+  .home-posts .post-track a > img { width:min(38%,112px); height:auto; aspect-ratio:112/80; flex:none; }
   .home-posts .post-track a span { white-space:nowrap; overflow:hidden; }
 }
 @media (width < 834px) {

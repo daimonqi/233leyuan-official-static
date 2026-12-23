@@ -85,7 +85,6 @@
   .creator-home .home-news .hn-card p { margin-block:6px; }
   .creator-home .rank-desktop .rank-board { min-height:849px; }
   .creator-home .home-posts .post-track { gap:12px; }
-  .creator-home .home-posts .post-track > a { width:358px; }
 }
 @media (width >= 834px) { .creator-home .site-header .header-downloads.download-actions button::before { background:var(--home-brand); } }
 
