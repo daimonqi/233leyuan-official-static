@@ -35,11 +35,11 @@
   <link rel="stylesheet" href="./game-card-hover.css?v=1207-daily-hover">
   <link rel="stylesheet" href="./game-card-ui.css?v=1218-brand1">
   <link rel="stylesheet" href="./responsive.css?v=1214-r25">
-  <link rel="stylesheet" href="./home-layout-v25.css?v=pcInset184">
+  <link rel="stylesheet" href="./home-layout-v25.css?v=postsEdge1">
   <link rel="stylesheet" href="./home-header-v25.css?v=hero566a">
   <link rel="stylesheet" href="./home-discovery-v25.css?v=1214-r25-bones">
   <link rel="stylesheet" href="./home-creators-v25.css?v=1214-r30">
-  <link rel="stylesheet" href="./home-components.css?v=workshop-overlay">
+  <link rel="stylesheet" href="./home-components.css?v=workshop-gap8-postsEdge1">
   <link rel="stylesheet" href="./phone.css?v=slogan3" media="(width < 834px)">
   <link rel="stylesheet" href="./home-bones.css?v=4">
   <link rel="stylesheet" href="./income-dialog.css?v=sheet3">
@@ -545,7 +545,7 @@
     </div>
   </footer>
   <script type="module">
-    import('./app.js?v=arcRestore1').catch(error => {
+    import('./app.js?v=workshop-gap8').catch(error => {
       console.error('Page initialization failed', error);
       const main = document.querySelector('#main');
       main.setAttribute('aria-busy', 'false');
@@ -557,6 +557,18 @@
   <button class="home-back-top" type="button" aria-label="回到顶部" inert>
     <svg width="24" height="24" viewBox="44 40 24 24" fill="none" aria-hidden="true"><path d="M50.4445 55.2223L56 49.6667L61.5555 55.2223" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
   </button>
+  <script>
+    if (new URLSearchParams(location.search).get('nav') === 'wide') {
+      const nav = document.getElementById('main-nav');
+      nav.classList.add('nav-wide-preview');
+      const item = nav.querySelector('[aria-label="为你推荐"]');
+      item.querySelector('.nav-label').textContent = '热门游戏推荐';
+      window.addEventListener('load', () => item.setAttribute('aria-label', '热门游戏推荐'), { once: true });
+    }
+  </script>
+  <style>
+    .creator-home:not(.sidebar-collapsed) #main-nav.nav-wide-preview { width:176px }
+  </style>
 </body>
 </html>
 

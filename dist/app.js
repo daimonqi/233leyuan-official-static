@@ -7,7 +7,7 @@ import { renderLanding, renderLandingCategories, setupLandingMotion } from './la
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
 import { renderHero, renderPopularCategories } from './sections-upper.js?v=1216-more';
 import { renderTheme, renderCreators } from './sections-lower.js?v=1216-desc';
-import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=workshop-overlay';
+import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=workshop-gap8';
 import { setupNavigation } from './navigation.js?v=1216c';
 import { setupLandingControlsMotion } from './landing-controls-motion.js';
 import { setupHeroMedia } from './hero-media.js';

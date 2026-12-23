@@ -27,7 +27,7 @@ function workshopCard(card) {
   const overlay = creation
     ? '<span class="c-resource-create">立即创作</span>'
     : `<div class="c-resource-byline">${picture(card.creator.avatar,'c-resource-avatar')}<span>${esc(card.creator.name)}</span></div>`;
-  const inner = `<div class="c-resource-inner"><div class="c-resource-art">${picture(card.cover, 'c-resource-cover', card.title)}${creation ? '' : renderWorkshopBadge(card)+expand}<div class="workshop-overlay">${overlay}</div></div><div class="c-resource-caption"><h3 title="${esc(card.title)}">${esc(card.title)}</h3>${details}</div></div>`;
+  const inner = `<div class="c-resource-inner"><div class="c-resource-art">${picture(card.cover, 'c-resource-cover', card.title)}${creation ? '' : renderWorkshopBadge(card)}<div class="workshop-overlay">${overlay}${!creation && card.playUrl ? expand : ''}</div></div><div class="c-resource-caption"><h3 title="${esc(card.title)}">${esc(card.title)}</h3>${details}</div></div>`;
   const attrs = `data-source-node="${esc(card.node)}" style="--resource-width:437px;--resource-height:332px"`;
   if(creation) return `<a class="c-resource-card c-resource-creation" href="${esc(href)}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`;
   return `<article class="c-resource-card c-resource-game" ${attrs}${identity}>${inner}<button class="workshop-select" type="button" aria-pressed="false" aria-label="选中${esc(card.title)}"></button></article>`;
