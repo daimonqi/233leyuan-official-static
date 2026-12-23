@@ -25,8 +25,6 @@
   }
   @media (width >= 1280px) {
     body.creator-home {
-      /* 1920: 120px outer + 64px inner. Keep at least 1104px for four columns. */
-      --home-inset:clamp(88px, 50vw - 552px, 184px);
       --feature-columns:4;
       --home-section-gap:56px;
     }
