@@ -7,7 +7,7 @@ import { renderLanding, renderLandingCategories, setupLandingMotion } from './la
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
 import { renderHero, renderPopularCategories } from './sections-upper.js?v=1216-more';
 import { renderTheme, renderCreators } from './sections-lower.js?v=1216-desc';
-import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=arc5';
+import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=workshop-overlay';
 import { setupNavigation } from './navigation.js?v=1216c';
 import { setupLandingControlsMotion } from './landing-controls-motion.js';
 import { setupHeroMedia } from './hero-media.js';
@@ -133,7 +133,7 @@ const originalStats=creatorStats.map(row=>row.map(el=>el.textContent));
 const phoneStats=[['6666','5555','66'],['606','2.5k','7']];
 import {defaultGames} from './home-featured-data.js';
 const resources=[...document.querySelectorAll('.c-resource-game:not(.c-resource-copy)')].map(card=>{
-  const name=card.querySelector('.c-resource-byline span');
+  const name=card.querySelector('.c-resource-caption .c-resource-byline span');
   const tags=card.querySelector('.c-resource-tags');
   const game=defaultGames.find(g=>String(g.id)===card.dataset.gameId);
   card.querySelector('.c-resource-art').dataset.tags=tags.textContent;

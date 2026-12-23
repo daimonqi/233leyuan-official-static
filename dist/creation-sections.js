@@ -24,13 +24,16 @@ function workshopCard(card) {
     ? `<p class="c-resource-description">${esc(card.description)}</p><span class="c-resource-create">立即创作</span>`
     : `<p class="c-resource-tags">${esc(card.tags)}</p><div class="c-resource-byline">${picture(card.creator.avatar, 'c-resource-avatar')}<span>${esc(card.creator.name)} · ${esc(card.meta)}</span></div>`;
   const expand = `<button class="workshop-expand" type="button" aria-label="打开游戏${esc(card.title)}" aria-haspopup="dialog"><img src="./assets/workshop-dialog/expand.svg" alt=""></button>`;
-  const inner = `<div class="c-resource-inner"><div class="c-resource-art">${picture(card.cover, 'c-resource-cover', card.title)}${creation ? '' : renderWorkshopBadge(card)+expand}</div><div class="c-resource-caption"><h3 title="${esc(card.title)}">${esc(card.title)}</h3>${details}</div></div>`;
-  const attrs = `data-source-node="${esc(card.node)}" style="--resource-width:437px;--resource-height:378px"`;
+  const overlay = creation
+    ? '<span class="c-resource-create">立即创作</span>'
+    : `<div class="c-resource-byline">${picture(card.creator.avatar,'c-resource-avatar')}<span>${esc(card.creator.name)}</span></div>`;
+  const inner = `<div class="c-resource-inner"><div class="c-resource-art">${picture(card.cover, 'c-resource-cover', card.title)}${creation ? '' : renderWorkshopBadge(card)+expand}<div class="workshop-overlay">${overlay}</div></div><div class="c-resource-caption"><h3 title="${esc(card.title)}">${esc(card.title)}</h3>${details}</div></div>`;
+  const attrs = `data-source-node="${esc(card.node)}" style="--resource-width:437px;--resource-height:332px"`;
   if(creation) return `<a class="c-resource-card c-resource-creation" href="${esc(href)}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`;
   return `<article class="c-resource-card c-resource-game" ${attrs}${identity}>${inner}<button class="workshop-select" type="button" aria-pressed="false" aria-label="选中${esc(card.title)}"></button></article>`;
 }
 export function renderWorkshop() {
-  return `<section class="c-workshop" id="workshop" aria-labelledby="c-workshop-title"><header class="c-workshop-heading"><h2 id="c-workshop-title">你的创意，值得一个完整世界</h2><p>从热门模板到内容资源，把角色、场景与声音，变成可玩的作品。</p></header><div class="c-workshop-carousel"><div class="c-workshop-viewport" tabindex="0" role="region" aria-label="创作游戏与资源，左右方向键浏览"><div class="c-workshop-track">${workshopCards.map(workshopCard).join('')}</div></div></div></section>`;
+  return `<section class="c-workshop" id="workshop" data-node-id="41147:39974" aria-labelledby="c-workshop-title"><header class="c-workshop-heading"><h2 id="c-workshop-title">你的创意，值得一个完整世界</h2><p>从热门模板到内容资源，把角色、场景与声音，变成可玩的作品。</p></header><div class="c-workshop-carousel"><div class="c-workshop-viewport" tabindex="0" role="region" aria-label="创作游戏与资源，左右方向键浏览"><div class="c-workshop-track">${workshopCards.map(workshopCard).join('')}</div></div></div></section>`;
 }
 // The carousel owns its demonstration template independently of page sections.
 export function renderAIComposer() {

@@ -231,3 +231,29 @@
 
 .l-themed-section .theme-description{color:#999;font-size:14px;line-height:20px;font-weight:400;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(width < 834px){.l-themed-section .theme-description{font-size:12px;line-height:16px}}
+
+/* 41147:39974 — workshop cover actions */
+.workshop-overlay {display:none}
+@media (min-width:834px) {
+  #workshop .c-workshop-track {gap:12px}
+  #workshop .c-resource-card:not(.is-selected) {background:#edf2f5;border-radius:20px}
+  #workshop .c-resource-game.is-selected {background:rgb(255 255 255 / 90%)}
+  #workshop .c-resource-caption {height:auto;padding:16px 12px;gap:8px}
+  #workshop .c-resource-caption :is(.c-resource-byline,.c-resource-create) {display:none}
+  #workshop .c-resource-caption h3 {font-size:18px;line-height:24px;font-weight:600;margin:0}
+  #workshop .c-resource-caption :is(.c-resource-tags,.c-resource-description) {font-size:15px;line-height:22px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #workshop .workshop-overlay {
+    display:flex;position:absolute;inset:0;align-items:flex-end;padding:12px 16px;z-index:2;
+    background:linear-gradient(transparent 54%,rgb(0 0 0 / 30%));pointer-events:none;
+  }
+  #workshop .workshop-overlay .c-resource-byline {
+    background:#00000094;border-radius:100px;gap:6px;padding:4px 10px 4px 4px;
+    color:#ffffffe6;font-size:15px;line-height:16px;max-width:calc(100% - 60px);
+  }
+  #workshop .workshop-overlay .c-resource-avatar {width:22px;height:22px;flex:none;border-radius:50%}
+  #workshop .workshop-expand {right:16px;bottom:12px}
+  #workshop .workshop-overlay .c-resource-create {
+    margin-left:auto;min-width:0;height:36px;padding:0 12px;background:#ffffffe6;
+    color:#090909;font-size:14px;line-height:20px;font-weight:400;box-shadow:none;
+  }
+}
