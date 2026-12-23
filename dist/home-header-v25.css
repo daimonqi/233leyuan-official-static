@@ -121,5 +121,5 @@
   .creator-home.header-search-docked .header-downloads button[data-download-platform="pc"] { gap:8px; }
 }
 @media (width >= 1440px) {
-  body.creator-home { --landing-height:clamp(544px, calc(424px + 100vw / 12), 584px); }
+  body.creator-home { --landing-height:clamp(544px, calc(478px + 100vw * 0.04583333), 566px); }
 }

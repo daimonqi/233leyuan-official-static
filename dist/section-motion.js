@@ -46,7 +46,7 @@ export function setupSectionMotion(root = document.querySelector('#main')) {
       if (inserted.length) { text.replaceWith(fragment); replacements.push({ text, inserted }); }
     }
     return {
-      characters,
+      characters: [...characters, ...heading.querySelectorAll(".slogan-line img")],
       restore() {
         for (const { text, inserted } of replacements) {
           inserted[0].replaceWith(text);

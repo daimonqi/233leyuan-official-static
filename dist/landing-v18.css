@@ -9,7 +9,7 @@
 .landing-copy{margin-bottom:-50px}
 .landing-community{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;height:28px;color:#212121;font-size:18px;line-height:24px}
 .landing-community-count{display:flex;align-items:center;gap:4px}
-.landing-community strong{font-weight:600;color:var(--home-brand)}
+.landing-community strong{font-weight:600;color:#212121}
 .landing-community-count strong{display:inline-flex;align-items:center;font-variant-numeric:tabular-nums}
 .landing-number-reels{display:inline-flex;align-items:center;height:var(--number-row-height,24px)}
 .landing-number-digit{display:block;width:1ch;height:var(--number-row-height,24px);overflow:hidden;flex:none}
@@ -63,4 +63,10 @@
 @media (hover:hover) and (pointer:fine){
  .landing-gallery-fallback .landing-game{pointer-events:auto;transition:translate .22s ease,box-shadow .22s ease}
  .landing-gallery-fallback .landing-game:hover{translate:0 -3px;box-shadow:0 10px 26px #21212116}
+}
+
+@media (min-width:834px){
+  .landing #landing-title{display:flex;flex-direction:column;align-items:center;gap:.25em;padding-block:1px;line-height:.958333;white-space:nowrap}
+  .landing #landing-title .slogan-line{display:flex;align-items:center;gap:.166667em;letter-spacing:.02em}
+  .slogan-line img{width:4.054125em;height:.84375em;flex:none}
 }

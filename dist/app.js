@@ -3,7 +3,7 @@ import { renderDaily, setupDaily } from './daily.js?v=1216-calendar-free2';
 import { renderPosts } from './home-posts.js?v=1207b';
 import { renderRanks, setupRanks } from './home-ranks.js?v=1214-r29';
 import { renderNewsFooter } from './home-news.js?v=1216-templates';
-import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=1216-hover';
+import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=arcRestore1';
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
 import { renderHero, renderPopularCategories } from './sections-upper.js?v=1216-more';
 import { renderTheme, renderCreators } from './sections-lower.js?v=1216-desc';
@@ -13,7 +13,7 @@ import { setupLandingControlsMotion } from './landing-controls-motion.js';
 import { setupHeroMedia } from './hero-media.js';
 import { setupMediaLoading } from './loading.js?v=game-errors3';
 import { setupInteractions } from './interactions.js?v=arc3';
-import { setupSectionMotion } from './section-motion.js?v=phone2';
+import { setupSectionMotion } from './section-motion.js?v=slogan1';
 import { setupPageScrollbar } from './page-scrollbar.js';
 import { setupGameGridMotion } from './game-grid-motion.js?v=phone2';
 import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30-sheet1';
@@ -79,14 +79,14 @@ if (location.hash === '#templates') {
 }
 
 // Attach to the existing controls only after the local homepage has rendered.
-import('./navigation-adaptive.js?v=1216c');
+import('./navigation-adaptive.js?v=hero566a');
 import('./mobile-hero-carousel.js?v=phone2');
 import('./mobile-search-page.js?v=1214-r25');
 
 import { landingGames } from './landing-gallery.js?v=1214-arc5';
 const phone = matchMedia('(width < 834px)');
 const title = document.querySelector('#landing-title');
-const desktopTitle = title.innerHTML;
+const desktopTitle = [...title.childNodes];
 const landingCopy = title.parentElement;
 const brandRow = document.querySelector('.site-header .brand-area');
 function updatePhoneTint(){
@@ -163,11 +163,11 @@ function applyPhone(){
   mobileData();
   if(phone.matches){
     header.append(tabs);
-    title.innerHTML='<span>玩你所想</span><span>创你所玩</span>';
+    title.textContent='玩游戏, 做游戏, 都在233乐园';
     brandRow.append(title);
     updatePhoneTint();
     window.addEventListener('scroll',updatePhoneTint,{passive:true});
-    if(download) download.textContent='下载 App';
+    if(download) download.textContent='下载APP';
     document.body.append(appLink);
     document.querySelector('.c-workshop-heading').append(rankEntry);
     landingCopy.before(gallery,dots);
@@ -192,7 +192,7 @@ function applyPhone(){
     window.removeEventListener('scroll',updatePhoneTint);
     header.style.removeProperty('--phone-white');
     landingCopy.prepend(title);
-    title.innerHTML=desktopTitle;
+    title.replaceChildren(...desktopTitle);
     appLink.remove();
     rankHome.append(rankEntry);
     if(download) download.textContent=original;

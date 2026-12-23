@@ -8,7 +8,7 @@ export function renderLanding() {
   return `<section class="landing" aria-labelledby="landing-title" data-node-id="41108:9679">
     <div class="landing-light-field" aria-hidden="true">${renderLandingLight()}</div>
     <div class="landing-content">
-      <div class="landing-copy"><h1 id="landing-title">玩你所想<br>创你所玩</h1>
+      <div class="landing-copy"><h1 id="landing-title" aria-label="玩游戏 做游戏 都在233乐园"><span>玩游戏 做游戏</span><span class="slogan-line"><span>都在</span><img src="./assets/header/slogan-wordmark.svg" alt="233乐园"></span></h1>
         <div class="landing-community"><span class="landing-avatars">${avatars.map(file=>`<img src="./assets/${file}" alt="" width="28" height="28">`).join('')}</span><span class="landing-community-count"><span>超</span><strong>90,000,000+</strong><span>创作玩家</span></span></div>
       </div>
       <div class="landing-carousel" role="region" aria-roledescription="轮播画廊" aria-label="游戏创作展示，可左右拖拽或使用方向键，空格暂停" tabindex="0"><canvas class="landing-tunnel-canvas" aria-hidden="true"></canvas><div class="landing-gallery-fallback" aria-hidden="true"><div class="landing-stage">
@@ -24,6 +24,7 @@ export function renderLanding() {
 export function setupLandingMotion() {
   const viewport=document.querySelector('.landing-carousel');
   if(!viewport) return ()=>{};
+
   const resize=()=>{
     const width=viewport.clientWidth;
     const scale=Math.max(.43,width/1920);

@@ -29,8 +29,8 @@ function layout() {
   if (!short) bottom -= reserved;
   const available = Math.max(0, bottom - top);
   nav.style.setProperty('--nav-fit-height', available + 'px');
-  const centered = (innerHeight - nav.offsetHeight) / 2 - 40;
-  nav.style.setProperty('--nav-fit-top', Math.max(top, Math.min(centered, bottom - nav.offsetHeight)) + 'px');
+  const preferredTop = innerWidth >= 1440 ? 170 : (innerHeight - nav.offsetHeight) / 2 - 40;
+  nav.style.setProperty('--nav-fit-top', Math.max(top, Math.min(preferredTop, bottom - nav.offsetHeight)) + 'px');
 }
 function schedule() { if (!frame) frame = requestAnimationFrame(layout); }
 window.addEventListener('resize', schedule, {passive:true});
