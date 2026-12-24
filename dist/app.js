@@ -6,7 +6,7 @@ import { renderNewsFooter } from './home-news.js?v=1216-templates';
 import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=arcRestore1';
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
 import { renderHero, renderPopularCategories } from './sections-upper.js?v=1216-more';
-import { renderTheme, renderCreators } from './sections-lower.js?v=creator-join1';
+import { renderTheme, renderCreators } from './sections-lower.js?v=ai-publish2';
 import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=workshop-gap8';
 import { setupNavigation } from './navigation.js?v=1216c';
 import { setupLandingControlsMotion } from './landing-controls-motion.js';
