@@ -35,10 +35,10 @@
   <link rel="stylesheet" href="./game-card-hover.css?v=1207-daily-hover">
   <link rel="stylesheet" href="./game-card-ui.css?v=1218-brand1">
   <link rel="stylesheet" href="./responsive.css?v=1214-r25">
-  <link rel="stylesheet" href="./home-layout-v25.css?v=postsEdge1">
+  <link rel="stylesheet" href="./home-layout-v25.css?v=gutter88">
   <link rel="stylesheet" href="./home-header-v25.css?v=hero566a">
   <link rel="stylesheet" href="./home-discovery-v25.css?v=1214-r25-bones">
-  <link rel="stylesheet" href="./home-creators-v25.css?v=1214-r30">
+  <link rel="stylesheet" href="./home-creators-v25.css?v=creator-join1">
   <link rel="stylesheet" href="./home-components.css?v=workshop-gap8-postsEdge1">
   <link rel="stylesheet" href="./phone.css?v=slogan3" media="(width < 834px)">
   <link rel="stylesheet" href="./home-bones.css?v=4">
@@ -545,7 +545,7 @@
     </div>
   </footer>
   <script type="module">
-    import('./app.js?v=workshop-gap8').catch(error => {
+    import('./app.js?v=creator-join1').catch(error => {
       console.error('Page initialization failed', error);
       const main = document.querySelector('#main');
       main.setAttribute('aria-busy', 'false');
@@ -560,15 +560,52 @@
   <script>
     if (new URLSearchParams(location.search).get('nav') === 'wide') {
       const nav = document.getElementById('main-nav');
-      nav.classList.add('nav-wide-preview');
+
       const item = nav.querySelector('[aria-label="为你推荐"]');
       item.querySelector('.nav-label').textContent = '热门游戏推荐';
       window.addEventListener('load', () => item.setAttribute('aria-label', '热门游戏推荐'), { once: true });
     }
   </script>
   <style>
-    .creator-home:not(.sidebar-collapsed) #main-nav.nav-wide-preview { width:176px }
+    .creator-home:not(.sidebar-collapsed) #main-nav .nav-item { max-width:100% }
+    #main-nav .nav-item .nav-label { max-width:75px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+    #main-nav .nav-label.is-scrolling { text-overflow:clip }
   </style>
+  <script>
+    for (const label of document.querySelectorAll('#main-nav .nav-item .nav-label')) {
+      const button = label.closest('button');
+      let frame;
+      function stop() {
+        cancelAnimationFrame(frame);
+        label.scrollLeft = 0;
+        label.classList.remove('is-scrolling');
+      }
+      function start() {
+        stop();
+        const distance = label.scrollWidth - label.clientWidth;
+        if (distance <= 0 || button.closest('.sidebar-collapsed')) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          button.title = label.textContent;
+          return;
+        }
+        const duration = Math.max(800, distance * 32);
+        const begin = performance.now();
+        function tick(now) {
+          if (button.closest('.sidebar-collapsed') || !label.clientWidth) return stop();
+          const time = (now - begin) % (2 * duration + 1300);
+          label.classList.add('is-scrolling');
+          const progress = Math.max(0, Math.min(1, (time - 350) / duration, (2 * duration + 1300 - time) / duration));
+          label.scrollLeft = distance * (1 - Math.cos(Math.PI * progress)) / 2;
+          frame = requestAnimationFrame(tick);
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      button.addEventListener('mouseenter', start);
+      button.addEventListener('mouseleave', stop);
+      button.addEventListener('focus', () => { if (button.matches(':focus-visible')) start(); });
+      button.addEventListener('blur', stop);
+    }
+  </script>
 </body>
 </html>
 

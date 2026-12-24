@@ -6,7 +6,7 @@ import { renderNewsFooter } from './home-news.js?v=1216-templates';
 import { renderLanding, renderLandingCategories, setupLandingMotion } from './landing.js?v=arcRestore1';
 import { setupLandingCategories } from './landing-categories.js?v=1216b';
 import { renderHero, renderPopularCategories } from './sections-upper.js?v=1216-more';
-import { renderTheme, renderCreators } from './sections-lower.js?v=1216-desc';
+import { renderTheme, renderCreators } from './sections-lower.js?v=creator-join1';
 import { renderWorkshop, setupCreationSections } from './creation-sections.js?v=workshop-gap8';
 import { setupNavigation } from './navigation.js?v=1216c';
 import { setupLandingControlsMotion } from './landing-controls-motion.js';
@@ -16,7 +16,7 @@ import { setupInteractions } from './interactions.js?v=arc3';
 import { setupSectionMotion } from './section-motion.js?v=slogan1';
 import { setupPageScrollbar } from './page-scrollbar.js';
 import { setupGameGridMotion } from './game-grid-motion.js?v=phone2';
-import { setupCreatorCarousel } from './creator-carousel.js?v=1214-r30-sheet1';
+import { setupCreatorCarousel } from './creator-carousel.js?v=postEdge3';
 
 const section = content => `<div class="home-section">${content}</div>`;
 const main = document.querySelector('#main');
